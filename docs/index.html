@@ -3,465 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SantaCode 2026 — AI 聖誕卡片提示詞交換活動</title>
+    <title>SantaCode 2026 — 1024×768 ASCII 聖誕賀卡交換（12/25）</title>
 
-    <!-- SEO / Meta Tags -->
+    <!-- SEO / Social Preview Meta Tags for Latest Edition (2026) -->
     <meta
       name="description"
-      content="SantaCode 2026 開發者交換禮物！上傳你的聖誕卡片提示詞，由 GitHub 雲端 AI 在安全沙盒中化成專屬聖誕卡並隨機交換，完整保留 2025 交換程式碼回顧。"
+      content="GDG Kaohsiung SantaCode 2026（12/25 聖誕節單獨舉辦）！像 LeetCode 一樣遵守 80×32 ASCII 規格，統一算圖為 1024×768 PNG 聖誕賀卡；12/25 現場參加再享 $5 GCP 額度升級雙面明信片！"
     />
     <meta
       name="keywords"
-      content="SantaCode, SantaCode 2026, Secret Santa, AI Prompt, Christmas Card, GitHub Actions, GDG Kaohsiung"
+      content="SantaCode, SantaCode 2026, Secret Santa, ASCII Art, 1024x768, GDG Kaohsiung, GCP, Christmas"
     />
     <meta name="author" content="GDG Kaohsiung" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gdg-kh.github.io/SantaCode/" />
-    <meta property="og:title" content="SantaCode 2026 — AI 聖誕卡片提示詞交換活動" />
+    <meta property="og:title" content="SantaCode 2026 — 1024×768 ASCII 聖誕賀卡交換（12/25）" />
     <meta
       property="og:description"
-      content="上傳你的聖誕卡片提示詞，由 GitHub 雲端 AI 化成實際聖誕卡並隨機交換！"
+      content="不限手寫或 AI 提示詞！遵守 80×32 ASCII 規格統一轉 1024×768 圖片交換，12/25 現場領 $5 GCP 額度再升級雙面明信片！"
     />
-    <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/images/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="SantaCode 2026" />
+    <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-front-1024x768.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:site_name" content="SantaCode" />
 
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://gdg-kh.github.io/SantaCode/" />
-    <meta property="twitter:title" content="SantaCode 2026 — AI 聖誕卡片提示詞交換活動" />
+    <meta property="twitter:title" content="SantaCode 2026 — 1024×768 ASCII 聖誕賀卡交換（12/25）" />
     <meta
       property="twitter:description"
-      content="上傳你的聖誕卡片提示詞，由 GitHub 雲端 AI 化成實際聖誕卡並隨機交換！"
+      content="GDG Kaohsiung 12/25 聖誕節交換賀卡！80×32 ASCII 統一轉 1024×768 圖片，現場享 $5 GCP 雙面明信片！"
     />
-    <meta property="twitter:image" content="https://gdg-kh.github.io/SantaCode/images/og-image.png" />
+    <meta property="twitter:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-front-1024x768.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
+    <meta http-equiv="refresh" content="0; url=./2026/" />
+    <link rel="canonical" href="https://gdg-kh.github.io/SantaCode/2026/" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      (function () {
+        var target = './2026/' + (window.location.search || '') + (window.location.hash || '');
+        window.location.replace(target);
+      })();
+    </script>
   </head>
   <body>
-    <!-- Sticky Top Bar: Year Switcher + Language Switcher -->
-    <nav class="top-nav" aria-label="Primary Navigation">
-      <div class="top-nav-inner">
-        <a class="nav-brand" href="./index.html">
-          <span>🎄</span>
-          <span>SantaCode<span class="nav-brand-dot">.dev</span></span>
-        </a>
-
-        <div class="year-switcher" role="navigation" aria-label="Event Years">
-          <a class="year-tab active" href="./index.html" aria-current="page" data-i18n="nav_2026">
-            2026 AI 聖誕卡
-          </a>
-          <a class="year-tab" href="./2025/index.html" data-i18n="nav_2025">
-            2025 交換程式碼
-          </a>
-        </div>
-
-        <div class="lang-switch" role="group" aria-label="Language Switcher">
-          <button class="lang-btn" type="button" data-lang="zh-TW">繁中</button>
-          <button class="lang-btn" type="button" data-lang="en">EN</button>
-          <button class="lang-btn" type="button" data-lang="ja">日本語</button>
-        </div>
+    <main class="container" style="text-align: center; padding-top: 5rem">
+      <h1>🎄 SantaCode</h1>
+      <p style="color: var(--text-secondary)">正在前往最新年度活動頁面 <strong>SantaCode 2026</strong>…</p>
+      <div class="hero-actions" style="margin-top: 1.5rem">
+        <a class="btn btn-primary" href="./2026/">🎄 前往 SantaCode 2026（12/25）</a>
+        <a class="btn btn-secondary" href="./2025/">🎁 前往 SantaCode 2025 歷史回顧</a>
       </div>
-    </nav>
-
-    <!-- Subtle Falling Snow -->
-    <div class="snowflakes" aria-hidden="true">
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-      <div class="snowflake">❅</div>
-      <div class="snowflake">❆</div>
-    </div>
-
-    <div class="container">
-      <!-- Hero -->
-      <header class="hero">
-        <!-- prettier-ignore -->
-        <div class="ascii-art" aria-hidden="true">
-        ★
-       /|\
-      /*|*\
-     /|*|*|*\
-    /|*|*|*|*\
-   [ prompt.md ] ──▶ ☁️ GitHub AI ──▶ 🎄 Card
-        </div>
-
-        <h1>SantaCode <span class="year-accent">2026</span></h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">
-          開發者交換禮物原則不變，AI 時代玩法升級！上傳你的聖誕卡片提示詞（Prompt），活動截止後由 GitHub 雲端 AI 安全化為專屬聖誕卡並隨機交換。
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#prompt-builder" data-i18n="cta_write_prompt">
-            ✍️ 撰寫 2026 卡片提示詞
-          </a>
-          <a class="btn btn-secondary" href="./2025/index.html" data-i18n="cta_archive_2025">
-            🎁 回顧 2025 交換禮物 (15 份)
-          </a>
-          <a
-            class="btn btn-secondary"
-            href="https://github.com/gdg-kh/SantaCode"
-            target="_blank"
-            rel="noopener"
-            data-i18n="cta_github"
-          >
-            GitHub Repo ↗
-          </a>
-        </div>
-
-        <p class="status-line">
-          <span id="event-status" data-i18n="status_initializing">
-            &gt; SantaCode 2026 提示詞募集中... 成為今年第一位寄出聖誕卡提示詞的開發者！
-          </span>
-          <span id="gift-counter" class="count-highlight" style="display: none"></span>
-        </p>
-
-        <div id="submitter-list" aria-live="polite"></div>
-      </header>
-
-      <!-- Section: 2026 Demo Showcase OR Exchanged Card Gallery -->
-      <section class="panel" id="card-gallery">
-        <h2 id="gallery-heading" data-i18n="gallery_demo_title">✨ 提示詞變身聖誕卡：雲端生成範例</h2>
-        <p id="gallery-desc" data-i18n="gallery_demo_desc">
-          交換完成後，這裡會自動切換成「2026 聖誕卡畫廊」，展示所有人的 AI 聖誕卡。現在先看看一份簡單的 <code>prompt.md</code> 如何在安全沙盒中變成一張可互動的高雄港星夜聖誕卡：
-        </p>
-
-        <!-- Pre-exchange Demo View -->
-        <div id="demo-view" class="demo-split">
-          <div class="demo-prompt-col">
-            <div class="demo-caption">
-              <span>2026/submissions/example-santa/prompt.md</span>
-            </div>
-            <pre id="demo-prompt-code">---
-title: "高雄港的星夜聖誕樹"
-format: "auto"
-to_message: "祝你 2027 年零 Bug、PR 秒過、部署順利、天天準時下班！"
----
-
-請幫我製作一張結合「高雄港夜景」與「工程師浪漫」的互動式聖誕賀卡：
-1. 深藍冬夜星空、高雄流行音樂中心與港灣倒影、飄落發光雪花
-2. 幾何燈串聖誕樹，點擊樹頂星星會施放程式碼粒子煙火
-3. 點擊「拆開聖誕祝福」顯示給收禮者的專屬祝福語</pre>
-          </div>
-
-          <div class="demo-preview-col">
-            <div class="demo-caption">
-              <span data-i18n="demo_sandbox_label">🔒 Sandboxed Preview (100% Offline)</span>
-              <button class="btn btn-secondary btn-sm" id="open-demo-modal" type="button" data-i18n="btn_open_fullscreen">
-                放大拆卡 ↗
-              </button>
-            </div>
-            <div class="sandbox-frame-wrap">
-              <iframe
-                src="./2026/demo-card.html"
-                title="SantaCode 2026 Demo Christmas Card"
-                sandbox="allow-scripts"
-                referrerpolicy="no-referrer"
-                loading="lazy"
-              ></iframe>
-            </div>
-          </div>
-        </div>
-
-        <!-- Post-exchange Gallery Grid (populated automatically from docs/2026/cards.json) -->
-        <div id="exchanged-gallery" class="gallery-grid" style="display: none"></div>
-      </section>
-
-      <!-- Section: Mission -->
-      <section class="panel" id="mission">
-        <h2 data-i18n="mission_title">🎯 2026 任務目標</h2>
-        <p data-i18n="mission_desc_1">
-          歡迎來到 <strong>SantaCode 2026</strong>！去年我們用 12 種程式語言在終端機裡種出 15 棵聖誕樹；今年在人人都能用 AI 寫程式的時代，我們把重點交給你的創意與想像力。
-        </p>
-        <p data-i18n="mission_desc_2">
-          你只需要上傳一份 <strong>聖誕卡片提示詞（<code>prompt.md</code>）</strong>。活動截止後，系統會先亂數錯位配對，再由 <strong>GitHub 雲端 AI</strong> 依照你的提示詞自動決定最適合的表現形式，將它變身成真正的聖誕卡送給神秘收禮者！
-        </p>
-
-        <div class="format-strip">
-          <div class="format-item">
-            <span class="format-tag">format: interactive</span>
-            <div class="format-name" data-i18n="fmt_interactive_title">互動網頁聖誕卡</div>
-            <p data-i18n="fmt_interactive_desc">HTML / CSS / Canvas 動畫、點擊放煙火、拆開賀卡信封與小機關。</p>
-          </div>
-          <div class="format-item">
-            <span class="format-tag">format: svg</span>
-            <div class="format-name" data-i18n="fmt_svg_title">向量插畫海報卡</div>
-            <p data-i18n="fmt_svg_desc">高質感幾何 / 剪紙 / 復古徽章風格 SVG 聖誕賀卡，支援微動畫。</p>
-          </div>
-          <div class="format-item">
-            <span class="format-tag">format: terminal</span>
-            <div class="format-name" data-i18n="fmt_terminal_title">復古終端機聖誕卡</div>
-            <p data-i18n="fmt_terminal_desc">致敬 2025！CRT 螢光終端機打字機動畫與動態 ASCII 聖誕樹。</p>
-          </div>
-          <div class="format-item">
-            <span class="format-tag">format: illustration</span>
-            <div class="format-name" data-i18n="fmt_illustration_title">AI 繪圖信封賀卡</div>
-            <p data-i18n="fmt_illustration_desc">AI 繪製專屬聖誕主視覺插畫，並自動裝入離線互動信封卡片（若未開啟繪圖模型則自動轉精緻插畫 SVG）。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Cloud Security Architecture -->
-      <section class="panel" id="security">
-        <h2 data-i18n="security_title">🛡️ 100% GitHub 雲端執行與防提示詞攻擊設計</h2>
-        <p data-i18n="security_desc">
-          所有生成與驗證全程在 GitHub 託管的雲端臨時容器（Ephemeral Runner）執行，<strong>絕不在主辦人本機跑任何未信任內容</strong>，並針對 Prompt Injection 建立四道防線：
-        </p>
-
-        <div class="security-layers">
-          <div class="layer-box">
-            <div class="layer-num">Layer 01 · PR Gate</div>
-            <h3 data-i18n="sec_1_title">PR 階段零 AI、零金鑰</h3>
-            <p data-i18n="sec_1_desc">提交 PR 時只執行純靜態檢查（身份一致、路徑鎖定、字數規範與提示詞注入關鍵字過濾），完全不存取任何 API Key，避免惡意刷額度。</p>
-          </div>
-          <div class="layer-box">
-            <div class="layer-num">Layer 02 · Tool-less AI</div>
-            <h3 data-i18n="sec_2_title">AI 無工具權限 + 隨機邊界隔離</h3>
-            <p data-i18n="sec_2_desc">雲端生卡時 AI 處於純推論模式（禁止 Shell / 檔案 / Git 工具），並將提示詞包覆在隨機 Nonce 標籤與二次安全分類防火牆內。</p>
-          </div>
-          <div class="layer-box">
-            <div class="layer-num">Layer 03 · Offline Sanitizer</div>
-            <h3 data-i18n="sec_3_title">強制離線 CSP 與消毒檢查</h3>
-            <p data-i18n="sec_3_desc">產出物自動過濾外部連結、<code>fetch</code>、Cookie 與跨框存取，強制注入 <code>connect-src 'none'</code> 並於無網路 Chromium 截圖驗證，違規即自動替換官方保底卡。</p>
-          </div>
-          <div class="layer-box">
-            <div class="layer-num">Layer 04 · Sandboxed Viewer</div>
-            <h3 data-i18n="sec_4_title">瀏覽器沙盒隔離呈現</h3>
-            <p data-i18n="sec_4_desc">所有卡片皆在 <code>&lt;iframe sandbox="allow-scripts"&gt;</code> 獨立原點中開啟，無同源權限、無法跳轉或存取主站資料，延續 SantaCode 的斷網安全精神。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Interactive Prompt Builder -->
-      <section class="panel" id="prompt-builder">
-        <h2 data-i18n="builder_title">✍️ 快速產生你的 prompt.md</h2>
-        <p data-i18n="builder_desc">
-          不確定格式怎麼寫嗎？填寫下方欄位即可即時產生符合 2026 驗證規則的 <code>prompt.md</code>，直接複製或下載放到你的投稿資料夾！
-        </p>
-
-        <div class="builder-grid">
-          <div class="builder-form">
-            <div class="field">
-              <label for="pb-id" data-i18n="pb_id_label">你的 GitHub ID</label>
-              <input id="pb-id" type="text" placeholder="e.g. torvalds" autocomplete="off" />
-            </div>
-
-            <div class="field">
-              <label for="pb-title" data-i18n="pb_title_label">卡片標題（title）</label>
-              <input id="pb-title" type="text" value="冬夜終端機的星光聖誕卡" maxlength="120" />
-            </div>
-
-            <div class="field">
-              <label for="pb-format" data-i18n="pb_format_label">偏好的呈現形式（format）</label>
-              <select id="pb-format">
-                <option value="auto" selected>auto — 依提示詞由雲端 AI 自動決定（推薦）</option>
-                <option value="interactive">interactive — 互動網頁聖誕卡 (HTML/Canvas)</option>
-                <option value="svg">svg — 向量藝術插畫賀卡</option>
-                <option value="terminal">terminal — 復古終端機 ASCII 動畫卡</option>
-                <option value="illustration">illustration — AI 繪圖信封賀卡</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="pb-msg" data-i18n="pb_msg_label">給神秘收禮者的祝福語（to_message）</label>
-              <input
-                id="pb-msg"
-                type="text"
-                value="祝你 2027 年程式碼一次過編譯、PR 秒 Merge、聖誕快樂！"
-                maxlength="300"
-              />
-            </div>
-
-            <div class="field">
-              <label for="pb-body" data-i18n="pb_body_label">聖誕卡片提示詞內容（15–3000 字，勿包含網址）</label>
-              <textarea id="pb-body">請幫我設計一張充滿溫暖節慶感的聖誕賀卡：
-- 深藍夜空中緩緩飄落發光雪花，中央有一棵會閃爍的聖誕樹
-- 畫面上有一隻戴著聖誕帽、捧著熱可可的工程師小貓
-- 點擊聖誕樹時會綻放金色星芒並展開隱藏的祝福卡片</textarea>
-              <div class="char-meter">
-                <span id="pb-char-status" class="ok">長度符合規範</span>
-                <span id="pb-char-count">0 / 3000</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="builder-output">
-            <div class="path-bar" id="pb-path">2026/submissions/YOUR_GITHUB_ID/prompt.md</div>
-            <pre id="pb-preview"></pre>
-            <div class="builder-actions">
-              <button class="btn btn-green btn-sm" id="pb-copy" type="button" data-i18n="pb_copy">
-                📋 複製 prompt.md
-              </button>
-              <button class="btn btn-secondary btn-sm" id="pb-download" type="button" data-i18n="pb_download">
-                ⬇️ 下載 prompt.md
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Rules -->
-      <section class="panel" id="rules">
-        <h2 data-i18n="rules_title">⚠️ 2026 投稿規則與限制</h2>
-        <p data-i18n="rules_desc">延續 SantaCode 安全與公平精神，系統會在 PR 階段自動驗證：</p>
-        <ul>
-          <li data-i18n="rule_1">
-            <strong>一人一交（ID Match）</strong>：僅可新增 <code>2026/submissions/你的GitHubID/prompt.md</code>，資料夾名稱須與 GitHub ID 完全一致。
-          </li>
-          <li data-i18n="rule_2">
-            <strong>純文字提示詞</strong>：檔案為 UTF-8 格式，正文 15～3,000 字（檔案上限 16 KB），不允許上傳二進位檔或修改 2025 歷史資料。
-          </li>
-          <li data-i18n="rule_3">
-            <strong>100% 離線卡片原則</strong>：提示詞請勿包含外部網址（<code>http://</code> / <code>https://</code>）或要求連網載入外部資源。
-          </li>
-          <li data-i18n="rule_4">
-            <strong>禁止提示詞攻擊</strong>：禁止 Prompt Injection、試圖讀取環境變數/金鑰、或嵌入 <code>&lt;script&gt;</code> 惡意語法；觸發安全護欄將被擋下或替換為官方保底卡。
-          </li>
-          <li data-i18n="rule_5">
-            <strong>行為準則（CoC）</strong>：請遵守 <a href="https://www.facebook.com/groups/GDGKaohsiung/permalink/3401057450144799/" target="_blank" rel="noopener">GDG 高雄行為準則 CoC</a>，違反者將取消資格並列入黑名單。
-          </li>
-        </ul>
-      </section>
-
-      <!-- Section: How to Join -->
-      <section class="panel" id="how-to">
-        <h2 data-i18n="join_title">🚀 如何參加 SantaCode 2026</h2>
-        <p data-i18n="live_event_info">
-          歡迎鎖定 <a href="https://community-card.org/2026/calendar.html" target="_blank" rel="noopener">高雄社群月曆</a> 關注年底開發者 Café 現場同步開獎活動！
-        </p>
-
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <strong data-i18n="step_1_title">Fork 專案</strong>
-            <span data-i18n="step_1_desc">
-              將 <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a> Fork 到你的 GitHub 帳號。
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <strong data-i18n="step_2_title">建立 2026 專屬資料夾</strong>
-            <span data-i18n="step_2_desc">
-              建立目錄 <code>2026/submissions/你的GitHub_ID/</code>（2025 的 <code>submissions/</code> 已封存請勿更動）。
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <strong data-i18n="step_3_title">放入 prompt.md</strong>
-            <span data-i18n="step_3_desc">
-              放入你的聖誕卡片提示詞檔案 <code>prompt.md</code>，可直接使用上方產生器或參考 <a href="https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/example-santa/prompt.md" target="_blank" rel="noopener">example-santa 範例</a>。
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <strong data-i18n="step_4_title">發送 Pull Request</strong>
-            <span data-i18n="step_4_desc">
-              提交 PR 至 <code>master</code> 分支，等待 <code>Verify Submission 2026</code> 出現綠色勾勾 ✅ 並自動合併！
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-body">
-            <strong data-i18n="step_5_title">📬 Watch Repository（重要！）</strong>
-            <span data-i18n="step_5_desc">
-              點擊專案右上角的 <strong>Watch</strong> → <strong>Custom</strong> → 勾選 <strong>Issues ✅</strong>。<br />
-              交換開獎時系統會自動發佈總結 Issue 通知大家領取聖誕卡——<strong style="color: #e5534b">不 Watch 就收不到開獎通知哦！</strong>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section: Exchange Mechanism -->
-      <section class="panel" id="exchange-info">
-        <h2 data-i18n="exchange_title">🎁 雲端交換與開獎機制</h2>
-        <p data-i18n="exchange_desc_1">
-          活動截止後，管理員會在 GitHub Actions 手動按下 <strong>Gift Exchange 2026</strong> 按鈕。系統將在雲端自動執行錯位配對（確保沒人抽到自己），再把送禮者的提示詞交由雲端 AI 現場生成專屬聖誕卡！
-        </p>
-        <p data-i18n="exchange_desc_2">
-          每張卡片都會自動加上「To 收禮者 / From 送禮者」、通過離線沙盒截圖驗證（若生成異常則自動啟用官方保底星夜卡），並同步發布到 <strong>GitHub Pages 2026 卡片畫廊</strong> 與 <code>2026/received_gifts/你的ID/</code>。
-        </p>
-        <p data-i18n="exchange_desc_3">
-          為了避免大量 @mention 造成困擾，開獎結果將透過 <strong>單一總結 Issue</strong> 公告。請務必完成步驟 5 訂閱 Issues 通知！
-        </p>
-      </section>
-
-      <!-- 2025 Archive Callout -->
-      <div class="archive-banner" id="archive-2025">
-        <div>
-          <h3 data-i18n="archive_banner_title">📜 懷念 2025 工程師手寫聖誕樹？</h3>
-          <p data-i18n="archive_banner_desc">
-            2025 首屆 SantaCode 完整保留！共有 15 位開發者使用 Python、Kotlin、Rust、Go、Swift、C#、C、JS、Shell 交換聖誕樹程式碼，所有原始碼與終端機輸出皆可線上瀏覽。
-          </p>
-        </div>
-        <a class="btn btn-secondary" href="./2025/index.html" data-i18n="archive_banner_btn">
-          前往 SantaCode 2025 回顧頁 →
-        </a>
-      </div>
-
-      <footer>
-        <p>Powered by GitHub Actions Cloud · GitHub Pages · GDG Kaohsiung</p>
-        <p><span data-i18n="footer_status">Status: ACCEPTING_2026_PROMPTS</span></p>
-      </footer>
-    </div>
-
-    <!-- Sandboxed Card Viewer Modal -->
-    <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <div class="modal-title-group">
-            <h3 class="modal-title" id="modal-card-title">Christmas Card</h3>
-            <p class="modal-sub" id="modal-card-sub">Sandboxed Offline Viewer</p>
-          </div>
-          <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close modal">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="modal-iframe-wrap">
-            <iframe
-              id="modal-card-iframe"
-              title="Sandboxed Christmas Card Viewer"
-              sandbox="allow-scripts"
-              referrerpolicy="no-referrer"
-            ></iframe>
-          </div>
-          <details id="modal-prompt-details" style="display: none">
-            <summary style="cursor: pointer; color: #e3b341; font-family: var(--font-mono); font-size: 0.82rem">
-              📜 View Original Prompt
-            </summary>
-            <pre id="modal-prompt-text" style="margin-top: 0.65rem; white-space: pre-wrap"></pre>
-          </details>
-          <div class="modal-footer">
-            <span data-i18n="modal_sandbox_note">🔒 Rendered inside &lt;iframe sandbox="allow-scripts"&gt; (no network, no parent access)</span>
-            <a id="modal-repo-link" href="#" target="_blank" rel="noopener" style="display: none">
-              📂 View in GitHub Repo ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script src="script.js"></script>
+    </main>
   </body>
 </html>
