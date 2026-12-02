@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SantaCode 2025 聖誕交換程式碼（歷史回顧）</title>
+
+    <!-- SEO / Meta Tags -->
+    <meta
+      name="description"
+      content="SantaCode 2025 聖誕交換程式碼完整保留頁！回顧 15 位開發者用 Python、Kotlin、Rust、Go、Swift、C#、C、JS、Shell 種下的聖誕樹與交換禮物紀錄。"
+    />
+    <meta
+      name="keywords"
+      content="SantaCode 2025, Secret Santa, Coding Challenge, GDG Kaohsiung, Christmas Tree, Archive"
+    />
+    <meta name="author" content="GDG Kaohsiung" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gdg-kh.github.io/SantaCode/2025/" />
+    <meta property="og:title" content="SantaCode 2025 聖誕交換程式碼（歷史回顧）" />
+    <meta
+      property="og:description"
+      content="今年聖誕節，我們來線上交換程式碼吧！完整保留 2025 年 15 位開發者的聖誕樹程式碼交換紀錄。"
+    />
+    <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="SantaCode 2025 Archive" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://gdg-kh.github.io/SantaCode/2025/" />
+    <meta property="twitter:title" content="SantaCode 2025 聖誕交換程式碼（歷史回顧）" />
+    <meta
+      property="twitter:description"
+      content="完整保留 2025 年 15 位開發者的聖誕樹程式碼交換紀錄與終端機作品！"
+    />
+    <meta property="twitter:image" content="https://gdg-kh.github.io/SantaCode/images/og-image.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- Sticky Top Bar: Year Switcher + Language Switcher -->
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <div class="top-nav-inner">
+        <a class="nav-brand" href="../index.html">
+          <span>🎄</span>
+          <span>SantaCode<span class="nav-brand-dot">.dev</span></span>
+        </a>
+
+        <div class="year-switcher" role="navigation" aria-label="Event Years">
+          <a class="year-tab" href="../index.html" data-i18n="nav_2026">2026 AI 聖誕卡</a>
+          <a class="year-tab active-archive" href="./index.html" aria-current="page" data-i18n="nav_2025">
+            2025 交換程式碼
+          </a>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button class="lang-btn" type="button" data-lang="zh-TW">繁中</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="ja">日本語</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Subtle Falling Snow -->
+    <div class="snowflakes" aria-hidden="true">
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+    </div>
+
+    <div class="container">
+      <!-- Archive Hero -->
+      <header class="hero">
+        <!-- prettier-ignore -->
+        <div class="ascii-art" aria-hidden="true">
+        *
+       /|\
+      /*|*\
+     /|*|*|*\
+    /|*|*|*|*\
+   /|*|*|*|*|*\
+      | | |
+   [SantaCode 2025]
+        </div>
+        <h1 data-i18n="title">SantaCode <span class="year-accent">2025</span></h1>
+        <p class="hero-subtitle" data-i18n="archive_intro">
+          2025 首屆 SantaCode 已於 2025/12/30 圓滿完成交換！本頁完整保留當年的活動規則、15 位參賽者名單與所有實際交換的聖誕樹作品。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="../index.html" data-i18n="cta_goto_2026">
+            ✨ 前往參加 SantaCode 2026
+          </a>
+          <a class="btn btn-secondary" href="#archive-gifts" data-i18n="cta_view_trees">
+            🎄 瀏覽 2025 交換成果 (15 棵樹)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/gdg-kh/SantaCode/tree/master/received_gifts"
+            target="_blank"
+            rel="noopener"
+            data-i18n="cta_github_gifts"
+          >
+            GitHub received_gifts ↗
+          </a>
+        </div>
+
+        <p class="status-line">
+          <span id="gift-counter" class="count-highlight"></span>
+        </p>
+        <div id="submitter-list"></div>
+      </header>
+
+      <!-- Section: 2025 Actual Exchanged Gifts Showcase -->
+      <section class="panel" id="archive-gifts">
+        <h2 data-i18n="archive_gifts_title">🎄 2025 交換禮物成果牆（15 份完整保留）</h2>
+        <p data-i18n="archive_gifts_desc">
+          所有 2025 交換成果皆完整保存於本 Repo 的 <code>submissions/</code> 與 <code>received_gifts/</code>。點擊任一張卡片即可在終端機視窗欣賞聖誕樹輸出與查看原始碼！
+        </p>
+
+        <div class="filter-bar" id="lang-filter-bar" role="group" aria-label="Filter by programming language"></div>
+        <div class="archive-grid" id="archive-gifts-grid"></div>
+      </section>
+
+      <!-- Original 2025 Mission -->
+      <section class="panel" id="mission">
+        <h2 data-i18n="mission_title">🎯 任務目標（2025 規則保留）</h2>
+        <p data-i18n="mission_desc_1">歡迎來到工程師專屬的交換禮物活動！</p>
+        <p data-i18n="mission_desc_2">
+          你的任務是寫一個程式，執行後在螢幕上印出一棵 <strong>聖誕樹</strong>。
+        </p>
+        <p data-i18n="mission_desc_3">
+          活動結束後，系統會亂數配對。你會收到某個神秘人寫的程式，在你的終端機裡種下一棵樹！
+        </p>
+      </section>
+
+      <!-- Original 2025 Constraints -->
+      <section class="panel" id="rules">
+        <h2 data-i18n="rules_title">⚠️ 系統限制（2025 規則）</h2>
+        <p data-i18n="rules_desc">為了安全，我們嚴格執行以下限制：</p>
+        <ul>
+          <li data-i18n="rule_1"><strong>無網路</strong>：執行環境完全斷網。</li>
+          <li data-i18n="rule_2"><strong>限標準庫</strong>：禁止第三方套件（No pip/npm install）。</li>
+          <li data-i18n="rule_3"><strong>執行限時</strong>：必須在 5 秒內跑完。</li>
+          <li data-i18n="rule_4"><strong>標準輸出</strong>：請將結果印在 stdout。</li>
+          <li data-i18n="rule_5"><strong>一人一交</strong>：資料夾名稱必須與 GitHub ID 完全一致。</li>
+          <li data-i18n="rule_6">
+            請遵守 <a href="https://www.facebook.com/groups/GDGKaohsiung/permalink/3401057450144799/" target="_blank" rel="noopener">行為準則 COC</a>，違反者將會進入黑名單。
+          </li>
+        </ul>
+      </section>
+
+      <!-- Original 2025 How to Join -->
+      <section class="panel" id="how-to">
+        <h2 data-i18n="join_title">🚀 2025 參加步驟（歷史紀錄）</h2>
+        <p data-i18n="live_event_info">
+          我們在 2025/12/30 的開發者 Café 進行了現場 SantaCode 2025 交換活動！2025 投稿已封存，欲參加今年活動請前往 <a href="../index.html">SantaCode 2026</a>。
+        </p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong data-i18n="step_1_title">Fork 專案</strong>
+            <span data-i18n="step_1_desc">
+              <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">將本專案 Fork 到你的 GitHub。</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong data-i18n="step_2_title">建立目錄</strong>
+            <span data-i18n="step_2_desc">建立資料夾 <code>submissions/你的 GitHub ID/</code>。</span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong data-i18n="step_3_title">撰寫程式</strong>
+            <span data-i18n="step_3_desc">
+              放入你的程式碼（如 <code>tree.py</code>）。<a href="https://github.com/gdg-kh/SantaCode/tree/master/submissions/example-santa" target="_blank" rel="noopener">參考多語言範例檔</a>。
+            </span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong data-i18n="step_4_title">提交 PR</strong>
+            <span data-i18n="step_4_desc">發送 Pull Request 等待綠勾勾 ✅。</span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong data-i18n="step_5_title">📬 Watch Repository（重要！）</strong>
+            <span data-i18n="step_5_desc">
+              點擊專案右上角的 <strong>Watch</strong> 按鈕 → 選擇 <strong>Custom</strong> → 勾選 <strong>Issues ✅</strong>，交換完成時自動接收公告通知。
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Original 2025 Exchange Info -->
+      <section class="panel" id="exchange-info">
+        <h2 data-i18n="exchange_title">🎁 2025 交換機制說明</h2>
+        <p data-i18n="exchange_desc_1">
+          活動截止後，管理員觸發自動交換系統，系統隨機錯位配對所有參與者並於 Docker 斷網沙盒中執行每個人的程式碼。
+        </p>
+        <p data-i18n="exchange_desc_2">
+          交換完成後，每位參與者的禮物與原始碼都已安全保存於 <code>received_gifts/你的ID/</code> 並透過自動 Issue 公告完成派發！
+        </p>
+      </section>
+
+      <!-- Original 2025 Supported Runtimes -->
+      <section class="panel" id="tech-stack">
+        <h2 data-i18n="runtimes_title">💾 2025 支援語言環境</h2>
+        <div class="runtimes-grid">
+          <code>.py (Python 3.13)</code>
+          <code>.js (Node 18)</code>
+          <code>.go (Go 1.23)</code>
+          <code>.rb (Ruby 3.3)</code>
+          <code>.sh (Alpine Shell)</code>
+          <code>.java (OpenJDK 17)</code>
+          <code>.kt (Kotlin 2.2)</code>
+          <code>.swift (Swift 5.8)</code>
+          <code>.c (GCC 12)</code>
+          <code>.cpp (G++ 12)</code>
+          <code>.cs (.NET 8.0)</code>
+          <code>.rs (Rust)</code>
+        </div>
+      </section>
+
+      <footer>
+        <p>Running on GitHub Actions &amp; Docker · Archived Archive 2025</p>
+        <p><span data-i18n="footer_status">狀態：2025 活動已圓滿完成（歷史資料完整保存）</span></p>
+      </footer>
+    </div>
+
+    <!-- Terminal Tree Output Modal -->
+    <div class="modal-backdrop" id="tree-modal" role="dialog" aria-modal="true" aria-labelledby="tree-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h3 class="modal-title" id="tree-modal-title">SantaCode 2025 Gift</h3>
+            <p class="modal-sub" id="tree-modal-sub"></p>
+          </div>
+          <button class="modal-close" id="tree-modal-close" type="button" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <pre class="modal-terminal-pre" id="tree-modal-output"></pre>
+          <div class="modal-footer">
+            <span id="tree-modal-note"></span>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+              <a id="tree-modal-code-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="btn_view_source">
+                📜 查看原始碼 ↗
+              </a>
+              <a id="tree-modal-gift-link" class="btn btn-green btn-sm" href="#" target="_blank" rel="noopener" data-i18n="btn_view_gift_folder">
+                🎁 開啟禮物資料夾 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./archive-data.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

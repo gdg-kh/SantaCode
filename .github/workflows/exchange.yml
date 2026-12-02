@@ -1,10 +1,10 @@
-name: Gift Exchange (Admin Only)
+name: Gift Exchange 2025 (Archived - Protected)
 
 on:
   workflow_dispatch:
     inputs:
       confirm_exchange:
-        description: 'Type "MERRY CHRISTMAS" to confirm exchange'
+        description: 'ARCHIVED 2025 EVENT - Type "RE-RUN 2025 ARCHIVE" only if you truly intend to overwrite 2025 received_gifts'
         required: true
 
 permissions:
@@ -14,7 +14,7 @@ permissions:
 jobs:
   exchange:
     runs-on: ubuntu-latest
-    if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS'
+    if: github.event.inputs.confirm_exchange == 'RE-RUN 2025 ARCHIVE'
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

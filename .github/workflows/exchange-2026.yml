@@ -1,0 +1,130 @@
+name: Gift Exchange 2026 (Cloud AI - Admin Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_exchange:
+        description: 'Type "MERRY CHRISTMAS 2026" to run live exchange, or "DRY RUN" to test safely without committing'
+        required: true
+        default: 'DRY RUN'
+      ai_provider:
+        description: 'Cloud AI provider for card generation'
+        type: choice
+        required: true
+        default: 'auto'
+        options:
+          - auto
+          - gemini
+          - copilot
+          - openai
+          - mock
+      model_override:
+        description: 'Optional text/code model override (leave blank to use default)'
+        required: false
+        default: ''
+      include_example:
+        description: 'Include example-santa (useful for DRY RUN testing)'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  exchange-2026:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026' ||
+      github.event.inputs.confirm_exchange == 'DRY RUN'
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install Playwright & Chromium (Offline Sandbox Screenshotter)
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install playwright
+          playwright install chromium
+
+      - name: Set up Node.js (for Copilot CLI when enabled)
+        if: github.event.inputs.ai_provider == 'copilot' || github.event.inputs.ai_provider == 'auto'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install @github/copilot CLI (when Copilot token is configured)
+        if: github.event.inputs.ai_provider == 'copilot' || github.event.inputs.ai_provider == 'auto'
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          AI_PROVIDER: ${{ github.event.inputs.ai_provider }}
+        run: |
+          if [ "$AI_PROVIDER" == "copilot" ] || [ -n "$COPILOT_GITHUB_TOKEN" ]; then
+            npm install -g @github/copilot
+          else
+            echo "Skipping @github/copilot install (COPILOT_GITHUB_TOKEN not set)."
+          fi
+
+      - name: Run Cloud Prompt-to-Card Exchange (Zero Local Execution)
+        env:
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          INPUT_PROVIDER: ${{ github.event.inputs.ai_provider }}
+          INPUT_MODEL: ${{ github.event.inputs.model_override }}
+          INPUT_INCLUDE_EXAMPLE: ${{ github.event.inputs.include_example }}
+          INPUT_CONFIRM: ${{ github.event.inputs.confirm_exchange }}
+        run: |
+          ARGS=(--provider "$INPUT_PROVIDER")
+          if [ -n "$INPUT_MODEL" ]; then
+            ARGS+=(--model "$INPUT_MODEL")
+          fi
+          if [ "$INPUT_INCLUDE_EXAMPLE" == "true" ]; then
+            ARGS+=(--include-example)
+          fi
+          if [ "$INPUT_CONFIRM" == "DRY RUN" ]; then
+            ARGS+=(--dry-run)
+            echo "🧪 Running in DRY RUN mode (no git commit, no Issue posted)..."
+          else
+            echo "🎅 Running LIVE SantaCode 2026 Exchange..."
+          fi
+          python3 core/exchange_2026.py "${ARGS[@]}"
+
+      - name: Upload Dry-Run Preview Artifact
+        if: github.event.inputs.confirm_exchange == 'DRY RUN'
+        uses: actions/upload-artifact@v4
+        with:
+          name: santacode-2026-dry-run-preview
+          path: 2026/_dry_run/
+          retention-days: 7
+
+      - name: Commit and Push 2026 Cards & Gallery
+        if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
+        run: |
+          git config --global user.name "SantaCode Bot"
+          git config --global user.email "bot@santacode.org"
+
+          git fetch origin ${{ github.ref_name }}
+          git checkout ${{ github.ref_name }}
+          git pull origin ${{ github.ref_name }}
+
+          git add -f 2026/received_gifts/ 2026/final_issue_body.md docs/2026/cards/ docs/2026/cards.json
+          git commit -m "🎄 Deliver SantaCode 2026 AI Christmas cards [skip ci]" || echo "No changes to commit"
+          git push origin ${{ github.ref_name }}
+
+      - name: Post 2026 Summary Announcement Issue
+        if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 core/post_issue_2026.py

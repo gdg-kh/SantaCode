@@ -1,19 +1,55 @@
 # SantaCode Configuration
 
 event:
-  name: "SantaCode 2025"
-  year: 2025
-  description: "Programmer's Secret Santa - Christmas Tree Edition"
+  name: "SantaCode 2026"
+  year: 2026
+  description: "Programmer's Secret Santa - AI Christmas Card Prompt Edition"
   accepting_submissions: true # Set to false to stop new submissions
 
 challenge:
   # The directory name under 'challenges/'
-  id: "2025-tree" 
-  # Time limit for execution in seconds
-  timeout_seconds: 5
-  # Memory limit for the container
-  memory_limit: "512m"
+  id: "2026-card"
+  # Allowed prompt length (characters, body excluding frontmatter)
+  min_prompt_chars: 15
+  max_prompt_chars: 3000
+  # Max size for prompt.md in bytes
+  max_file_bytes: 16384
+  # Max size for generated card.html in bytes
+  max_card_bytes: 204800
+  # Supported output formats (auto lets the cloud AI choose based on the prompt)
+  allow_formats:
+    - auto
+    - interactive
+    - svg
+    - terminal
+    - illustration
+
+ai:
+  # auto | gemini | copilot | openai | mock
+  provider: "auto"
+  # Default text/code model for Gemini API (Google AI Studio)
+  gemini_model: "gemini-3.5-flash-lite"
+  # Default native image model for Gemini API when illustration mode is requested (requires paid tier)
+  gemini_image_model: "gemini-3.1-flash-lite-image"
+  # Default model for OpenAI-compatible API
+  openai_model: "gpt-4.1-mini"
+  # Optional model name for GitHub Copilot CLI (leave empty for CLI default)
+  copilot_model: ""
+  # Timeout per card generation in seconds
+  timeout_seconds: 120
 
 paths:
-  submissions: "submissions"
+  submissions: "2026/submissions"
+  received_gifts: "2026/received_gifts"
+  docs_cards: "docs/2026/cards"
+  docs_manifest: "docs/2026/cards.json"
+  final_issue_body: "2026/final_issue_body.md"
   history: "history"
+
+archive:
+  2025:
+    name: "SantaCode 2025"
+    challenge_id: "2025-tree"
+    submissions: "submissions"
+    received_gifts: "received_gifts"
+    docs_path: "docs/2025"

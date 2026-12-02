@@ -1,7 +1,7 @@
-name: Verify Submission
+name: Verify Submission (2025 Archived)
 
 on:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   verify:
