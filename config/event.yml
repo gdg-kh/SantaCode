@@ -3,44 +3,46 @@
 event:
   name: "SantaCode 2026"
   year: 2026
-  description: "Programmer's Secret Santa - AI Christmas Card Prompt Edition"
-  accepting_submissions: true # Set to false to stop new submissions
+  date: "2026-12-25"
+  description: "Programmer's Secret Santa - 1024x768 ASCII & Double-Sided Postcard Edition"
+  accepting_submissions: true # Set to false before running exchange on 12/25
 
 challenge:
   # The directory name under 'challenges/'
   id: "2026-card"
-  # Allowed prompt length (characters, body excluding frontmatter)
+  # LeetCode-style ASCII output contract -> rendered deterministically to 1024x768 PNG
+  ascii_max_cols: 80
+  ascii_max_rows: 32
+  output_width_px: 1024
+  output_height_px: 768
+  # Allowed prompt length when submitting prompt.md
   min_prompt_chars: 15
   max_prompt_chars: 3000
-  # Max size for prompt.md in bytes
-  max_file_bytes: 16384
-  # Max size for generated card.html in bytes
-  max_card_bytes: 204800
-  # Supported output formats (auto lets the cloud AI choose based on the prompt)
-  allow_formats:
-    - auto
-    - interactive
-    - svg
+  # File size limits
+  max_card_txt_bytes: 131072
+  max_prompt_bytes: 16384
+  max_front_image_bytes: 2097152 # 2 MB optional 12/25 $5 GCP front artwork
+  allowed_themes:
+    - midnight
     - terminal
-    - illustration
+    - crimson
+    - snow
+    - gold
 
 ai:
+  # Used only when a participant submits prompt.md without card.txt
   # auto | gemini | copilot | openai | mock
   provider: "auto"
-  # Default text/code model for Gemini API (Google AI Studio)
   gemini_model: "gemini-3.5-flash-lite"
-  # Default native image model for Gemini API when illustration mode is requested (requires paid tier)
   gemini_image_model: "gemini-3.1-flash-lite-image"
-  # Default model for OpenAI-compatible API
   openai_model: "gpt-4.1-mini"
-  # Optional model name for GitHub Copilot CLI (leave empty for CLI default)
   copilot_model: ""
-  # Timeout per card generation in seconds
   timeout_seconds: 120
 
 paths:
   submissions: "2026/submissions"
   received_gifts: "2026/received_gifts"
+  docs_year: "docs/2026"
   docs_cards: "docs/2026/cards"
   docs_manifest: "docs/2026/cards.json"
   final_issue_body: "2026/final_issue_body.md"
@@ -49,6 +51,7 @@ paths:
 archive:
   2025:
     name: "SantaCode 2025"
+    date: "2025-12-30"
     challenge_id: "2025-tree"
     submissions: "submissions"
     received_gifts: "received_gifts"

@@ -48,28 +48,8 @@
     <link rel="stylesheet" href="../style.css" />
   </head>
   <body>
-    <!-- Sticky Top Bar: Year Switcher + Language Switcher -->
-    <nav class="top-nav" aria-label="Primary Navigation">
-      <div class="top-nav-inner">
-        <a class="nav-brand" href="../index.html">
-          <span>🎄</span>
-          <span>SantaCode<span class="nav-brand-dot">.dev</span></span>
-        </a>
-
-        <div class="year-switcher" role="navigation" aria-label="Event Years">
-          <a class="year-tab" href="../index.html" data-i18n="nav_2026">2026 AI 聖誕卡</a>
-          <a class="year-tab active-archive" href="./index.html" aria-current="page" data-i18n="nav_2025">
-            2025 交換程式碼
-          </a>
-        </div>
-
-        <div class="lang-switch" role="group" aria-label="Language Switcher">
-          <button class="lang-btn" type="button" data-lang="zh-TW">繁中</button>
-          <button class="lang-btn" type="button" data-lang="en">EN</button>
-          <button class="lang-btn" type="button" data-lang="ja">日本語</button>
-        </div>
-      </div>
-    </nav>
+    <!-- Shared Dynamic Multi-Year Navigation -->
+    <nav class="top-nav" id="santacode-nav" aria-label="Primary Navigation"></nav>
 
     <!-- Subtle Falling Snow -->
     <div class="snowflakes" aria-hidden="true">
@@ -84,27 +64,26 @@
     </div>
 
     <div class="container">
-      <!-- Archive Hero -->
+      <!-- Archive Hero with Pixel-Aligned Pure ASCII Tree -->
       <header class="hero">
         <!-- prettier-ignore -->
-        <div class="ascii-art" aria-hidden="true">
-        *
-       /|\
-      /*|*\
-     /|*|*|*\
-    /|*|*|*|*\
-   /|*|*|*|*|*\
-      | | |
-   [SantaCode 2025]
-        </div>
+        <pre class="ascii-art" aria-hidden="true">         *
+        /|\
+       /*|*\
+      /*|*|*\
+     /*|*|*|*\
+    /*|*|*|*|*\
+   /___________\
+        |#|
+  [SantaCode 2025]</pre>
         <h1 data-i18n="title">SantaCode <span class="year-accent">2025</span></h1>
         <p class="hero-subtitle" data-i18n="archive_intro">
           2025 首屆 SantaCode 已於 2025/12/30 圓滿完成交換！本頁完整保留當年的活動規則、15 位參賽者名單與所有實際交換的聖誕樹作品。
         </p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="../index.html" data-i18n="cta_goto_2026">
-            ✨ 前往參加 SantaCode 2026
+          <a class="btn btn-primary" href="../2026/index.html" data-i18n="cta_goto_2026">
+            ✨ 前往參加 SantaCode 2026 (12/25)
           </a>
           <a class="btn btn-secondary" href="#archive-gifts" data-i18n="cta_view_trees">
             🎄 瀏覽 2025 交換成果 (15 棵樹)
@@ -282,6 +261,8 @@
       </div>
     </div>
 
+    <script src="../shared/events.js"></script>
+    <script src="../shared/nav.js"></script>
     <script src="./archive-data.js"></script>
     <script src="./script.js"></script>
   </body>

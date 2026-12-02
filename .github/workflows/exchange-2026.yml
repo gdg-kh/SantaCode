@@ -1,14 +1,14 @@
-name: Gift Exchange 2026 (Cloud AI - Admin Only)
+name: Gift Exchange 2026 (1024x768 PNG - Admin Only)
 
 on:
   workflow_dispatch:
     inputs:
       confirm_exchange:
-        description: 'Type "MERRY CHRISTMAS 2026" to run live exchange, or "DRY RUN" to test safely without committing'
+        description: 'Type "MERRY CHRISTMAS 2026" to run live exchange on 12/25, or "DRY RUN" to test safely'
         required: true
         default: 'DRY RUN'
       ai_provider:
-        description: 'Cloud AI provider for card generation'
+        description: 'Cloud AI provider (only used for prompt.md submissions without card.txt)'
         type: choice
         required: true
         default: 'auto'
@@ -19,7 +19,7 @@ on:
           - openai
           - mock
       model_override:
-        description: 'Optional text/code model override (leave blank to use default)'
+        description: 'Optional text model override (leave blank for default)'
         required: false
         default: ''
       include_example:
@@ -38,7 +38,7 @@ jobs:
     if: >-
       github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026' ||
       github.event.inputs.confirm_exchange == 'DRY RUN'
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -48,11 +48,12 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Install Playwright & Chromium (Offline Sandbox Screenshotter)
+      - name: Install Pillow & Monospace/CJK Fonts (Deterministic 1024x768 Renderer)
         run: |
           python3 -m pip install --upgrade pip
-          pip install playwright
-          playwright install chromium
+          pip install pillow
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y fonts-dejavu-core fonts-noto-cjk >/dev/null
 
       - name: Set up Node.js (for Copilot CLI when enabled)
         if: github.event.inputs.ai_provider == 'copilot' || github.event.inputs.ai_provider == 'auto'
@@ -72,7 +73,7 @@ jobs:
             echo "Skipping @github/copilot install (COPILOT_GITHUB_TOKEN not set)."
           fi
 
-      - name: Run Cloud Prompt-to-Card Exchange (Zero Local Execution)
+      - name: Run Cloud 1024x768 ASCII & Double-Sided Postcard Exchange
         env:
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -97,7 +98,7 @@ jobs:
             ARGS+=(--dry-run)
             echo "🧪 Running in DRY RUN mode (no git commit, no Issue posted)..."
           else
-            echo "🎅 Running LIVE SantaCode 2026 Exchange..."
+            echo "🎅 Running LIVE SantaCode 2026 Exchange (12/25)..."
           fi
           python3 core/exchange_2026.py "${ARGS[@]}"
 
@@ -109,7 +110,7 @@ jobs:
           path: 2026/_dry_run/
           retention-days: 7
 
-      - name: Commit and Push 2026 Cards & Gallery
+      - name: Commit and Push 2026 1024x768 Postcards & Gallery
         if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
         run: |
           git config --global user.name "SantaCode Bot"
@@ -120,7 +121,7 @@ jobs:
           git pull origin ${{ github.ref_name }}
 
           git add -f 2026/received_gifts/ 2026/final_issue_body.md docs/2026/cards/ docs/2026/cards.json
-          git commit -m "🎄 Deliver SantaCode 2026 AI Christmas cards [skip ci]" || echo "No changes to commit"
+          git commit -m "🎄 Deliver SantaCode 2026 1024x768 postcards [skip ci]" || echo "No changes to commit"
           git push origin ${{ github.ref_name }}
 
       - name: Post 2026 Summary Announcement Issue

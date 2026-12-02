@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SantaCode 2026 — 1024×768 ASCII 聖誕賀卡交換（12/25）</title>
+
+    <!-- SEO / Meta Tags -->
+    <meta
+      name="description"
+      content="GDG Kaohsiung SantaCode 2026（12/25 聖誕節單獨舉辦）！像 LeetCode 一樣遵守 80×32 ASCII 規格，統一算圖為 1024×768 PNG 聖誕賀卡絕不跑版；12/25 現場再領 $5 GCP 額度升級雙面明信片！"
+    />
+    <meta
+      name="keywords"
+      content="SantaCode, SantaCode 2026, Secret Santa, ASCII Art, 1024x768, GDG Kaohsiung, GCP, Vertex AI, Christmas"
+    />
+    <meta name="author" content="GDG Kaohsiung" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gdg-kh.github.io/SantaCode/2026/" />
+    <meta property="og:title" content="SantaCode 2026 — 1024×768 ASCII 聖誕賀卡交換（12/25）" />
+    <meta
+      property="og:description"
+      content="不限手寫或 AI 提示詞！遵守 80×32 ASCII 規格統一轉 1024×768 圖片交換，12/25 現場領 $5 GCP 額度再升級雙面明信片！"
+    />
+    <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-front-1024x768.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:site_name" content="SantaCode 2026" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://gdg-kh.github.io/SantaCode/2026/" />
+    <meta property="twitter:title" content="SantaCode 2026 — 1024×768 ASCII 聖誕賀卡交換（12/25）" />
+    <meta
+      property="twitter:description"
+      content="GDG Kaohsiung 12/25 聖誕節交換賀卡！80×32 ASCII 統一轉 1024×768 圖片，現場享 $5 GCP 雙面明信片！"
+    />
+    <meta property="twitter:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-front-1024x768.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <!-- Shared Dynamic Multi-Year Navigation -->
+    <nav class="top-nav" id="santacode-nav" aria-label="Primary Navigation"></nav>
+
+    <!-- Subtle Falling Snow -->
+    <div class="snowflakes" aria-hidden="true">
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+      <div class="snowflake">❅</div>
+      <div class="snowflake">❆</div>
+    </div>
+
+    <div class="container">
+      <!-- Hero with Pixel-Aligned Pure ASCII Tree -->
+      <header class="hero">
+        <!-- prettier-ignore -->
+        <pre class="ascii-art" aria-hidden="true">            *
+           /|\
+          /*|*\
+         /*o|o*\
+        /*|o|o|*\
+       /*o|*|*|o*\
+      /___________\
+           |#|
+ [SantaCode 2026 - 12/25]</pre>
+
+        <h1>SantaCode <span class="year-accent">2026</span></h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          GDG Kaohsiung <strong>2026/12/25（五）聖誕節</strong>獨立舉辦！像 LeetCode 一樣遵守 <code>80×32</code> ASCII 輸出規格（不限手寫、寫程式或 AI 提示詞），由 GitHub 雲端統一算圖成 <strong>1024×768 PNG 聖誕賀卡</strong>絕不跑版！
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#how-to" data-i18n="cta_join">
+            🚀 查看 GitHub 投稿步驟
+          </a>
+          <a
+            class="btn btn-green"
+            href="https://colab.research.google.com/github/gdg-kh/SantaCode/blob/master/tools/santacode_2026_gcp_colab.ipynb"
+            target="_blank"
+            rel="noopener"
+            data-i18n="cta_colab"
+          >
+            ☁️ 12/25 現場 $5 GCP 工具 (Colab) ↗
+          </a>
+          <a class="btn btn-secondary" href="../2025/index.html" data-i18n="cta_archive_2025">
+            🎁 2025 交換回顧 (15 棵樹)
+          </a>
+        </div>
+
+        <p class="status-line">
+          <span id="event-status" data-i18n="status_initializing">
+            &gt; SantaCode 2026 投稿募集中（12/25 聖誕節開獎）... 歡迎發 PR 交出你的第一張聖誕賀卡！
+          </span>
+          <span id="gift-counter" class="count-highlight" style="display: none"></span>
+        </p>
+
+        <div id="submitter-list" aria-live="polite"></div>
+      </header>
+
+      <!-- Section 1: 1024x768 Postcard Showcase / Live Exchange Gallery -->
+      <section class="panel" id="card-gallery">
+        <h2 id="gallery-heading" data-i18n="gallery_demo_title">🖼️ 1024×768 雙面明信片算圖範例</h2>
+        <p id="gallery-desc" data-i18n="gallery_demo_desc">
+          為了杜絕各瀏覽器與手機跑版，所有投稿都會由 GitHub Actions 以統一等寬字體算圖為 <strong>1024×768 PNG</strong>！點選下方頁籤切換預覽三種成品效果（交換完成後此區會自動切換為 2026 賀卡畫廊）：
+        </p>
+
+        <!-- Pre-exchange 3-tab real 1024x768 PNG demo -->
+        <div id="demo-view">
+          <div class="postcard-tabs" role="tablist" aria-label="Postcard Preview Modes">
+            <button class="postcard-tab active" type="button" data-demo="front" data-i18n="tab_front">
+              🖼️ 正面：AI 封面圖 (12/25 $5 GCP 限定)
+            </button>
+            <button class="postcard-tab" type="button" data-demo="colored" data-i18n="tab_colored">
+              🌈 背面：圖片轉 80×32 全彩 ASCII
+            </button>
+            <button class="postcard-tab" type="button" data-demo="hand" data-i18n="tab_hand">
+              ⌨️ 背面：純手寫 80×32 ASCII 賀卡
+            </button>
+          </div>
+
+          <div class="postcard-stage">
+            <img
+              id="demo-stage-img"
+              src="./demo-front-1024x768.png"
+              alt="SantaCode 2026 1024x768 Postcard Demo"
+              width="1024"
+              height="768"
+            />
+            <div class="postcard-stage-bar">
+              <span id="demo-stage-caption">1024×768 PNG · [1/2 AI Front Cover · 12/25 $5 GCP Bonus]</span>
+              <a
+                class="btn btn-secondary btn-sm"
+                href="https://github.com/gdg-kh/SantaCode/tree/master/2026/submissions/example-santa"
+                target="_blank"
+                rel="noopener"
+                data-i18n="btn_view_example_files"
+              >
+                📂 查看 example-santa 原始檔 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-exchange Gallery Grid (populated automatically from ./cards.json) -->
+        <div id="exchanged-gallery" class="gallery-grid" style="display: none"></div>
+      </section>
+
+      <!-- Section 2: 1 Image (Online) vs 2 Images (12/25 On-Site $5 GCP Bonus) -->
+      <section class="panel" id="editions">
+        <h2 data-i18n="editions_title">🎄 兩種參加規格：線上 1 張圖 vs 12/25 現場 $5 GCP 雙面 2 張圖</h2>
+        <p data-i18n="editions_desc">
+          不管你在線上遠端參加，還是 <strong>12/25（五）來到 GDG Kaohsiung 現場</strong>，都可以透過相同的 GitHub PR 流程交換禮物！
+        </p>
+
+        <div class="tier-compare">
+          <div class="tier-card">
+            <span class="tier-tag">ONLINE / STANDARD · 1 × 1024×768 PNG</span>
+            <h3 data-i18n="tier_online_title">🎄 經典 ASCII 聖誕賀卡（1 張圖）</h3>
+            <p data-i18n="tier_online_desc">適合所有線上與現場開發者，零費用、零 API 門檻：</p>
+            <ul>
+              <li data-i18n="tier_online_1">繳交 <code>card.txt</code>（符合 <code>80×32</code> 規格，手寫、寫程式或工具轉檔皆可）<strong>或</strong> <code>prompt.md</code>（由 GitHub 雲端 AI 幫你轉成 <code>80×32</code> ASCII）。</li>
+              <li data-i18n="tier_online_2">交換時統一算圖成 <strong>1 張 `1024×768` ASCII 聖誕賀卡 PNG</strong>。</li>
+            </ul>
+          </div>
+
+          <div class="tier-card tier-gcp">
+            <span class="tier-tag">12/25 ON-SITE $5 GCP BONUS · 2 × 1024×768 PNG</span>
+            <h3 data-i18n="tier_gcp_title">🖼️ 12/25 現場 $5 GCP 雙面明信片（2 張圖！）</h3>
+            <p data-i18n="tier_gcp_desc">GDG Kaohsiung 12/25 現場參加者每人可領 <strong>$5 美金 GCP 額度</strong>，解鎖雙面明信片：</p>
+            <ul>
+              <li data-i18n="tier_gcp_1">用現場 <strong>Google Colab / Vertex AI 工具</strong>生出專屬聖誕插畫 <code>front.png</code>，並一鍵自動轉出 24-bit 彩色 <code>80×32</code> <code>card.txt</code>！</li>
+              <li data-i18n="tier_gcp_2">資料夾同時放入 <code>card.txt</code> + <code>front.png</code> → 交換產出 <strong>2 張 `1024×768` PNG（正面 AI 圖 + 背面彩色 ASCII 卡）</strong>，畫廊支援翻面欣賞！</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: LeetCode-style 80x32 Output Contract -->
+      <section class="panel" id="leetcode-spec">
+        <h2 data-i18n="spec_title">📐 LeetCode 級輸出規格（PR 自動 Judge 驗證）</h2>
+        <p data-i18n="spec_desc">
+          不限你用手寫、Python/JS/Rust 腳本產生，或用 AI 工具輔助——只要最終放進 GitHub PR 的檔案通過以下規格檢查，就會自動算圖為 <strong>1024×768 PNG</strong> 並合併！
+        </p>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th data-i18n="spec_k_path">投稿路徑</th>
+                <td data-i18n="spec_v_path"><code>2026/submissions/&lt;你的 GitHub ID&gt;/</code>（資料夾名須與 GitHub 帳號一致，禁動 2025 資料）</td>
+              </tr>
+              <tr>
+                <th data-i18n="spec_k_files">允許檔名</th>
+                <td data-i18n="spec_v_files">必交 <code>card.txt</code> 或 <code>prompt.md</code>（二擇一）；12/25 現場可加附 <code>front.png</code> / <code>front.jpg</code> / <code>front.webp</code>（≤ 2 MB）</td>
+              </tr>
+              <tr>
+                <th data-i18n="spec_k_grid">ASCII 畫布尺寸</th>
+                <td data-i18n="spec_v_grid">最多 <strong>80 欄 × 32 行</strong>（內框 <code>960×640 px</code>，每格 <code>12×20 px</code>，加標題與祝福框剛好 <strong>1024×768 px</strong>）</td>
+              </tr>
+              <tr>
+                <th data-i18n="spec_k_chars">允許字元</th>
+                <td data-i18n="spec_v_chars">畫布內僅限<strong>半形可印 ASCII（0x20–0x7E）</strong>，禁 Tab / 全形字 / Emoji 防止跑版；中文標題與祝福語請寫在 YAML Frontmatter</td>
+              </tr>
+              <tr>
+                <th data-i18n="spec_k_color">彩色與主題</th>
+                <td data-i18n="spec_v_color">支援 ANSI SGR 色彩碼（16 色 / 256 色 / 24-bit RGB）與 5 種背景主題：<code>midnight</code>、<code>terminal</code>、<code>crimson</code>、<code>snow</code>、<code>gold</code></td>
+              </tr>
+              <tr>
+                <th data-i18n="spec_k_sec">防攻擊與安全</th>
+                <td data-i18n="spec_v_sec">PR 階段零 AI、零金鑰；所有成品皆為純靜態 PNG 圖片（零 JS / 零 XSS），<code>prompt.md</code> 採無工具 AI + Nonce 邊界防提示詞注入</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="snippet-header">
+          <span>2026/submissions/YOUR_GITHUB_ID/card.txt</span>
+          <button class="btn btn-secondary btn-sm" id="copy-card-snippet" type="button" data-i18n="btn_copy_snippet">
+            📋 複製 card.txt 範本
+          </button>
+        </div>
+        <pre id="card-snippet-code">---
+title: "我的 2026 聖誕賀卡"
+to_message: "祝你聖誕快樂，2027 零 Bug！"
+theme: "midnight"
+---
+        *
+       /|\
+      /*|*\
+     /*o|o*\
+    /*|o|o|*\
+   /_________\
+       |#|
+ MERRY CHRISTMAS 2026</pre>
+      </section>
+
+      <!-- Section 4: Single-Track 5-Step GitHub PR Guide -->
+      <section class="panel" id="how-to">
+        <h2 data-i18n="join_title">🚀 如何參加 SantaCode 2026（統一透過 GitHub PR 投稿）</h2>
+        <p data-i18n="join_intro">
+          所有投稿一律透過 <strong>GitHub Fork + Pull Request</strong> 完成（本網頁僅供說明與開箱畫廊，無需在網頁提交）。活動於 <strong>2026/12/25（五）聖誕節</strong>開獎交換！
+        </p>
+
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong data-i18n="step_1_title">準備你的卡片檔案</strong>
+            <span data-i18n="step_1_desc">
+              選擇任一方式準備檔案：<br />
+              • <strong>手寫 / 寫程式 / 轉圖</strong>：準備符合 <code>80×32</code> 規格的 <code>card.txt</code>（可用 <a href="https://github.com/gdg-kh/SantaCode/blob/master/tools/image_to_ascii.py" target="_blank" rel="noopener">image_to_ascii.py</a> 一鍵把任何圖轉成彩色 ASCII）。<br />
+              • <strong>12/25 現場 $5 GCP 雙面加碼</strong>：直接點開 <a href="https://colab.research.google.com/github/gdg-kh/SantaCode/blob/master/tools/santacode_2026_gcp_colab.ipynb" target="_blank" rel="noopener">Google Colab 一鍵工具</a> 用 $5 GCP 生出 <code>front.png</code> + <code>card.txt</code>。<br />
+              • <strong>純寫提示詞</strong>：準備 <code>prompt.md</code>（15–3000 字，勿含網址）交由雲端 AI 轉為 <code>80×32</code> ASCII。
+            </span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong data-i18n="step_2_title">Fork 專案並建立你的 2026 資料夾</strong>
+            <span data-i18n="step_2_desc">
+              將 <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a> Fork 到自己的 GitHub，建立目錄 <code>2026/submissions/你的GitHub_ID/</code>（或直接用 <a href="https://github.com/gdg-kh/SantaCode/new/master" target="_blank" rel="noopener">GitHub 網頁新增檔案</a> 自動 Fork！請勿更動 2025 的 <code>submissions/</code>）。
+            </span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong data-i18n="step_3_title">放入檔案並（選用）本地驗證</strong>
+            <span data-i18n="step_3_desc">
+              放入 <code>card.txt</code>（或 <code>prompt.md</code>），12/25 現場參加者可再放入 <code>front.png</code>。可參考 <a href="https://github.com/gdg-kh/SantaCode/tree/master/2026/submissions/example-santa" target="_blank" rel="noopener">example-santa 範例</a>，或在本機執行 <code>python3 challenges/2026-card/validator.py 2026/submissions/你的ID/</code> 先測規格。
+            </span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong data-i18n="step_4_title">發送 Pull Request 等待綠勾勾 ✅</strong>
+            <span data-i18n="step_4_desc">
+              對 <code>master</code> 送出 Pull Request。<code>Verify Submission 2026</code> 會像 LeetCode Judge 一樣自動驗證 <code>80×32</code> 規格並試算 <code>1024×768</code> PNG，通過後自動合併！
+            </span>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong data-i18n="step_5_title">📬 Watch Repository（重要！）</strong>
+            <span data-i18n="step_5_desc">
+              點擊專案右上角 <strong>Watch</strong> → <strong>Custom</strong> → 勾選 <strong>Issues ✅</strong>。<br />
+              12/25 交換開獎時系統會發佈總結 Issue 通知大家領取賀卡——<strong style="color: #e5534b">不 Watch 就收不到開獎通知哦！</strong>
+            </span>
+          </div>
+        </div>
+
+        <p style="margin-top: 1rem; font-size: 0.88rem" data-i18n="coc_note">
+          ⚠️ 請遵守 <a href="https://www.facebook.com/groups/GDGKaohsiung/permalink/3401057450144799/" target="_blank" rel="noopener">GDG 高雄行為準則 CoC</a>，違反者將取消資格並列入黑名單。
+        </p>
+      </section>
+
+      <!-- Section 5: 12/25 Cloud Exchange & Security -->
+      <section class="panel" id="exchange-info">
+        <h2 data-i18n="exchange_title">🎁 12/25 雲端交換與零本機執行安全架構</h2>
+        <p data-i18n="exchange_desc_1">
+          <strong>2026/12/25</strong> 活動開獎時，主辦人直接在 GitHub Actions 按下交換按鈕（<strong>絕不在任何人的本機電腦執行</strong>）。系統隨機錯位配對後，把每份作品統一算圖為 <strong>1024×768 PNG</strong>（含 12/25 現場參加者的雙面明信片 2 張圖），自動發佈到 <code>2026/received_gifts/你的ID/</code>、本頁卡片畫廊與開獎 Issue！
+        </p>
+        <p data-i18n="exchange_desc_2">
+          想了解如何架設或主持本活動（包含如何設定 Secret、雲端 DRY RUN 彩排與 2027 擴充方式）？請參閱 <a href="https://github.com/gdg-kh/SantaCode/blob/master/HOST_GUIDE.md" target="_blank" rel="noopener">HOST_GUIDE.md 主持人手冊</a>。
+        </p>
+      </section>
+
+      <!-- 2025 Archive Callout -->
+      <div class="archive-banner" id="archive-2025">
+        <div>
+          <h3 data-i18n="archive_banner_title">📜 回顧首屆 SantaCode 2025（15 棵跨語言聖誕樹）</h3>
+          <p data-i18n="archive_banner_desc">
+            2025 所有參賽程式碼與交換結果原封不動保留！點擊前往 2025 專屬回顧頁，線上欣賞 Python、Kotlin、Rust、Go、Swift、C#、C、JS、Shell 作品。
+          </p>
+        </div>
+        <a class="btn btn-secondary" href="../2025/index.html" data-i18n="archive_banner_btn">
+          前往 SantaCode 2025 回顧頁 →
+        </a>
+      </div>
+
+      <footer>
+        <p>SantaCode 2026 · 2026-12-25 · GDG Kaohsiung · Powered by GitHub Actions &amp; Pages</p>
+        <p><span data-i18n="footer_status">狀態：2026 投稿募集中（12/25 開獎）</span></p>
+      </footer>
+    </div>
+
+    <!-- 1024x768 Postcard Flip Viewer Modal -->
+    <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <h3 class="modal-title" id="modal-card-title">SantaCode 2026 Postcard</h3>
+            <p class="modal-sub" id="modal-card-sub">1024×768 PNG</p>
+          </div>
+          <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-flip-bar" id="modal-flip-bar" style="display: none">
+            <button class="postcard-tab active" id="modal-show-front" type="button">🖼️ Side 1 · 正面 AI 圖 (1024×768)</button>
+            <button class="postcard-tab" id="modal-show-ascii" type="button">🎄 Side 2 · 背面 ASCII 卡 (1024×768)</button>
+          </div>
+          <div class="modal-image-wrap">
+            <img id="modal-card-img" src="" alt="SantaCode 2026 1024x768 Christmas Postcard" />
+          </div>
+          <details id="modal-prompt-details" style="display: none">
+            <summary style="cursor: pointer; color: #e3b341; font-family: var(--font-mono); font-size: 0.82rem">
+              📜 View Original Prompt
+            </summary>
+            <pre id="modal-prompt-text" style="margin-top: 0.65rem; white-space: pre-wrap"></pre>
+          </details>
+          <div class="modal-footer">
+            <span id="modal-greeting-note"></span>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap">
+              <a id="modal-download-link" class="btn btn-secondary btn-sm" href="#" download>⬇️ 下載 PNG</a>
+              <a id="modal-repo-link" class="btn btn-green btn-sm" href="#" target="_blank" rel="noopener">📂 Repo 禮物資料夾 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../shared/events.js"></script>
+    <script src="../shared/nav.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>

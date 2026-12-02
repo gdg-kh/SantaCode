@@ -89,20 +89,45 @@ jobs:
             });
 
             const author = pr.user.login.toLowerCase();
-            const expectedPath = `2026/submissions/${author}/prompt.md`;
-
-            const isSingleSafePrompt =
-              files.length === 1 &&
-              files[0].filename.toLowerCase() === expectedPath &&
-              author !== 'example-santa' &&
-              files[0].status !== 'removed';
-
-            if (!isSingleSafePrompt) {
-              console.log(`PR #${prNumber} is not a single participant prompt.md; skipping auto-merge.`);
+            if (author === 'example-santa' || files.length === 0 || files.length > 3) {
+              console.log(`PR #${prNumber} does not match participant file count; skipping auto-merge.`);
               return;
             }
 
-            // 4. Squash merge & post welcoming trilingual reminder to Watch Issues
+            const allowedNames = new Set([
+              'card.txt',
+              'prompt.md',
+              'front.png',
+              'front.jpg',
+              'front.jpeg',
+              'front.webp',
+            ]);
+            const prefix = `2026/submissions/${author}/`;
+
+            let hasPrimary = false;
+            let hasFront = false;
+            const allSafe = files.every((f) => {
+              const lower = f.filename.toLowerCase();
+              if (!lower.startsWith(prefix)) return false;
+              const rel = lower.slice(prefix.length);
+              if (rel.includes('/') || !allowedNames.has(rel)) return false;
+              if (f.status !== 'removed') {
+                if (rel === 'card.txt' || rel === 'prompt.md') hasPrimary = true;
+                if (rel.startsWith('front.')) hasFront = true;
+              }
+              return true;
+            });
+
+            if (!allSafe || !hasPrimary) {
+              console.log(`PR #${prNumber} failed strict participant submission check; skipping auto-merge.`);
+              return;
+            }
+
+            const editionLabel = hasFront
+              ? '🖼️ **雙面明信片（2 張 1024×768 PNG：正面 AI 圖 + 背面 ASCII 賀卡）**'
+              : '🎄 **經典 ASCII 賀卡（1 張 1024×768 PNG）**';
+
+            // 4. Squash merge & post welcoming reminder to Watch Issues
             try {
               await github.rest.pulls.merge({
                 owner,
@@ -110,7 +135,7 @@ jobs:
                 pull_number: prNumber,
                 sha: run.head_sha,
                 merge_method: 'squash',
-                commit_title: `🎄 Add SantaCode 2026 prompt by @${pr.user.login} (#${prNumber})`,
+                commit_title: `🎄 Add SantaCode 2026 card by @${pr.user.login} (#${prNumber})`,
               });
               console.log(`🎉 Merged PR #${prNumber} cleanly!`);
 
@@ -119,9 +144,10 @@ jobs:
                 repo,
                 issue_number: prNumber,
                 body: [
-                  `🎄 **投稿成功！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
+                  `🎄 **投稿通過 LeetCode 規格驗證並已自動合併！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
                   '',
-                  '你的聖誕卡片提示詞已通過安全檢查並自動合併 ✅ 活動截止後，GitHub 雲端 AI 將把你的提示詞化為專屬聖誕卡並進行神秘交換！',
+                  `- 投稿規格：${editionLabel}`,
+                  '- 開獎日期：**2026/12/25（五）**，系統將於 GitHub 雲端統一算圖為 **1024×768 PNG** 並隨機交換！',
                   '',
                   '📬 **重要提醒 / Important / 重要**：請點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，交換完成開獎時才會第一時間收到通知！',
                 ].join('\n'),

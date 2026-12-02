@@ -322,24 +322,10 @@ function setLanguage(lang) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  let defaultLang = 'zh-TW';
-  const savedLang = localStorage.getItem('santacode_lang');
-  if (savedLang && translations[savedLang]) {
-    defaultLang = savedLang;
-  } else {
-    const browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    if (browserLang.startsWith('ja')) defaultLang = 'ja';
-    else if (browserLang.startsWith('en')) defaultLang = 'en';
-  }
-
-  setLanguage(defaultLang);
-
-  document.querySelectorAll('.lang-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      const selected = e.currentTarget.dataset.lang;
-      setLanguage(selected);
-      localStorage.setItem('santacode_lang', selected);
-    });
+  window.SantaCodeNav.init({
+    activeYear: '2025',
+    rootPrefix: '../',
+    onLangChange: setLanguage,
   });
 
   document.getElementById('tree-modal-close')?.addEventListener('click', closeTreeModal);
