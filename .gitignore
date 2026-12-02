@@ -33,3 +33,5 @@ match_report.csv
 # Temporary files
 *.tmp
 *.bak
+2026/_dry_run/
+

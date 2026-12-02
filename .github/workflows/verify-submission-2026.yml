@@ -1,0 +1,134 @@
+name: Verify Submission 2026
+
+on:
+  pull_request:
+    branches:
+      - master
+
+# Security: strictly read-only, ZERO secrets, ZERO AI calls during PR checks.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Identify & Restrict Changed Files
+        id: files
+        env:
+          PR_USER: ${{ github.event.pull_request.user.login }}
+          AUTHOR_ASSOC: ${{ github.event.pull_request.author_association }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          CHANGED_ALL=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          echo "All changed files:"
+          echo "$CHANGED_ALL"
+
+          # Check if any file is inside 2026/submissions/ (excluding example-santa)
+          SUBMISSION_FILES=$(echo "$CHANGED_ALL" | grep '^2026/submissions/' | grep -v '^2026/submissions/example-santa/' || true)
+          NON_SUBMISSION_FILES=$(echo "$CHANGED_ALL" | grep -v '^2026/submissions/' || true)
+
+          IS_MAINTAINER="false"
+          if [[ "$AUTHOR_ASSOC" == "OWNER" || "$AUTHOR_ASSOC" == "MEMBER" || "$AUTHOR_ASSOC" == "COLLABORATOR" ]]; then
+            IS_MAINTAINER="true"
+          fi
+
+          # Maintainer maintenance PR (docs / workflows / code) that does not touch participant submissions
+          if [ -z "$SUBMISSION_FILES" ] && [ "$IS_MAINTAINER" == "true" ]; then
+            echo "✅ Maintainer non-submission PR detected; skipping participant prompt verification."
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Any participant PR MUST ONLY modify files under 2026/submissions/
+          if [ -n "$NON_SUBMISSION_FILES" ]; then
+            echo "❌ ERROR: You are only allowed to modify files inside '2026/submissions/<YOUR_GITHUB_ID>/'."
+            echo "❌ 錯誤：您只能新增或修改 '2026/submissions/<你的 GitHub ID>/' 資料夾內的檔案（禁止修改 2025 歷史資料或系統檔案）。"
+            echo "❌ エラー：'2026/submissions/<あなたのGitHub ID>/' ディレクトリ内のファイルのみ変更可能です。"
+            echo "Disallowed files:"
+            echo "$NON_SUBMISSION_FILES"
+            exit 1
+          fi
+
+          # Exclude deleted files when running validator
+          ACTIVE_SUBMISSIONS=$(git diff --name-only --diff-filter=d "$BASE_SHA" "$HEAD_SHA" | grep '^2026/submissions/' | grep -v '^2026/submissions/example-santa/' || true)
+
+          if [ -z "$ACTIVE_SUBMISSIONS" ]; then
+            echo "❌ ERROR: No prompt.md found under 2026/submissions/<YOUR_GITHUB_ID>/."
+            echo "❌ 錯誤：請在 2026/submissions/<你的 GitHub ID>/ 下放入 prompt.md。"
+            exit 1
+          fi
+
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          echo "$ACTIVE_SUBMISSIONS" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "has_files=true" >> "$GITHUB_OUTPUT"
+
+      - name: Check 2026 Submission Status
+        if: steps.files.outputs.has_files == 'true'
+        run: |
+          STATUS=$(grep "accepting_submissions:" config/event.yml | awk '{print $2}')
+          if [ "$STATUS" == "false" ]; then
+            echo "⛔️ SUBMISSIONS ARE CLOSED! / 2026 投稿已截止！"
+            exit 1
+          fi
+          echo "✅ SantaCode 2026 submissions are OPEN."
+
+      - name: Validate Identity & Single prompt.md Rule
+        if: steps.files.outputs.has_files == 'true'
+        env:
+          PR_USER: ${{ github.event.pull_request.user.login }}
+        run: |
+          FILES="${{ steps.files.outputs.files }}"
+          COUNT=0
+
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            COUNT=$((COUNT + 1))
+
+            # Must match exactly: 2026/submissions/<USER>/prompt.md
+            TARGET_USER=$(echo "$file" | cut -d'/' -f3)
+            FILE_NAME=$(echo "$file" | cut -d'/' -f4)
+            EXTRA_DEPTH=$(echo "$file" | cut -d'/' -f5)
+
+            if [ "${TARGET_USER,,}" != "${PR_USER,,}" ]; then
+              echo "❌ ERROR: Identity Mismatch!"
+              echo "❌ 錯誤：資料夾名稱 '$TARGET_USER' 與你的 GitHub ID '$PR_USER' 不一致。"
+              exit 1
+            fi
+
+            if [ "$FILE_NAME" != "prompt.md" ] || [ -n "$EXTRA_DEPTH" ]; then
+              echo "❌ ERROR: Only '2026/submissions/$PR_USER/prompt.md' is allowed (found: $file)."
+              echo "❌ 錯誤：資料夾內僅允許放置單一檔案 prompt.md（偵測到：$file）。"
+              exit 1
+            fi
+          done <<< "$FILES"
+
+          if [ "$COUNT" -ne 1 ]; then
+            echo "❌ ERROR: Expected exactly 1 submission file (prompt.md), found $COUNT."
+            exit 1
+          fi
+          echo "✅ Identity & path verified: 2026/submissions/$PR_USER/prompt.md"
+
+      - name: Set up Python
+        if: steps.files.outputs.has_files == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Validate Prompt Format & Screen Prompt Injection
+        if: steps.files.outputs.has_files == 'true'
+        run: |
+          FILES="${{ steps.files.outputs.files }}"
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            echo "---------------------------------------------------"
+            echo "🎄 Validating 2026 Card Prompt: $file"
+            echo "---------------------------------------------------"
+            python3 challenges/2026-card/validator.py "$file"
+          done <<< "$FILES"
