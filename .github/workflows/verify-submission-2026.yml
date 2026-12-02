@@ -22,6 +22,8 @@ jobs:
         env:
           PR_USER: ${{ github.event.pull_request.user.login }}
           AUTHOR_ASSOC: ${{ github.event.pull_request.author_association }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
@@ -33,15 +35,18 @@ jobs:
           SUBMISSION_FILES=$(echo "$CHANGED_ALL" | grep '^2026/submissions/' | grep -v '^2026/submissions/example-santa/' || true)
           NON_SUBMISSION_FILES=$(echo "$CHANGED_ALL" | grep -v '^2026/submissions/' || true)
 
+          # Maintainer if PR comes from a same-repo branch (requires repo write access)
+          # or public author_association is OWNER / MEMBER / COLLABORATOR.
           IS_MAINTAINER="false"
-          if [[ "$AUTHOR_ASSOC" == "OWNER" || "$AUTHOR_ASSOC" == "MEMBER" || "$AUTHOR_ASSOC" == "COLLABORATOR" ]]; then
+          if [[ "$HEAD_REPO" == "$BASE_REPO" || "$AUTHOR_ASSOC" == "OWNER" || "$AUTHOR_ASSOC" == "MEMBER" || "$AUTHOR_ASSOC" == "COLLABORATOR" ]]; then
             IS_MAINTAINER="true"
           fi
 
           # Maintainer maintenance PR (docs / workflows / code) that does not touch participant submissions
           if [ -z "$SUBMISSION_FILES" ] && [ "$IS_MAINTAINER" == "true" ]; then
-            echo "✅ Maintainer non-submission PR detected; skipping participant prompt verification."
+            echo "✅ Maintainer non-submission PR detected; running 2026 unit tests instead of participant path lock."
             echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "run_unit_tests=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -68,6 +73,7 @@ jobs:
           echo "$ACTIVE_SUBMISSIONS" >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"
           echo "has_files=true" >> "$GITHUB_OUTPUT"
+          echo "run_unit_tests=false" >> "$GITHUB_OUTPUT"
 
       - name: Check 2026 Submission Status
         if: steps.files.outputs.has_files == 'true'
@@ -116,7 +122,7 @@ jobs:
           echo "✅ Identity & path verified: 2026/submissions/$PR_USER/prompt.md"
 
       - name: Set up Python
-        if: steps.files.outputs.has_files == 'true'
+        if: steps.files.outputs.has_files == 'true' || steps.files.outputs.run_unit_tests == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -132,3 +138,9 @@ jobs:
             echo "---------------------------------------------------"
             python3 challenges/2026-card/validator.py "$file"
           done <<< "$FILES"
+
+      - name: Run 2026 Unit Tests (Maintainer PR)
+        if: steps.files.outputs.run_unit_tests == 'true'
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 challenges/2026-card/validator.py 2026/submissions/example-santa/prompt.md
