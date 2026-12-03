@@ -19,7 +19,7 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
     steps:
-      - name: Verify PR via API & Squash Merge Safe card.txt Submission
+      - name: Verify PR via API & Squash Merge Safe JS/TS Submission
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -88,7 +88,7 @@ jobs:
               return;
             }
 
-            // 3. Strictly verify ONLY single `2026/submissions/<author>/card.txt` was changed
+            // 3. Strictly verify ONLY single `2026/submissions/<author>/card.js` or `card.ts` was changed
             const { data: files } = await github.rest.pulls.listFiles({
               owner,
               repo,
@@ -97,15 +97,18 @@ jobs:
             });
 
             const author = pr.user.login.toLowerCase();
-            const expectedPath = `2026/submissions/${author}/card.txt`;
-            const isSingleSafeCard =
+            const allowedPaths = new Set([
+              `2026/submissions/${author}/card.js`,
+              `2026/submissions/${author}/card.ts`,
+            ]);
+            const isSingleSafeCode =
               files.length === 1 &&
               author !== 'example-santa' &&
-              files[0].filename.toLowerCase() === expectedPath &&
+              allowedPaths.has(files[0].filename.toLowerCase()) &&
               files[0].status !== 'removed';
 
-            if (!isSingleSafeCard) {
-              console.log(`PR #${prNumber} is not a single participant card.txt; skipping auto-merge.`);
+            if (!isSingleSafeCode) {
+              console.log(`PR #${prNumber} is not a single participant card.js/card.ts; skipping auto-merge.`);
               return;
             }
 
@@ -117,7 +120,7 @@ jobs:
                 pull_number: prNumber,
                 sha: run.head_sha,
                 merge_method: 'squash',
-                commit_title: `🎄 Add SantaCode 2026 card by @${pr.user.login} (#${prNumber})`,
+                commit_title: `🎄 Add SantaCode 2026 card code by @${pr.user.login} (#${prNumber})`,
               });
               console.log(`🎉 Merged PR #${prNumber} cleanly!`);
 
@@ -128,8 +131,8 @@ jobs:
                 body: [
                   `🎄 **投稿成功並已自動合併！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
                   '',
-                  '- 你的 `card.txt` 已通過規格檢查並確認可正常算圖為 **1024×768 PNG** ✅',
-                  '- 投稿收集將於 **2026/12/24 23:59** 截止，我們將於 **2026/12/25（五）19:00** 現場按下交換按鈕開獎，別忘了準備分享你的 ASCII 程式與卡牌！',
+                  '- 你的程式碼已在 **Deno + Docker 斷網沙盒** 中順利執行，並驗證可正常算圖為 **1024×768 PNG** 聖誕賀卡 ✅',
+                  '- 投稿將於 **2026/12/24 23:59** 自動截稿，**2026/12/25（五）19:00** 現場按下交換按鈕開獎，別忘了準備分享你的程式巧思與產生的卡牌！',
                   '',
                   '📬 **重要提醒 / Important / 重要**：請點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 19:00 開獎時才會第一時間收到通知！',
                 ].join('\n'),

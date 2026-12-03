@@ -6,19 +6,25 @@ event:
   date: "2026-12-25"
   exchange_datetime: "2026-12-25T19:00:00+08:00"
   submission_deadline: "2026-12-24T23:59:59+08:00"
-  description: "GDG Kaohsiung Programmer's Secret Santa - 1024x768 ASCII Christmas Card Edition"
+  description: "GDG Kaohsiung Programmer's Secret Santa - Unified JS/TS Generative ASCII Card Edition"
   accepting_submissions: true # Auto-closes after submission_deadline (or set false manually)
 
 challenge:
   # The directory name under 'challenges/'
   id: "2026-card"
-  # Unified LeetCode-style ASCII output contract -> rendered deterministically to 1024x768 PNG
-  submission_filename: "card.txt"
+  # Unified language: pure zero-dependency JavaScript or TypeScript executed in Deno + Docker sandbox
+  language: "JavaScript / TypeScript (Deno)"
+  allowed_filenames:
+    - "card.js"
+    - "card.ts"
+  docker_image: "denoland/deno:alpine"
+  timeout_seconds: 5
+  max_code_bytes: 131072
+  # LeetCode-style stdout output contract -> rendered deterministically to 1024x768 PNG
   ascii_max_cols: 80
   ascii_max_rows: 32
   output_width_px: 1024
   output_height_px: 768
-  max_card_txt_bytes: 131072
   allowed_themes:
     - midnight
     - terminal

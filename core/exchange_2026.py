@@ -1,11 +1,16 @@
 """
-SantaCode 2026 - Deterministic 1024x768 ASCII Christmas Card Secret Santa Exchange
+SantaCode 2026 - Unified JS/TS Sandboxed Secret Santa Exchange (Deno + Docker -> 1024x768 PNG)
 
-Runs 100% inside GitHub Actions (zero AI API keys, zero local machine execution, zero XSS):
-1. Discovers valid participant submissions in `2026/submissions/<GitHub_ID>/card.txt`.
+Runs 100% inside GitHub Actions (zero AI API keys, dual Deno + Docker sandbox, zero XSS):
+1. Discovers valid participant submissions in `2026/submissions/<GitHub_ID>/card.js` (or `card.ts`).
 2. Performs random derangement shuffle (nobody gets their own card).
-3. Deterministically renders every card into an exact 1024x768 PNG (`ascii_1024x768.png`).
-4. Delivers PNGs + raw card copies into `2026/received_gifts/<receiver>/` and
+3. Executes each sender's JS/TS program inside an isolated, network-disabled, read-only,
+   non-root Deno Docker container, passing the receiver's GitHub ID as CLI arg 0 so cards
+   can dynamically personalize greetings for the recipient!
+4. Validates stdout against the strict 80x32 ASCII contract (falling back safely to an
+   official backup card if any unexpected runtime issue occurs) and renders an exact
+   1024x768 PNG (`ascii_1024x768.png`).
+5. Delivers PNGs + source copies into `2026/received_gifts/<receiver>/` and
    `docs/2026/cards/<receiver>/`, updates `docs/2026/cards.json`, and writes
    `2026/final_issue_body.md` for the 12/25 19:00 live GitHub Issue reveal.
 
@@ -31,7 +36,7 @@ sys.path.insert(0, str(CARD_CHALLENGE_DIR))
 
 from ascii_renderer import build_official_backup_ascii, render_ascii_card_png  # noqa: E402
 from ascii_spec import CardMeta, parse_ascii_grid  # noqa: E402
-from validator import validate_submission_dir  # noqa: E402
+from validator import ALLOWED_CODE_FILENAMES, validate_submission_dir  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -47,8 +52,9 @@ def get_participants(submissions_dir: Path, include_example: bool = False) -> Li
             continue
         if not include_example and user_dir.name == "example-santa":
             continue
-        if (user_dir / "card.txt").exists():
-            participants.append({"id": user_dir.name, "dir": user_dir})
+        code_file = next((user_dir / name for name in sorted(ALLOWED_CODE_FILENAMES) if (user_dir / name).exists()), None)
+        if code_file is not None:
+            participants.append({"id": user_dir.name, "dir": user_dir, "code_file": code_file})
     return participants
 
 
@@ -77,9 +83,10 @@ def run_exchange(
     docs_cards_root: Path,
     docs_manifest_path: Path,
     issue_body_path: Path,
+    runtime: str = "auto",
     include_example: bool = False,
 ) -> int:
-    logger.info("🎅 Starting SantaCode 2026 (1024x768 ASCII Christmas Card Exchange)... 🎄")
+    logger.info("🎅 Starting SantaCode 2026 (JS/TS Deno Sandbox -> 1024x768 PNG Exchange)... 🎄")
 
     participants = get_participants(submissions_dir, include_example=include_example)
     count = len(participants)
@@ -112,6 +119,7 @@ def run_exchange(
     repo_name = os.environ.get("GITHUB_REPOSITORY", "gdg-kh/SantaCode")
     branch_name = os.environ.get("GITHUB_REF_NAME", "master")
     repo_tree_url = f"{server_url}/{repo_name}/tree/{branch_name}"
+    repo_blob_url = f"{server_url}/{repo_name}/blob/{branch_name}"
     pages_base = build_pages_base_url(repo_name)
     pages_2026_url = f"{pages_base}/2026/"
 
@@ -122,20 +130,30 @@ def run_exchange(
         sender_id = sender["id"]
         receiver_id = receiver["id"]
         sender_dir: Path = sender["dir"]
-        logger.info("🎁 Processing: %s -> %s", sender_id, receiver_id)
+        code_file: Path = sender["code_file"]
+        logger.info("🎁 Executing %s (%s) -> @%s", sender_id, code_file.name, receiver_id)
 
-        valid_ok, bundle, val_errors = validate_submission_dir(sender_dir)
-        if not valid_ok or bundle is None or bundle.ascii_grid is None or bundle.card_txt_path is None:
-            logger.warning("Submission from %s failed validation: %s", sender_id, val_errors)
-            meta = CardMeta()
+        valid_ok, bundle, val_errors = validate_submission_dir(
+            sender_dir,
+            receiver_id=receiver_id,
+            runtime=runtime,
+        )
+        if not valid_ok or bundle is None or bundle.ascii_grid is None:
+            logger.warning("Submission from %s failed sandbox execution/validation: %s", sender_id, val_errors)
+            meta = CardMeta(
+                title=f"SantaCode 2026 Card from @{sender_id}",
+                to_message=f"Merry Christmas @{receiver_id}!",
+            )
             ascii_raw_text = build_official_backup_ascii(sender_id, receiver_id, "SANTACODE 2026 BACKUP")
             grid, _ = parse_ascii_grid(ascii_raw_text)
             status = "Fallback"
+            used_runtime = runtime
         else:
             meta = bundle.meta
             grid = bundle.ascii_grid
-            ascii_raw_text = bundle.card_txt_path.read_text(encoding="utf-8", errors="replace")
+            ascii_raw_text = bundle.rendered_stdout
             status = "Success"
+            used_runtime = bundle.runtime_used
 
         receiver_gift_dir = gifts_root / receiver_id
         receiver_gift_dir.mkdir(parents=True, exist_ok=True)
@@ -151,15 +169,20 @@ def run_exchange(
             output_path=ascii_png_repo,
         )
         shutil.copy2(ascii_png_repo, docs_card_dir / "ascii_1024x768.png")
-        (receiver_gift_dir / f"from_{sender_id}_card.txt").write_text(ascii_raw_text, encoding="utf-8")
+
+        # Preserve both rendered ASCII output and sender's JS/TS source code for inspection
+        (receiver_gift_dir / f"from_{sender_id}_output.txt").write_text(ascii_raw_text, encoding="utf-8")
+        copied_code_name = f"from_{sender_id}_{code_file.name}"
+        shutil.copy2(code_file, receiver_gift_dir / copied_code_name)
 
         live_gallery_url = f"{pages_2026_url}#card-{receiver_id}"
         repo_gift_url = f"{repo_tree_url}/2026/received_gifts/{receiver_id}"
+        source_code_url = f"{repo_blob_url}/2026/submissions/{sender_id}/{code_file.name}"
 
         md_content = f"""# 🎄 SantaCode 2026 Gift for @{receiver_id} (from @{sender_id})
 
 - **Title**: {meta.title}
-- **Theme**: `{meta.theme}` · **Status**: {status}
+- **Code**: [`{code_file.name}`]({source_code_url}) · **Sandbox**: `{used_runtime}` · **Theme**: `{meta.theme}` · **Status**: {status}
 - **Online Gallery**: [✨ View on SantaCode 2026 Gallery]({live_gallery_url})
 
 ## 💌 Greeting Message
@@ -170,7 +193,7 @@ def run_exchange(
 
 ![ASCII Christmas Card 1024x768](./ascii_1024x768.png)
 
-*(Raw ASCII saved as `from_{sender_id}_card.txt`)*
+*(Source code saved as `{copied_code_name}` · Raw stdout saved as `from_{sender_id}_output.txt`)*
 """
         (receiver_gift_dir / f"gift_from_{sender_id}.md").write_text(md_content, encoding="utf-8")
 
@@ -179,10 +202,12 @@ def run_exchange(
                 "sender": sender_id,
                 "receiver": receiver_id,
                 "title": meta.title,
+                "code_file": code_file.name,
                 "theme": meta.theme,
                 "status": status,
                 "live_gallery_url": live_gallery_url,
                 "repo_gift_url": repo_gift_url,
+                "source_code_url": source_code_url,
             }
         )
 
@@ -191,11 +216,13 @@ def run_exchange(
                 "receiver": receiver_id,
                 "sender": sender_id,
                 "title": meta.title,
+                "codeFile": code_file.name,
                 "theme": meta.theme,
                 "toMessage": meta.to_message,
                 "status": status,
                 "asciiImagePath": f"cards/{receiver_id}/ascii_1024x768.png",
                 "repoUrl": repo_gift_url,
+                "sourceCodeUrl": source_code_url,
             }
         )
 
@@ -203,6 +230,7 @@ def run_exchange(
     manifest = {
         "year": 2026,
         "eventDate": "2026-12-25",
+        "language": "JavaScript / TypeScript (Deno)",
         "status": "exchanged",
         "exchangedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "participantCount": len(manifest_cards),
@@ -213,26 +241,36 @@ def run_exchange(
     issue_body_path.parent.mkdir(parents=True, exist_ok=True)
     with issue_body_path.open("w", encoding="utf-8") as f:
         f.write("# 🎄 SantaCode 2026 聖誕賀卡交換開獎！（2026/12/25 19:00）\n\n")
-        f.write("所有參與者的 `card.txt` 都已統一算圖為 **1024×768 PNG** 聖誕賀卡並完成神秘交換！\n")
-        f.write(f"快前往 **[SantaCode 2026 賀卡畫廊]({pages_2026_url})** 開箱你收到的聖誕卡，也歡迎現場介紹你的 ASCII 程式與卡牌：\n\n")
-        f.write("| Receiver (收禮者) | Sender (送禮者) | 賀卡標題 | 主題 | 狀態 | 領取連結 |\n")
+        f.write("所有參與者的 `card.js` / `card.ts` 都已在 **GitHub 雲端 Deno 斷網沙盒** 中安全執行並算圖為 **1024×768 PNG** 聖誕賀卡！\n")
+        f.write(f"快前往 **[SantaCode 2026 賀卡畫廊]({pages_2026_url})** 開箱你的專屬卡片，也歡迎現場分享你的程式巧思與卡牌：\n\n")
+        f.write("| Receiver (收禮者) | Sender (送禮者) | 賀卡標題 | 程式 | 狀態 | 領取與原始碼 |\n")
         f.write("| :--- | :--- | :--- | :--- | :--- | :--- |\n")
         for row in results:
             status_emoji = "✅" if row["status"] == "Success" else "🛡️ (Backup)"
             safe_title = row["title"].replace("|", "\\|")
-            links = f"[✨ 畫廊開箱]({row['live_gallery_url']}) · [📂 Repo 圖檔]({row['repo_gift_url']})"
+            links = (
+                f"[✨ 畫廊開箱]({row['live_gallery_url']}) · "
+                f"[💻 原始碼]({row['source_code_url']}) · "
+                f"[📂 圖檔]({row['repo_gift_url']})"
+            )
             f.write(
-                f"| @{row['receiver']} | @{row['sender']} | {safe_title} | `{row['theme']}` | {status_emoji} | {links} |\n"
+                f"| @{row['receiver']} | @{row['sender']} | {safe_title} | `{row['code_file']}` | {status_emoji} | {links} |\n"
             )
         f.write("\n---\n")
-        f.write("*本活動由 GDG Kaohsiung · SantaCode 2026（12/25 19:00）自動化交換系統執行。祝聖誕快樂、2027 零 Bug！* 🎅🎄\n")
+        f.write("*本活動由 GDG Kaohsiung · SantaCode 2026（12/25 19:00）Deno + Docker 雲端沙盒系統執行。祝聖誕快樂、2027 零 Bug！* 🎅🎄\n")
 
-    logger.info("✅ SantaCode 2026 Exchange complete! (%d cards rendered)", len(results))
+    logger.info("✅ SantaCode 2026 Exchange complete! (%d cards generated & rendered)", len(results))
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="SantaCode 2026 1024x768 ASCII Card Exchange")
+    parser = argparse.ArgumentParser(description="SantaCode 2026 JS/TS Sandboxed ASCII Card Exchange")
+    parser.add_argument(
+        "--runtime",
+        default="auto",
+        choices=["auto", "docker-deno", "deno", "node"],
+        help="Sandbox runtime (CI uses docker-deno)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Output into 2026/_dry_run without touching live paths")
     parser.add_argument("--include-example", action="store_true", help="Include example-santa for testing")
     args = parser.parse_args()
@@ -256,6 +294,7 @@ def main() -> int:
         docs_cards_root=docs_cards_root,
         docs_manifest_path=docs_manifest_path,
         issue_body_path=issue_body_path,
+        runtime=args.runtime,
         include_example=args.include_example,
     )
 
