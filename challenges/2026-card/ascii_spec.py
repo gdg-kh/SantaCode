@@ -24,12 +24,8 @@ CELL_W = 12
 CELL_H = 20
 
 MAX_CARD_TXT_BYTES = 128 * 1024  # 128 KB (plenty for 80x32 24-bit truecolor ANSI)
-MAX_PROMPT_BYTES = 16 * 1024  # 16 KB
-MAX_FRONT_IMAGE_BYTES = 2 * 1024 * 1024  # 2 MB
-MAX_FRONT_IMAGE_DIM = 4096
 
 ALLOWED_THEMES = {"midnight", "terminal", "crimson", "snow", "gold"}
-ALLOWED_FRONT_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 
 RGB = Tuple[int, int, int]
 

@@ -19,7 +19,7 @@ jobs:
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'success'
     steps:
-      - name: Verify PR via API & Squash Merge Safe Submission
+      - name: Verify PR via API & Squash Merge Safe card.txt Submission
         uses: actions/github-script@v7
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -28,7 +28,7 @@ jobs:
             const owner = context.repo.owner;
             const repo = context.repo.repo;
 
-            // 1. Check accepting_submissions flag on base branch (master)
+            // 1. Check accepting_submissions flag & 2026/12/24 23:59 UTC+8 deadline on master
             const { data: cfgFile } = await github.rest.repos.getContent({
               owner,
               repo,
@@ -40,6 +40,14 @@ jobs:
             if (!acceptingMatch || acceptingMatch[1] !== 'true') {
               console.log('⛔ Submissions are currently closed; skipping auto-merge.');
               return;
+            }
+            const deadlineMatch = cfgText.match(/submission_deadline:\s*"([^"]+)"/);
+            if (deadlineMatch) {
+              const deadlineMs = Date.parse(deadlineMatch[1]);
+              if (!Number.isNaN(deadlineMs) && Date.now() > deadlineMs) {
+                console.log(`⛔ Past submission deadline (${deadlineMatch[1]}); skipping auto-merge.`);
+                return;
+              }
             }
 
             // 2. Locate the exact open PR for this workflow run (handles fork PRs reliably)
@@ -80,7 +88,7 @@ jobs:
               return;
             }
 
-            // 3. Strictly verify changed files via API (never auto-merge code/workflow/2025 edits!)
+            // 3. Strictly verify ONLY single `2026/submissions/<author>/card.txt` was changed
             const { data: files } = await github.rest.pulls.listFiles({
               owner,
               repo,
@@ -89,45 +97,19 @@ jobs:
             });
 
             const author = pr.user.login.toLowerCase();
-            if (author === 'example-santa' || files.length === 0 || files.length > 3) {
-              console.log(`PR #${prNumber} does not match participant file count; skipping auto-merge.`);
+            const expectedPath = `2026/submissions/${author}/card.txt`;
+            const isSingleSafeCard =
+              files.length === 1 &&
+              author !== 'example-santa' &&
+              files[0].filename.toLowerCase() === expectedPath &&
+              files[0].status !== 'removed';
+
+            if (!isSingleSafeCard) {
+              console.log(`PR #${prNumber} is not a single participant card.txt; skipping auto-merge.`);
               return;
             }
 
-            const allowedNames = new Set([
-              'card.txt',
-              'prompt.md',
-              'front.png',
-              'front.jpg',
-              'front.jpeg',
-              'front.webp',
-            ]);
-            const prefix = `2026/submissions/${author}/`;
-
-            let hasPrimary = false;
-            let hasFront = false;
-            const allSafe = files.every((f) => {
-              const lower = f.filename.toLowerCase();
-              if (!lower.startsWith(prefix)) return false;
-              const rel = lower.slice(prefix.length);
-              if (rel.includes('/') || !allowedNames.has(rel)) return false;
-              if (f.status !== 'removed') {
-                if (rel === 'card.txt' || rel === 'prompt.md') hasPrimary = true;
-                if (rel.startsWith('front.')) hasFront = true;
-              }
-              return true;
-            });
-
-            if (!allSafe || !hasPrimary) {
-              console.log(`PR #${prNumber} failed strict participant submission check; skipping auto-merge.`);
-              return;
-            }
-
-            const editionLabel = hasFront
-              ? '🖼️ **雙面明信片（2 張 1024×768 PNG：正面 AI 圖 + 背面 ASCII 賀卡）**'
-              : '🎄 **經典 ASCII 賀卡（1 張 1024×768 PNG）**';
-
-            // 4. Squash merge & post welcoming reminder to Watch Issues
+            // 4. Squash merge & post welcoming reminder to Watch Issues and attend 12/25 19:00
             try {
               await github.rest.pulls.merge({
                 owner,
@@ -144,12 +126,12 @@ jobs:
                 repo,
                 issue_number: prNumber,
                 body: [
-                  `🎄 **投稿通過 LeetCode 規格驗證並已自動合併！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
+                  `🎄 **投稿成功並已自動合併！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
                   '',
-                  `- 投稿規格：${editionLabel}`,
-                  '- 開獎日期：**2026/12/25（五）**，系統將於 GitHub 雲端統一算圖為 **1024×768 PNG** 並隨機交換！',
+                  '- 你的 `card.txt` 已通過規格檢查並確認可正常算圖為 **1024×768 PNG** ✅',
+                  '- 投稿收集將於 **2026/12/24 23:59** 截止，我們將於 **2026/12/25（五）19:00** 現場按下交換按鈕開獎，別忘了準備分享你的 ASCII 程式與卡牌！',
                   '',
-                  '📬 **重要提醒 / Important / 重要**：請點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，交換完成開獎時才會第一時間收到通知！',
+                  '📬 **重要提醒 / Important / 重要**：請點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 19:00 開獎時才會第一時間收到通知！',
                 ].join('\n'),
               });
             } catch (error) {

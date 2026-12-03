@@ -1411,6 +1411,52 @@ footer p {
   flex-wrap: wrap;
 }
 
+.event-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.25rem 0 1.25rem;
+}
+
+.event-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.82rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.event-pill-accent {
+  border-color: rgba(227, 179, 65, 0.55);
+  background: rgba(227, 179, 65, 0.1);
+  color: var(--accent-gold);
+}
+
+.readme-callout {
+  margin-top: 1.35rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: rgba(63, 185, 80, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.readme-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
 /* ==========================================================================
    Responsive Adjustments
    ========================================================================== */

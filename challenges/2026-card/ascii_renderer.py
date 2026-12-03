@@ -1,23 +1,19 @@
 """
-SantaCode 2026 - Deterministic 1024x768 PNG Postcard Renderer
+SantaCode 2026 - Deterministic 1024x768 PNG ASCII Christmas Card Renderer
 
-Renders:
-1. `render_ascii_card_png(...)`:
-   Draws any LeetCode-spec 80x32 ASCII/ANSI grid onto an exact 1024x768 PNG
-   holiday postcard with bundled monospace typography, 5 themes, and CJK-capable
-   header/footer captions. Zero browser drift, zero XSS!
-2. `render_front_postcard_png(...)`:
-   Frames an on-site attendee's $5 GCP AI artwork (`front.png`/`jpg`/`webp`)
-   into a matching 1024x768 PNG front postcard (re-encoded cleanly with EXIF stripped).
+Renders any LeetCode-spec 80x32 ASCII/ANSI grid (`card.txt`) onto an exact
+1024x768 PNG holiday card with bundled monospace typography, 5 themes, and
+CJK-capable header/footer captions. Zero browser drift, zero XSS, zero AI keys!
 """
 
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont
 
 from ascii_spec import (
     CANVAS_HEIGHT,
@@ -30,9 +26,6 @@ from ascii_spec import (
     Cell,
     RGB,
 )
-
-# Prevent decompression bombs on untrusted uploaded front images
-Image.MAX_IMAGE_PIXELS = 25_000_000
 
 THEMES: Dict[str, Dict[str, RGB]] = {
     "midnight": {
@@ -148,10 +141,9 @@ def render_ascii_card_png(
     sender_id: str,
     receiver_id: str,
     output_path: Path,
-    double_sided: bool = False,
 ) -> Path:
     """
-    Renders a validated 80x32 ASCII/ANSI grid to an exact 1024x768 PNG postcard.
+    Renders a validated 80x32 ASCII/ANSI grid to an exact 1024x768 PNG card.
     Layout:
       - Full image   : 1024 x 768
       - Outer frame  : (14, 14) .. (1010, 754)
@@ -225,7 +217,7 @@ def render_ascii_card_png(
                 draw.text((px + 1, py + 1), cell.ch, font=font_to_use, fill=color)
 
     # Footer bar
-    side_tag = "[2/2 ASCII BACK · 1024x768]" if double_sided else "[1/1 ASCII CARD · 1024x768]"
+    side_tag = "[SANTACODE 2026 · 1024x768]"
     side_w = int(draw.textlength(side_tag, font=mono_sm))
     draw.text((CANVAS_WIDTH - 32 - side_w, 726), side_tag, font=mono_sm, fill=palette["muted"])
 
@@ -244,62 +236,50 @@ def render_ascii_card_png(
     return output_path
 
 
-def render_front_postcard_png(
-    source_image_path: Path,
-    meta: CardMeta,
+def build_official_backup_ascii(
     sender_id: str,
     receiver_id: str,
-    output_path: Path,
-) -> Path:
-    """
-    Safely loads an attendee's $5 GCP AI artwork (stripping EXIF/metadata) and frames
-    it into a matching 1024x768 PNG front postcard.
-    """
-    palette = THEMES.get(meta.theme, THEMES["midnight"])
-    canvas = Image.new("RGB", (CANVAS_WIDTH, CANVAS_HEIGHT), palette["bg"])
-    draw = ImageDraw.Draw(canvas)
+    subtitle: str = "MERRY CHRISTMAS 2026",
+) -> str:
+    """Guaranteed spec-compliant 80x32 backup ASCII card if a stored submission fails validation."""
+    from ascii_spec import ANSI_SGR_RE
 
-    draw.rounded_rectangle(
-        (12, 12, CANVAS_WIDTH - 13, CANVAS_HEIGHT - 13),
-        radius=16,
-        fill=palette["panel"],
-        outline=palette["gold"],
-        width=2,
-    )
+    safe_sender = re.sub(r"[^A-Za-z0-9_.-]", "", sender_id)[:22] or "santa"
+    safe_receiver = re.sub(r"[^A-Za-z0-9_.-]", "", receiver_id)[:22] or "friend"
+    safe_sub = re.sub(r"[^\x20-\x7e]", "", subtitle)[:50] or "MERRY CHRISTMAS 2026"
 
-    # Artwork area: 976 x 656 inside the postcard frame
-    art_x0, art_y0 = 24, 24
-    art_w, art_h = CANVAS_WIDTH - 48, 656
+    w = 78
 
-    with Image.open(source_image_path) as src:
-        rgb_src = ImageOps.exif_transpose(src).convert("RGB")
-        fitted = ImageOps.fit(rgb_src, (art_w, art_h), method=Image.Resampling.LANCZOS)
+    def box_line(colored_inner: str, color: str = "37") -> str:
+        vis_len = len(ANSI_SGR_RE.sub("", colored_inner))
+        pad_total = max(0, w - 2 - vis_len)
+        left = pad_total // 2
+        right = pad_total - left
+        return f"\x1b[93m|\x1b[0m{' ' * left}\x1b[{color}m{colored_inner}\x1b[0m{' ' * right}\x1b[93m|\x1b[0m"
 
-    canvas.paste(fitted, (art_x0, art_y0))
-    draw.rectangle((art_x0, art_y0, art_x0 + art_w - 1, art_y0 + art_h - 1), outline=palette["border"], width=2)
+    border = "\x1b[93m+" + "=" * (w - 2) + "+\x1b[0m"
+    lines = [
+        border,
+        box_line("  *  .     *      .    SANTACODE 2026      .     *     .  *  ", "96"),
+        box_line(f"---  {safe_sub}  ---", "93"),
+        box_line(""),
+        box_line("             *             ", "93;1"),
+        box_line("            /^\\            ", "92"),
+        box_line("           /*o*\\           ", "92"),
+        box_line("          /o*+*o\\          ", "92"),
+        box_line("         /*+o*o+*\\         ", "92"),
+        box_line("        /o*+*o*+*o\\        ", "92"),
+        box_line("       /*o*+*o*+*o*\\       ", "92"),
+        box_line("      /o*+*o*+*o*+*o\\      ", "92"),
+        box_line("     /*o*+*o*+*o*+*o*\\     ", "92"),
+        box_line("    /o*+*o*+*o*+*o*+*o\\    ", "92"),
+        box_line("   /===================\\   ", "92"),
+        box_line("           |###|           ", "33"),
+        box_line("        [__]###[__]        ", "91"),
+        box_line(""),
+        box_line(f"To: @{safe_receiver}   <--->   From: @{safe_sender}", "97;1"),
+        box_line("GDG Kaohsiung - Dec 25, 2026 - 1024x768 ASCII Edition", "36"),
+        border,
+    ]
+    return "\n".join(lines) + "\n"
 
-    # Bottom postcard caption strip (y = 690 .. 750)
-    mono_sm = _load_font(MONO_FONT_CANDIDATES, size=13)
-    ui_title = _load_font(UI_FONT_CANDIDATES, size=18)
-    ui_caption = _load_font(UI_FONT_CANDIDATES, size=14)
-
-    side_tag = "[1/2 AI FRONT · 12/25 GCP BONUS]"
-    side_w = int(draw.textlength(side_tag, font=mono_sm))
-    draw.text((CANVAS_WIDTH - 32 - side_w, 696), side_tag, font=mono_sm, fill=palette["gold"])
-
-    safe_title = _truncate_text(draw, meta.title, ui_title, CANVAS_WIDTH - side_w - 90)
-    draw.text((32, 691), safe_title, font=ui_title, fill=palette["fg"])
-
-    pair_text = f"To @{receiver_id}  ·  From @{sender_id}  ·  SantaCode 2026 (12/25)"
-    pair_w = int(draw.textlength(pair_text, font=mono_sm))
-    draw.text((32, 725), pair_text, font=mono_sm, fill=palette["accent"])
-
-    msg_x = 32 + pair_w + 18
-    msg_max_w = CANVAS_WIDTH - 32 - msg_x
-    if msg_max_w > 100 and meta.to_message:
-        safe_msg = _truncate_text(draw, meta.to_message, ui_caption, msg_max_w)
-        draw.text((msg_x, 722), safe_msg, font=ui_caption, fill=palette["muted"])
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(output_path, format="PNG", optimize=True)
-    return output_path

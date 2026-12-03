@@ -1,118 +1,182 @@
-# SantaCode 2026 🎅🎄
+# 🎄 SantaCode — GDG Kaohsiung 聖誕賀卡交換禮物
 
-歡迎來到 GDG Kaohsiung 工程師的聖誕交換賀卡活動！（**2026/12/25 聖誕節單獨舉辦**）  
-Welcome to GDG Kaohsiung's Programmer's Secret Santa! (**Standalone Event on Dec 25, 2026**)
+> **[🌐 2026 活動官網（怎麼玩）](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎁 2025 交換禮物回顧（15 棵樹）](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 主持人手冊 (HOST_GUIDE.md)](./HOST_GUIDE.md)**
+>
+> *English version below / [Jump to English README](#-english-version)*
 
-🌐 **2026 活動網站 / 2026 Website**: https://gdg-kh.github.io/SantaCode/2026/  
-📜 **2025 歷史回顧 / 2025 Archive**: https://gdg-kh.github.io/SantaCode/2025/  
-☁️ **12/25 現場 $5 GCP 工具 / On-Site Colab**: [Open in Google Colab](https://colab.research.google.com/github/gdg-kh/SantaCode/blob/master/tools/santacode_2026_gcp_colab.ipynb) · [`tools/`](tools/)  
-🎙️ **主持人操作手冊 / Host Guide**: [HOST_GUIDE.md](HOST_GUIDE.md)
-
-> 🌍 **Language Navigation**: [🇹🇼 繁體中文](#-繁體中文) · [🇬🇧 English](#-english)
+**SantaCode 2026** 是由 **GDG Kaohsiung** 獨立舉辦的聖誕節開發者交換禮物活動！
+今年改為 **LeetCode 風格統一規格**：不限你用手寫、寫任何程式語言、或用 AI 工具輔助，只要最終產出一份符合規格的 `card.txt` 並在 **2026/12/24 23:59 (UTC+8) 前發 Pull Request**，**2026/12/25（五）晚上 19:00** 現場按下交換按鈕後，系統會將所有人的 `card.txt` 統一算圖為 **1024×768 PNG 聖誕賀卡**（絕不跑版！），並在 GitHub Issues 揭曉交換結果，現場大家再輪流介紹自己的 ASCII 程式與產生的卡牌！
 
 ---
 
-## 🇹🇼 繁體中文
+## 📅 2026 重要時程
 
-### ✨ 2026 全新玩法：LeetCode 規格 `1024×768` ASCII 聖誕賀卡 + 12/25 現場 $5 GCP 雙面明信片！
+- **投稿截止**：**2026/12/24（四）23:59（UTC+8）**（時間到後 GitHub Actions 會自動停止收件）
+- **現場開獎與作品分享**：**2026/12/25（五）19:00**（GDG Kaohsiung 獨立舉辦）
+- **統一繳交檔案**：`2026/submissions/<你的 GitHub ID>/card.txt`
 
-- **舉辦日期**：**2026/12/25（五）聖誕節當天單獨舉辦**（不限手寫、寫程式或使用 AI，像 LeetCode 一樣只驗證最終輸出格式！）
-- **絕不跑版、零 XSS 風險**：所有作品都由 GitHub Actions 使用統一等寬字體算圖為精準 **`1024×768` PNG 圖片**，不管在手機、電腦、GitHub Issue 或社群分享都像素一致！
+---
 
-#### 兩種參加規格（同一套 GitHub PR 流程！）
+## 🚀 快速投稿步驟（Fork + PR）
 
-| 參與方式 | 投稿檔案（放於 `2026/submissions/<你的ID>/`） | 交換收到的成果 |
-| :--- | :--- | :--- |
-| **🎄 線上／一般參加者（1 張圖）** | 必交 `card.txt`（手寫、寫程式或轉檔）**或** `prompt.md`（由 GitHub 雲端 AI 產生 `80×32` ASCII） | **1 張 `1024×768` ASCII 聖誕賀卡 PNG** |
-| **🖼️ 12/25 現場參加者（$5 GCP 加碼 → 2 張雙面明信片！）** | 使用現場領取的 **$5 美金 GCP 額度**產生 `front.png`（AI 聖誕封面圖）+ `card.txt`（一鍵轉 24-bit 全彩 `80×32` ASCII） | **2 張 `1024×768` PNG（正面 AI 圖 + 背面彩色 ASCII 卡，網站支援翻面！）** |
+1. **Fork 本專案**：點擊右上角 **Fork**，將 `gdg-kh/SantaCode` 複製到自己的帳號（或直接在網頁新增檔案自動 Fork）。
+2. **建立唯一檔案**：新增 `2026/submissions/<你的 GitHub ID>/card.txt`（資料夾名稱須與你的 GitHub 帳號一致）。
+   > ⚠️ **嚴格規則**：Pull Request **只能新增或修改你自己的 `2026/submissions/<你的 GitHub ID>/card.txt`**。只要修改到 `2026/submissions/` 以外的任何檔案（包含 2025 的 `submissions/`、網站或系統檔），GitHub Action 會立刻紅燈失敗！
+3. **發送 Pull Request 到 `master`**：
+   - `Verify Submission 2026` 會自動檢查路徑、投稿時間（2026/12/24 23:59 前）、`80×32` 規格並實際測試算圖為 `1024×768` PNG。
+   - 綠燈通過後，`Auto-merge 2026 Submission PR` 會在數秒內自動合併並留言確認！
+4. **開啟通知**：點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 19:00 開獎時才會第一時間收到通知！
 
-### 📐 LeetCode 級 `80×32` 輸出規格
+---
 
-- **路徑鎖定（ID Match）**：僅可新增 `2026/submissions/<你的 GitHub ID>/`（禁動 2025 歷史資料）。
-- **允許檔名**：必交 `card.txt` 或 `prompt.md`；12/25 現場可加附 `front.png` / `front.jpg` / `front.webp`（上限 2 MB）。
-- **`card.txt` 畫布規範**：
-  - 最多 **`80` 欄 × `32` 行**（上限 128 KB），內框 `960×640 px` 加上標題與祝福邊框剛好 **`1024×768 px`**。
-  - 畫布僅限 **半形可印 ASCII（`0x20–0x7E`）**，禁用 Tab、全形中文字與 Emoji 以防止跑版；中文標題與祝福語請寫在 YAML Frontmatter。
-  - 支援 **ANSI SGR 色彩碼**（16 色 / 256 色 / 24-bit RGB）與 5 種背景主題：`midnight`、`terminal`、`crimson`、`snow`、`gold`。
-- **`prompt.md` 規範**：正文 **15 ～ 3,000 字**（上限 16 KB），禁外部網址（`http://` / `https://`）、禁 Prompt Injection 與 `<script>`；雲端生成採無工具 AI + Nonce 邊界防護。
-- **行為準則（CoC）**：請遵守 [GDG 高雄行為準則](https://www.facebook.com/groups/GDGKaohsiung/permalink/3401057450144799/)，違反者將取消資格並列入黑名單。
+## 📐 `card.txt` 技術規格（LeetCode 風格 Judge）
 
-### 🚀 如何參加（統一透過 GitHub Fork + PR）
+不限製作方式（手寫、Python / JS / Go / Rust 腳本、或 AI 輔助皆可），只要最終放進 PR 的 `card.txt` 通過以下規格即可：
 
-1. **準備檔案**：
-   - 手寫 / 寫程式 / 圖片轉檔：建立 `card.txt`（可用 [`tools/image_to_ascii.py`](tools/image_to_ascii.py) 一鍵把任何圖片轉成 24-bit 彩色 `80×32` ASCII）。
-   - **12/25 現場 $5 GCP 雙面明信片**：直接點開 [Google Colab 一鍵產生器](https://colab.research.google.com/github/gdg-kh/SantaCode/blob/master/tools/santacode_2026_gcp_colab.ipynb) 或執行 [`tools/generate_with_gcp.py`](tools/generate_with_gcp.py)，3 分鐘產出 `front.png` + `card.txt`。
-   - 純寫提示詞：建立 `prompt.md` 交由 GitHub 雲端 AI 生成 `80×32` ASCII。
-2. **Fork 專案**：將 [gdg-kh/SantaCode](https://github.com/gdg-kh/SantaCode) Fork 到你的 GitHub，建立 `2026/submissions/<你的 GitHub ID>/`（也可直接使用 [GitHub 網頁新增檔案](https://github.com/gdg-kh/SantaCode/new/master) 自動 Fork）。
-3. **放入檔案**：放入 `card.txt`（或 `prompt.md`）與選填的 `front.png`，參考 [`2026/submissions/example-santa/`](2026/submissions/example-santa/)。
-4. **發送 Pull Request**：送出 PR 至 `master`，`Verify Submission 2026` 會像 LeetCode Judge 自動檢查規格並試算 `1024×768` PNG，通過綠勾勾 ✅ 即自動合併！
-5. **📬 Watch Repository（重要！）**：點擊專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 開獎時才會第一時間收到通知！
+| 項目 | 規定 |
+| :--- | :--- |
+| **檔案路徑** | `2026/submissions/<你的 GitHub ID>/card.txt`（單一檔案，禁止子資料夾或其他檔案） |
+| **檔案大小** | UTF-8 純文字，上限 `128 KB` |
+| **YAML Frontmatter（選填）** | 檔案開頭以 `---` 包覆，可設定 `title`（最多 60 字）、`to_message`（最多 140 字）、`theme`（皆支援中文、英文、日文） |
+| **主題（`theme`）** | `midnight`（預設）、`terminal`、`crimson`、`snow`、`gold` |
+| **ASCII 畫布尺寸** | 最多 **80 欄 × 32 行**（算圖內框 `960×640 px`，每格 `12×20 px`，加上標題與祝福列剛好輸出 **`1024×768 px` PNG**） |
+| **畫布允許字元** | 僅限**半形可印 ASCII（`0x20–0x7E`）**，**禁止 Tab（請用空白鍵）、禁止全形中文與 Emoji**（避免等寬網格錯位；中文祝福請寫在 Frontmatter 的 `title` 與 `to_message`） |
+| **彩色支援（選填）** | 支援標準 ANSI SGR 色彩控制碼（不計入 80 欄寬度）：Reset (`0`)、Bold (`1`)、16 色 (`30–37`, `40–47`, `90–97`, `100–107`)、256 色 (`38;5;N` / `48;5;N`)、24-bit TrueColor RGB (`38;2;R;G;B` / `48;2;R;G;B`) |
 
-### 🧪 本地規格檢查與轉檔工具（選用）
+### `card.txt` 範本
+
+可參考官方範例 [2026/submissions/example-santa/card.txt](./2026/submissions/example-santa/card.txt)，或直接複製以下最簡範本開始：
+
+```text
+---
+title: "我的 2026 聖誕賀卡"
+to_message: "祝你聖誕快樂，2027 零 Bug、PR 秒過！"
+theme: "midnight"
+---
+          *
+         /|\
+        /*|*\
+       /*o|o*\
+      /*|o|o|*\
+     /_________\
+         |#|
+  MERRY CHRISTMAS 2026
+```
+
+---
+
+## 🛠️ 本機驗證與輔助工具（選用）
+
+發 PR 前想先在本機預覽你的 `1024×768` PNG 成品，或把任何圖片轉成合規彩色 `card.txt`，只需安裝 Pillow：
+
+```bash
+pip install pillow
+```
+
+### 1. 本機規格檢查＋預覽算圖（與 GitHub Actions Judge 完全一致）
+
+```bash
+python3 challenges/2026-card/validator.py 2026/submissions/<你的ID> --render-check /tmp/preview
+# 通過後可打開 /tmp/preview/ascii_1024x768.png 查看成品！
+```
+
+### 2. 圖片轉 `80×32` 彩色 ASCII `card.txt` 工具
+
+詳細參數見 [tools/README.md](./tools/README.md)：
+
+```bash
+python3 tools/image_to_ascii.py my_art.png \
+  -o 2026/submissions/<你的ID>/card.txt \
+  --title "高雄星夜聖誕" \
+  --message "Merry Christmas 2026!" \
+  --theme midnight \
+  --color truecolor \
+  --preview /tmp/preview_1024x768.png
+```
+
+---
+
+## 🛡️ 系統架構與安全設計
+
+- **零不可信程式碼執行**：PR 與交換階段完全不執行任何參與者的程式碼，也沒有瀏覽器 HTML/JS XSS 風險——所有成品都是純靜態 `1024×768` PNG 圖片。
+- **零外部 AI API 依賴**：交換流程 100% 確定性（Pillow + 系統等寬與 CJK 字型），不需配置任何付費 API Key，12/25 19:00 現場按下按鈕約 20–30 秒即可全數開獎完成。
+- **嚴格路徑鎖與自動截止**：
+  - [verify-submission-2026.yml](./.github/workflows/verify-submission-2026.yml) 僅具唯讀權限，嚴格禁止修改 `2026/submissions/` 以外的任何檔案，並在 `2026/12/24 23:59:59 (UTC+8)` 後自動關閉收件。
+  - [auto-merge.yml](./.github/workflows/auto-merge.yml) 採用 `workflow_run`（符合 2026/12/02 起 GitHub 停用 `pull_request_target` 政策），不 checkout Fork 程式碼，僅對通過檢查的單一 `card.txt` PR 執行 Squash Merge。
+- **2025 歷史資料完整封存**：2025 的 `submissions/`、`received_gifts/`、`final_issue_body.md`、`challenges/2025-tree/` 與 [docs/2025/](./docs/2025/) 均完整保留不受異動。
+
+---
+
+<a id="-english-version"></a>
+
+# 🎄 SantaCode — GDG Kaohsiung Secret Santa Card Exchange (English)
+
+> **[🌐 2026 Event Website (How to Play)](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎁 2025 Archive (15 Trees)](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 Host Guide (HOST_GUIDE.md)](./HOST_GUIDE.md)**
+
+**SantaCode 2026** is a developer Secret Santa holiday card exchange hosted by **GDG Kaohsiung**!
+Using a **LeetCode-style unified output contract**, you can craft your card by hand, write a script in any language, or use AI—just submit a single `card.txt` via Pull Request before **Dec 24, 2026 at 23:59 (UTC+8)**. On **Dec 25, 2026 at 19:00**, the host clicks the exchange button to deterministically render every card into a crisp **1024×768 PNG** (zero browser layout drift!), publish the Secret Santa reveal in GitHub Issues, and kick off on-site demos where everyone showcases their ASCII generator program & card!
+
+## 📅 Schedule
+
+- **Submission Deadline**: **2026-12-24 23:59 (UTC+8)** (automatically enforced by GitHub Actions)
+- **Live Reveal & Show-and-Tell**: **2026-12-25 (Fri) 19:00** (GDG Kaohsiung standalone event)
+- **Unified Submission File**: `2026/submissions/<YOUR_GITHUB_ID>/card.txt`
+
+## 🚀 How to Submit
+
+1. **Fork** `gdg-kh/SantaCode`.
+2. Add **only** one file: `2026/submissions/<YOUR_GITHUB_ID>/card.txt` (folder name must match your GitHub username).
+   - ⚠️ Modifying **any** file outside `2026/submissions/` (including 2025 archives or site/system files) immediately fails CI.
+3. Open a **Pull Request** to `master`. Once `Verify Submission 2026` passes, your PR auto-merges cleanly.
+4. Click **Watch → Custom → Issues** at the top-right of this repo so you receive your gift notification on Dec 25 at 19:00!
+
+## 📐 `card.txt` Technical Contract
+
+- **Path**: `2026/submissions/<YOUR_GITHUB_ID>/card.txt` (single file, UTF-8, max `128 KB`).
+- **Optional YAML Frontmatter**: `title` (max 60 chars), `to_message` (max 140 chars), `theme` (`midnight` | `terminal` | `crimson` | `snow` | `gold`). CJK text is fully supported in `title` and `to_message`.
+- **ASCII Grid**: Max **80 columns × 32 rows** of printable half-width ASCII (`0x20–0x7E`). No tabs, no wide CJK/emoji characters inside the ASCII canvas (ensures exact `960×640` grid alignment inside the `1024×768` PNG).
+- **Optional ANSI Color**: ANSI SGR escape sequences (`0`, `1`, 16-color, 256-color `38;5;N`, 24-bit RGB `38;2;R;G;B`) are supported and excluded from column width counting.
+
+## 🛠️ Local Preview & Helper Tools
 
 ```bash
 pip install pillow
 
-# 驗證自己的投稿資料夾並試算 1024x768 PNG 預覽
-python3 challenges/2026-card/validator.py 2026/submissions/YOUR_GITHUB_ID/ --render-check /tmp/preview
+# Run the exact same Judge + 1024x768 PNG render check locally
+python3 challenges/2026-card/validator.py 2026/submissions/<YOUR_ID> --render-check /tmp/preview
 
-# 把任意圖片一鍵轉成 80x32 24-bit 彩色 ASCII card.txt
-python3 tools/image_to_ascii.py front.png -o 2026/submissions/YOUR_GITHUB_ID/card.txt --preview /tmp/ascii_1024x768.png
+# Optional: convert any image into a spec-compliant 80x32 colored ASCII card.txt
+python3 tools/image_to_ascii.py my_art.png \
+  -o 2026/submissions/<YOUR_ID>/card.txt \
+  --title "My Christmas Card" \
+  --message "Merry Christmas 2026!" \
+  --color truecolor \
+  --preview /tmp/preview_1024x768.png
 ```
 
-### 🛠️ 主持人與擴充手冊
-
-完整的 GitHub Actions 設定、$5 GCP 現場引導、雲端 `DRY RUN` 演練、12/25 開獎 SOP 與 **2027 網站擴充方式**，請參閱 **[HOST_GUIDE.md](HOST_GUIDE.md)**。
-
 ---
 
-## 🇬🇧 English
+## 📁 Repository Layout
 
-### ✨ SantaCode 2026: LeetCode-Spec `1024×768` ASCII Postcards + Dec 25 On-Site $5 GCP Double-Sided Edition!
+```text
+SantaCode/
+├── config/event.yml                  # 2026 schedule, 12/24 23:59 cutoff & spec settings
+├── 2026/
+│   ├── submissions/<GitHub_ID>/      # 2026 participant card.txt files
+│   └── received_gifts/               # Generated 1024x768 PNGs after 12/25 19:00 reveal
+├── challenges/2026-card/             # 80x32 spec parser, Pillow 1024x768 renderer & validator
+├── core/
+│   ├── exchange_2026.py              # Deterministic 2026 Secret Santa exchange script
+│   └── post_issue_2026.py            # Publishes 2026 reveal table to GitHub Issues
+├── tools/image_to_ascii.py           # Optional local image -> 80x32 card.txt converter
+├── docs/
+│   ├── shared/                       # Multi-year event registry (events.js) & nav (nav.js)
+│   ├── 2026/                         # 2026 attendee website & live gallery
+│   └── 2025/                         # Preserved 2025 interactive tree archive (15 trees)
+├── submissions/ & received_gifts/    # Preserved 2025 historical archive (read-only)
+└── HOST_GUIDE.md                     # Organizer runbook & 2027+ expansion SOP
+```
 
-- **Event Date**: **Dec 25, 2026 (Standalone Christmas Event by GDG Kaohsiung)** — hand-craft it, script it, or prompt AI; just like LeetCode, only the output contract matters!
-- **Zero Layout Drift & Zero XSS**: GitHub Actions renders every entry with unified bundled monospace/CJK fonts into deterministic **`1024×768` PNG** postcard(s) — crisp on every phone, desktop, GitHub Issue, and social platform.
+## 📜 License
 
-#### Two Participation Tiers (Same GitHub PR Flow!)
-
-| Tier | Files inside `2026/submissions/<YOUR_ID>/` | Exchanged Gift |
-| :--- | :--- | :--- |
-| **🎄 Online / Standard (1 Image)** | Required: `card.txt` (hand-crafted, coded, or converted) **or** `prompt.md` (cloud AI generates `80×32` ASCII) | **1 × `1024×768` ASCII Christmas Card PNG** |
-| **🖼️ Dec 25 On-Site $5 GCP Bonus (2 Images!)** | Use your on-site **$5 USD GCP Credit** to generate `front.png` + `card.txt` (auto-converted 24-bit colored `80×32` ASCII) | **2 × `1024×768` PNGs (AI Front Cover + Colored ASCII Back, flip-able in gallery!)** |
-
-### 📐 LeetCode-Style `80×32` Output Contract
-
-- **Folder Match**: Only touch `2026/submissions/<YOUR_GITHUB_ID>/` (archived 2025 folders are strictly read-only).
-- **Allowed Files**: `card.txt` or `prompt.md` (required), plus optional `front.png` / `front.jpg` / `front.webp` (≤ 2 MB) for Dec 25 on-site attendees.
-- **`card.txt` Canvas**:
-  - Max **80 columns × 32 rows** (max 128 KB). Rendered at `12×20 px`/cell (`960×640 px`) inside a festive frame = exact **`1024×768 px`**.
-  - **Half-width printable ASCII (`0x20–0x7E`) only** inside the grid (no tabs, CJK, or emoji so alignment never shifts; put CJK title & greeting in YAML frontmatter).
-  - Supports **ANSI SGR color codes** (16 / 256 / 24-bit RGB) and 5 themes: `midnight`, `terminal`, `crimson`, `snow`, `gold`.
-- **`prompt.md` Contract**: 15–3,000 chars UTF-8 (max 16 KB), no external URLs, screened for prompt injection; processed in GitHub Cloud with tool-less AI and randomized nonce boundaries.
-- **Code of Conduct**: Follow the [GDG Kaohsiung CoC](https://www.facebook.com/groups/GDGKaohsiung/permalink/3401057450144799/).
-
-### 🚀 How to Join (GitHub Fork + Pull Request)
-
-1. **Create Your Files**:
-   - Write/code `card.txt` or convert any image via [`tools/image_to_ascii.py`](tools/image_to_ascii.py).
-   - **Dec 25 On-Site $5 GCP Attendees**: Click [Open in Google Colab](https://colab.research.google.com/github/gdg-kh/SantaCode/blob/master/tools/santacode_2026_gcp_colab.ipynb) (or run [`tools/generate_with_gcp.py`](tools/generate_with_gcp.py)) to generate both `front.png` and colored `card.txt` in 3 minutes.
-   - Or submit a `prompt.md` for cloud AI generation.
-2. **Fork & Create Folder**: Fork [gdg-kh/SantaCode](https://github.com/gdg-kh/SantaCode) and add `2026/submissions/<YOUR_GITHUB_ID>/` (or use [GitHub Web New File](https://github.com/gdg-kh/SantaCode/new/master) to auto-fork).
-3. **Add Files**: Place `card.txt` (or `prompt.md`) and optional `front.png` (see [`2026/submissions/example-santa/`](2026/submissions/example-santa/)).
-4. **Open Pull Request**: Submit to `master` and wait for the green check ✅ from `Verify Submission 2026` (auto-merges via secure `workflow_run`).
-5. **📬 Watch Repository**: Click **Watch → Custom → Issues ✅** so you get notified on Dec 25 when postcards are revealed!
-
-### 🛠️ Host Guide & Multi-Year Expansion
-
-See **[HOST_GUIDE.md](HOST_GUIDE.md)** for GitHub Secrets setup, cloud `DRY RUN` testing, the Dec 25 live exchange SOP, and how to add `2027` in 3 steps using `docs/shared/events.js`.
-
----
-
-## 📜 SantaCode 2025 Archive / 2025 首屆活動完整保留
-
-All 2025 submissions and delivered gifts remain completely untouched:
-
-- 🌐 **2025 Archive Page (15 interactive terminal trees)**: https://gdg-kh.github.io/SantaCode/2025/
-- 📂 **2025 Submissions**: [`submissions/`](submissions/)
-- 🎁 **2025 Received Gifts**: [`received_gifts/`](received_gifts/)
-- 📋 **2025 Exchange Pairing Table**: [`final_issue_body.md`](final_issue_body.md)
+MIT License — Hosted with ❤️ by **GDG Kaohsiung**.

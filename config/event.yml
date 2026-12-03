@@ -4,40 +4,27 @@ event:
   name: "SantaCode 2026"
   year: 2026
   date: "2026-12-25"
-  description: "Programmer's Secret Santa - 1024x768 ASCII & Double-Sided Postcard Edition"
-  accepting_submissions: true # Set to false before running exchange on 12/25
+  exchange_datetime: "2026-12-25T19:00:00+08:00"
+  submission_deadline: "2026-12-24T23:59:59+08:00"
+  description: "GDG Kaohsiung Programmer's Secret Santa - 1024x768 ASCII Christmas Card Edition"
+  accepting_submissions: true # Auto-closes after submission_deadline (or set false manually)
 
 challenge:
   # The directory name under 'challenges/'
   id: "2026-card"
-  # LeetCode-style ASCII output contract -> rendered deterministically to 1024x768 PNG
+  # Unified LeetCode-style ASCII output contract -> rendered deterministically to 1024x768 PNG
+  submission_filename: "card.txt"
   ascii_max_cols: 80
   ascii_max_rows: 32
   output_width_px: 1024
   output_height_px: 768
-  # Allowed prompt length when submitting prompt.md
-  min_prompt_chars: 15
-  max_prompt_chars: 3000
-  # File size limits
   max_card_txt_bytes: 131072
-  max_prompt_bytes: 16384
-  max_front_image_bytes: 2097152 # 2 MB optional 12/25 $5 GCP front artwork
   allowed_themes:
     - midnight
     - terminal
     - crimson
     - snow
     - gold
-
-ai:
-  # Used only when a participant submits prompt.md without card.txt
-  # auto | gemini | copilot | openai | mock
-  provider: "auto"
-  gemini_model: "gemini-3.5-flash-lite"
-  gemini_image_model: "gemini-3.1-flash-lite-image"
-  openai_model: "gpt-4.1-mini"
-  copilot_model: ""
-  timeout_seconds: 120
 
 paths:
   submissions: "2026/submissions"
