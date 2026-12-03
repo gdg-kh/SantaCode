@@ -1,27 +1,12 @@
-name: Gift Exchange 2026 (1024x768 PNG - Admin Only)
+name: Gift Exchange 2026 (JS/TS Deno Sandbox - Admin Only)
 
 on:
   workflow_dispatch:
     inputs:
       confirm_exchange:
-        description: 'Type "MERRY CHRISTMAS 2026" to run live exchange on 12/25, or "DRY RUN" to test safely'
+        description: 'Type "MERRY CHRISTMAS 2026" to run live exchange at 12/25 19:00, or "DRY RUN" to test safely'
         required: true
         default: 'DRY RUN'
-      ai_provider:
-        description: 'Cloud AI provider (only used for prompt.md submissions without card.txt)'
-        type: choice
-        required: true
-        default: 'auto'
-        options:
-          - auto
-          - gemini
-          - copilot
-          - openai
-          - mock
-      model_override:
-        description: 'Optional text model override (leave blank for default)'
-        required: false
-        default: ''
       include_example:
         description: 'Include example-santa (useful for DRY RUN testing)'
         type: boolean
@@ -38,7 +23,7 @@ jobs:
     if: >-
       github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026' ||
       github.event.inputs.confirm_exchange == 'DRY RUN'
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -48,49 +33,23 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Install Pillow & Monospace/CJK Fonts (Deterministic 1024x768 Renderer)
+      - name: Install Pillow, Fonts & Pull Deno Sandbox Image
         run: |
           python3 -m pip install --upgrade pip
           pip install pillow
           sudo apt-get -qq update
           sudo apt-get -qq install -y fonts-dejavu-core fonts-noto-cjk >/dev/null
+          docker pull --quiet denoland/deno:alpine
 
-      - name: Set up Node.js (for Copilot CLI when enabled)
-        if: github.event.inputs.ai_provider == 'copilot' || github.event.inputs.ai_provider == 'auto'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install @github/copilot CLI (when Copilot token is configured)
-        if: github.event.inputs.ai_provider == 'copilot' || github.event.inputs.ai_provider == 'auto'
-        env:
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-          AI_PROVIDER: ${{ github.event.inputs.ai_provider }}
-        run: |
-          if [ "$AI_PROVIDER" == "copilot" ] || [ -n "$COPILOT_GITHUB_TOKEN" ]; then
-            npm install -g @github/copilot
-          else
-            echo "Skipping @github/copilot install (COPILOT_GITHUB_TOKEN not set)."
-          fi
-
-      - name: Run Cloud 1024x768 ASCII & Double-Sided Postcard Exchange
+      - name: Run Dual-Sandbox JS/TS Exchange (Deno + Docker -> 1024x768 PNG)
         env:
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
-          INPUT_PROVIDER: ${{ github.event.inputs.ai_provider }}
-          INPUT_MODEL: ${{ github.event.inputs.model_override }}
           INPUT_INCLUDE_EXAMPLE: ${{ github.event.inputs.include_example }}
           INPUT_CONFIRM: ${{ github.event.inputs.confirm_exchange }}
         run: |
-          ARGS=(--provider "$INPUT_PROVIDER")
-          if [ -n "$INPUT_MODEL" ]; then
-            ARGS+=(--model "$INPUT_MODEL")
-          fi
+          ARGS=(--runtime docker-deno)
           if [ "$INPUT_INCLUDE_EXAMPLE" == "true" ]; then
             ARGS+=(--include-example)
           fi
@@ -98,7 +57,7 @@ jobs:
             ARGS+=(--dry-run)
             echo "🧪 Running in DRY RUN mode (no git commit, no Issue posted)..."
           else
-            echo "🎅 Running LIVE SantaCode 2026 Exchange (12/25)..."
+            echo "🎅 Running LIVE SantaCode 2026 Exchange (12/25 19:00)..."
           fi
           python3 core/exchange_2026.py "${ARGS[@]}"
 
@@ -110,7 +69,7 @@ jobs:
           path: 2026/_dry_run/
           retention-days: 7
 
-      - name: Commit and Push 2026 1024x768 Postcards & Gallery
+      - name: Commit and Push 2026 1024x768 Cards & Gallery
         if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
         run: |
           git config --global user.name "SantaCode Bot"
@@ -121,7 +80,7 @@ jobs:
           git pull origin ${{ github.ref_name }}
 
           git add -f 2026/received_gifts/ 2026/final_issue_body.md docs/2026/cards/ docs/2026/cards.json
-          git commit -m "🎄 Deliver SantaCode 2026 1024x768 postcards [skip ci]" || echo "No changes to commit"
+          git commit -m "🎄 Deliver SantaCode 2026 1024x768 ASCII cards [skip ci]" || echo "No changes to commit"
           git push origin ${{ github.ref_name }}
 
       - name: Post 2026 Summary Announcement Issue

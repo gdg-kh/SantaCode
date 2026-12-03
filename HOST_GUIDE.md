@@ -1,122 +1,130 @@
-# 🎙️ SantaCode 2026 主持人操作手冊（Host & Admin Guide）
+# 🧑‍🏫 SantaCode 2026 主持人實戰手冊（Host Guide）
 
-本文件專為 **GDG Kaohsiung SantaCode 2026（12/25 聖誕節單獨舉辦）** 活動主持人與管理員設計，涵蓋 **活動前設定、12/25 現場 \$5 GCP 額度帶活動流程、雲端彩排、開獎交換 SOP、異常排解，以及明年（2027）網站擴充指南**。
-
-> [!IMPORTANT]
-> **零本機執行原則 + 零 XSS 安全保障**：
-> 1. 整套驗證與交換算圖 **100% 在 GitHub Actions 雲端執行**，主持人無須在本機跑任何參賽者檔案。
-> 2. 最終產出物全面為 **靜態 `1024×768` PNG 圖片**（不再執行任何參賽者 HTML/JS），從根本杜絕瀏覽器跑版與 XSS 風險！
+> 本手冊專為 **GDG Kaohsiung** 活動主持人與維運團隊設計。
+> 涵蓋：**賽前設定（零 API Key、零 GCP 維運）、12/24 23:59 自動截稿、12/25 19:00 現場一鍵開獎流程、故障備案、選配現場 \$5 GCP 彩蛋玩法**，以及 **2027+ 年度網站擴充 SOP**。
 
 ---
 
-## 📋 活動設計速覽（12/25 單獨舉辦）
+## 📅 活動總覽
 
-- **線上／一般參加者（1 張圖）**：交 `card.txt`（手寫 / 寫程式 / 圖片轉檔，符合 `80×32` LeetCode 規格）或 `prompt.md` → 交換後收到 **1 張 `1024×768` ASCII 聖誕賀卡 PNG**。
-- **12/25 現場參加者（\$5 美金 GCP 額度 → 升級 2 張圖雙面明信片！）**：現場用 \$5 GCP（透過我們附的 Google Colab 一鍵工具）生出 `front.png` 並一鍵自動轉成 24-bit 全彩 `80×32` `card.txt`，一起送 PR → 交換後收到 **正面 AI 圖 `1024×768` ＋ 背面全彩 ASCII `1024×768`（2 張圖，畫廊可翻面）**！
+- **主辦單位**：GDG Kaohsiung（獨立舉辦）
+- **投稿截止**：**2026/12/24（四）23:59（UTC+8）**（由 `config/event.yml` 自動生效）
+- **現場活動**：**2026/12/25（五）19:00**（現場按鈕開獎 ＋ 參加者輪流介紹自己的 JS/TS 程式與卡牌）
+- **統一投稿語言**：**JavaScript / TypeScript**（每人僅交單一檔案 `2026/submissions/<GitHub_ID>/card.js` 或 `card.ts`）
+- **雲端執行與算圖**：GitHub Actions 內建 **Deno + Docker 雙重斷網沙盒**（`denoland/deno:alpine`，零權限、斷網、唯讀、5 秒逾時）→ 確定性輸出 **`1024×768` PNG**（**零費用、零 API Key、零跑版、零 XSS**）
 
 ---
 
-## 1. 活動前一次性環境設定（全程 GitHub 網頁版）
+## 1️⃣ 活動上線前檢查（只需 3 分鐘，免設任何 API Key！）
 
-### 1.1 檢查 GitHub Actions 權限
-前往 **Settings → Actions → General**：
-1. **Actions permissions**：選 `Allow all actions and reusable workflows`。
-2. **Workflow permissions**：選 **`Read and write permissions`**，並勾選 **`Allow GitHub Actions to create and approve pull requests`**。
-3. 按 **Save**。
-*(註：本專案的 [auto-merge.yml](.github/workflows/auto-merge.yml) 已採用安全的 `workflow_run`，完全相容 2026/12/02 起公開 Repo 預設封鎖 `pull_request_target` 政策。)*
+全程跑在 GitHub Actions Public Repo 免費額度，**完全不需要任何 AI API Key 或額外 GCP 伺服器**：
 
-### 1.2 確認 GitHub Pages
-前往 **Settings → Pages**：確認為 `master` 分支 `/docs`。
-- 主入口（自動導向最新年度）：`https://gdg-kh.github.io/SantaCode/`
-- 2026 永久網址：`https://gdg-kh.github.io/SantaCode/2026/`
-- 2025 永久回顧頁：`https://gdg-kh.github.io/SantaCode/2025/`
+### 1.1 GitHub Repo Actions 權限
+前往 **Settings → Actions → General → Workflow permissions**：
+- 勾選 **Read and write permissions**（讓 `auto-merge.yml` 與 `exchange-2026.yml` 能合併 PR、push 成品與發佈開獎 Issue）。
 
-### 1.3 設定雲端 AI 金鑰（僅供處理只交 `prompt.md` 的線上參加者）
-如果所有人都交 `card.txt`，交換時 **完全不花任何 API 費用**！但為了讓只交 `prompt.md` 的參加者也能在雲端順利生卡，建議到 **Settings → Secrets and variables → Actions → New repository secret** 擇一設定：
+### 1.2 GitHub Pages 設定
+前往 **Settings → Pages**：
+- Source 確認為 `Deploy from a branch`，Branch 為 `master`，Folder 為 `/docs`。
+- 確認兩個頁面皆可正常瀏覽：
+  - 2026 活動首頁：`https://gdg-kh.github.io/SantaCode/`（自動導向 `/2026/`）
+  - 2025 歷史回顧：`https://gdg-kh.github.io/SantaCode/2025/`
 
-| 方案 | Secret 名稱 | 說明 |
+### 1.3 確認 `config/event.yml` 設定
+檢查 [config/event.yml](./config/event.yml)：
+- `accepting_submissions: true`
+- `submission_deadline: "2026-12-24T23:59:59+08:00"`
+- `exchange_datetime: "2026-12-25T19:00:00+08:00"`
+
+### 1.4 活動前 Dry-Run 演練（強烈建議 12/24 白天先按一次）
+1. 前往 GitHub → **Actions** → **Gift Exchange 2026 (JS/TS Deno Sandbox - Admin Only)**。
+2. 點 **Run workflow**：
+   - `confirm_exchange`：`DRY RUN`
+   - `include_example`：若還未滿 2 位投稿者可勾選 `true`，否則保持 `false`
+3. 等待約 25–35 秒綠燈後，可下載 Artifact `santacode-2026-dry-run-preview` 預覽所有 `1024×768` PNG 與 `final_issue_body.md`（Dry Run 完全不會改到 `master` 或發 Issue）。
+
+---
+
+## 2️⃣ 投稿期間管理（即日起 ～ 12/24 23:59）
+
+- **全自動審核、沙盒試跑與合併**：
+  - 參與者發 PR 後，[verify-submission-2026.yml](./.github/workflows/verify-submission-2026.yml) 會自動執行：
+    1. **嚴格路徑鎖**：若修改到 `2026/submissions/` 以外的任何檔案（包含 2025 的 `submissions/`、網站或 workflow），Action 立刻紅燈失敗。
+    2. **單一檔案與身分驗證**：只能包含單一 `2026/submissions/<PR作者>/card.js` 或 `card.ts`。
+    3. **時間窗口檢查**：超過 `2026-12-24T23:59:59+08:00` 或 `accepting_submissions: false` 立刻拒絕。
+    4. **雙重安全沙盒實跑 + 算圖實測**：靜態安檢後在 `denoland/deno:alpine` 斷網唯讀 Docker 沙盒執行程式碼（帶入 `gdg-friend`），驗證 `stdout` 嚴格符合 `80×32` 並實測輸出 `1024×768` PNG。
+    5. 通過後由 [auto-merge.yml](./.github/workflows/auto-merge.yml) 自動 Squash Merge 並留言提醒開啟 **Watch → Custom → Issues**。
+- **2026/12/24 23:59 自動停止收集**：
+  - 時間一到系統就會自動拒絕任何新投稿 PR 與自動合併（就算半夜沒手動改檔也不會漏接！）。
+  - 12/25 白天可順手把 [config/event.yml](./config/event.yml) 的 `accepting_submissions` 改為 `false` 雙重確認，並檢查至少有 **2 位以上**投稿者（`example-santa` 不算在內）。
+
+---
+
+## 3️⃣ 12/25（五）19:00 現場流程與開獎 SOP
+
+### 建議現場時間表（約 2 小時）
+
+| 時間 | 環節 | 主持人重點 |
 | :--- | :--- | :--- |
-| **方案 A（推薦 / GDG）** | `GEMINI_API_KEY` | 從 Google AI Studio 取得。若開通 Paid Tier（可使用主辦人的 \$5 GCP 額度！），系統會自動用 Gemini 生圖再轉 24-bit 全彩 `80×32` ASCII；若用免費版則自動改由文字模型生成 `80×32` ASCII。 |
-| **方案 B（GitHub 原生）** | `COPILOT_GITHUB_TOKEN` | Fine-grained PAT 勾選 `Copilot Requests`（註：GitHub Models 已於 2026/07/30 退役；系統以嚴格無工具模式呼叫 Copilot CLI）。 |
-| **方案 C（OpenAI 相容）** | `OPENAI_API_KEY` | 可搭配 Variable `OPENAI_BASE_URL` 接 Azure AI Foundry / OpenRouter 等端點。 |
+| **18:45–19:00** | 報到與暖場 | 投影開好 `https://gdg-kh.github.io/SantaCode/2026/` 與 GitHub Actions 頁面，提醒大家確認已 Watch Issues |
+| **19:00–19:10** | 🎄 **現場按鈕開獎！** | 投影大螢幕倒數 3-2-1，按下 `Gift Exchange 2026` 交換按鈕（約 **30 秒**全數雲端執行並開獎完成！） |
+| **19:10–19:20** | 🎁 開箱時刻 | 打開自動發佈的 **GitHub 開獎 Issue** 與重新整理 **2026 官網畫廊**，大家現場欣賞自己抽到的 `1024×768` 聖誕卡（還能看到卡片上動態印著自己的名字！） |
+| **19:20–20:30** | 💻 **JS/TS 程式與卡牌分享** | 現場參與者輪流上台／投影（每人約 3–5 分鐘），點開畫廊裡的「💻 查看原作者程式碼」，介紹自己怎麼寫（或跟 AI 協作）做出這張 ASCII 賀卡！ |
+| **20:30–21:00** | ☕ 交流 / 合照 / 選配彩蛋 | 自由交流、大合照（若當天有發放 \$5 GCP Credit，可進行下方「附錄 A」選配彩蛋） |
+
+### 現場按鈕開獎操作步驟（19:00 倒數用！）
+
+1. 前往 GitHub → **Actions** → **Gift Exchange 2026 (JS/TS Deno Sandbox - Admin Only)**。
+2. 點擊右側 **Run workflow**：
+   - `confirm_exchange`：輸入 **`MERRY CHRISTMAS 2026`**（須完全相符）
+   - `include_example`：保持 **`false`**
+3. 點擊綠色 **Run workflow**！
+4. 約 30 秒跑完後，系統會自動完成四件事：
+   - 隨機錯位配對（確保沒人抽到自己的卡）
+   - 在 Deno + Docker 斷網沙盒內逐一執行每個人的 `card.js` / `card.ts`，並動態傳入收禮人 ID
+   - 產出 `1024×768` PNG 與原始碼備份至 `2026/received_gifts/<receiver>/` 與 `docs/2026/cards/<receiver>/`，並更新 `docs/2026/cards.json`（約 1 分鐘內官網切換為 **2026 賀卡畫廊**！）
+   - 自動發佈 **「🎄 SantaCode 2026 聖誕賀卡交換派發完成！（12/25 現場開獎）」** GitHub Issue 並 `@` 全體參與者！
 
 ---
 
-## 2. 活動前雲端彩排（DRY RUN）
+## 4️⃣ 現場異常排除速查
 
-宣傳與 12/25 活動前，請先跑一次雲端 **DRY RUN**（不影響 `master`、不發 Issue）：
-1. 前往 **Actions → `Gift Exchange 2026 (1024x768 PNG - Admin Only)` → `Run workflow`**。
-2. 參數填入：
-   - `confirm_exchange`: **`DRY RUN`**
-   - `ai_provider`: **`auto`**（或先用 `mock` 測流程）
-   - `include_example`: **勾選 `true`**
-3. 執行完成（約 30–60 秒）後，於 Run 頁面底部下載 **`santacode-2026-dry-run-preview`** Artifact，確認 `ascii_1024x768.png` 與 `final_issue_body.md` 皆正常渲染！
-
----
-
-## 3. 12/25 現場帶活動指南（\$5 GCP 雙面明信片工作坊）
-
-12/25 現場發放 **\$5 美金 GCP 額度** 時，照以下節奏引導會眾最順暢（全程 10–15 分鐘內大家都能完成 PR！）：
-
-1. **領取 \$5 GCP 額度並確認 Project ID**：讓會眾兌換 GCP Credits 並啟用 Vertex AI API（若有人還沒設好 Billing，也能直接在 Colab 改選 `aistudio` 或手寫 `card.txt` 先交）。
-2. **一鍵開 Colab 生成雙面明信片**：請現場會眾掃碼或點開：
-   - `https://colab.research.google.com/github/gdg-kh/SantaCode/blob/master/tools/santacode_2026_gcp_colab.ipynb`
-   - 依序跑 Step 1～4：輸入提示詞 → 即時預覽 **正面 AI 1024×768** + **背面 24-bit 全彩 ASCII 1024×768** → 一鍵下載 `front.png` 與 `card.txt`！
-3. **上傳到 GitHub 發 PR**：
-   - 不熟本機 `git` 的會眾，直接點網站上的 Fork 後用 GitHub 網頁版 **Add file → Upload files** 上傳到 `2026/submissions/<GitHub_ID>/` 再開 PR。
-   - CI（`Verify Submission 2026`）會在 ~25 秒內完成 `80×32` LeetCode 檢查 + `1024×768` PNG 試算並自動合併！
-4. **全場一起檢查 Watch Issues**：提醒大家點專案右上角 **Watch → Custom → 勾選 Issues ✅**。
-
-### 常見 PR 紅叉 ❌ 排解速查表
-
-| 紅叉錯誤訊息 | 原因 | 解法 |
-| :--- | :--- | :--- |
-| `Line X exceeds 80 columns` | 某行超過 80 欄 | 縮短該行或用 `tools/image_to_ascii.py` 重新轉檔。 |
-| `Too many rows: got X, maximum is 32` | 超過 32 行 | 刪減多餘空白行至 ≤ 32 行。 |
-| `non-ASCII character '...'` / `Tab character` | 畫布裡出現全形中文、Emoji 或 Tab | 畫布限用半形 ASCII（防跑版）；中文標題與祝福請寫在 `---` Frontmatter 裡！ |
-| `Front image exceeds 2 MB` | `front.png` 超過 2 MB | 改存 JPG 或使用 Colab/工具自動縮圖至 1600×1200 內。 |
-| `Identity Mismatch` | 資料夾名稱與 GitHub ID 不符 | 改成完全一致的 GitHub 帳號名。 |
-| `External URLs are not allowed` | `prompt.md` 內含 `http/https` 網址 | 移除網址，改用文字描述畫面。 |
+| 狀況 | 處理方式 |
+| :--- | :--- |
+| **參與者 PR 紅燈失敗** | 點進失敗的 `Verify Submission 2026` Log，常見原因：(1) 改到 `2026/submissions/` 以外的檔案、(2) 檔名不是 `card.js` / `card.ts`、(3) 程式碼使用了 `fetch`/`node:fs`/`require()` 或遠端 `import`、(4) 畫布內印到 Tab 或全形中文（中文請印在 Frontmatter `title`/`to_message`）、(5) 超過 80 欄或 32 行或執行超過 5 秒。 |
+| **某支程式開獎時意外報錯** | 交換腳本不會中斷，會自動套用官方備援彩色聖誕樹並標記 `🛡️ (Backup)`，確保其他所有人正常開獎。 |
+| **GitHub Pages 還沒刷新畫廊** | GitHub Pages 重新部署約需 30–60 秒；等待期間可直接點開獎 Issue 裡的「💻 原始碼」與「📂 圖檔」連結看 GitHub 上的 `1024×768` PNG！ |
+| **需要重跑交換** | 直接重按一次 `Gift Exchange 2026`（會安全覆寫 `2026/received_gifts/` 與 `docs/2026/cards/`，絕不動到 2025 歷史資料），再關閉舊的開獎 Issue 即可。 |
 
 ---
 
-## 4. 🎁 12/25 現場「交換禮物開獎」5 步驟 SOP
+## 5️⃣ 附錄 A（選配現場彩蛋）：若當天發放 6 小時 \$5 GCP Credit
 
-### Step 1：開獎前 5 分鐘確認
-- [ ] 確認 **Pull requests** 裡沒有壓線還沒合併的 PR。
-- [ ] 確認 `2026/submissions/` 有效參賽者 ≥ 2 人（不含 `example-santa`）。
+> 本環節為**完全選配的現場加碼互動**，不影響原本的 `card.js` 投稿與 19:00 開獎主線（就算部分會眾沒帶筆電或帳號卡關也不影響活動進行）。
 
-### Step 2：鎖定投稿（關閉入口）
-- 在 GitHub 網頁編輯 [config/event.yml](config/event.yml)，將 `accepting_submissions: true` 改成 **`false`** 並直接 Commit 至 `master`。
+若 GDG Kaohsiung 現場有發放每人 **6 小時效期的 \$5 USD GCP 帳單 Credit**，可以在大家 20:30 分享完程式碼後，帶大家玩 20 分鐘「**把抽到的 ASCII 賀卡實體化成 AI 聖誕插畫**」：
 
-### Step 3：全場倒數按下「交換禮物按鈕」
-1. 前往 **Actions → `Gift Exchange 2026 (1024x768 PNG - Admin Only)` → `Run workflow`**。
-2. 確認參數：
-   - `confirm_exchange`：精準輸入 **`MERRY CHRISTMAS 2026`**
-   - `ai_provider`：選 **`auto`**（或指定 `gemini` / `copilot` / `openai`）
-   - `include_example`：**務必保持 `false`！**
-3. 按下綠色 **`Run workflow`**！
-
-### Step 4：等待雲端算圖與自動開獎（約 1 ～ 3 分鐘）
-- 系統自動錯位配對 → 幫 `prompt.md` 雲端生 ASCII → 統一算圖所有人的 **`1024×768` PNG**（現場加附 `front.png` 者自動產出 2 張雙面明信片 PNG！）→ Push 到 `2026/received_gifts/` 與 `docs/2026/cards/` → 自動發佈開獎 Issue！
-
-### Step 5：投影開箱 2026 賀卡畫廊！
-- 等 `pages-build-deployment` 綠勾勾完成（約 1 分鐘），重新整理 **`https://gdg-kh.github.io/SantaCode/2026/`**，投影畫廊並點擊卡片示範「🔄 翻面（正面 AI / 背面全彩 ASCII）」與大家現場同樂！
+1. **領取 Credit**：請會眾在自己的 Google 帳號領取 6 小時 \$5 GCP Promo Credit，並綁定到一個 GCP Project。
+2. **純瀏覽器生圖（免寫程式、免裝 CLI）**：
+   - 開啟 Google Cloud Console → **Vertex AI → Vertex AI Studio**（啟用 Vertex AI API）。
+   - 選擇圖片生成（Imagen / Gemini Image），上傳剛剛在 SantaCode 抽到的 **`1024×768` ASCII PNG 卡片**（或直接把對方卡片的主題與祝福寫成 Prompt），生成一張高畫質 AI 聖誕插畫並下載！
+3. **貼回開獎 Issue 蓋大樓**：
+   - 打開剛剛 19:00 產生的 **SantaCode 2026 開獎 Issue**，把 AI 生出來的聖誕圖拖進留言區並 `@原作者` 致謝！
 
 ---
 
-## 5. 異常緊急處理
+## 6️⃣ 附錄 B：2027 年及未來年度網站擴充 SOP（3 步驟）
 
-- **單一作品異常或觸發安全護欄**：自動補發官方 `80×32` 彩色 ASCII 聖誕卡並算圖成 `1024×768` PNG，絕不中斷整場活動。
-- **需要補漏或重抽**：補合併遺漏者的 PR → 關閉舊開獎 Issue → 重新執行 `Gift Exchange 2026`（輸入 `MERRY CHRISTMAS 2026`）即可安全覆寫 2026 結果。
-- **2025 保護紅線**：切勿執行 `Gift Exchange 2025 (Archived - Protected)`，也切勿刪除根目錄 `submissions/`、`received_gifts/`、`final_issue_body.md` 與 `docs/2025/`。
+網站已改為**永久年度資料夾 + 共享導覽架構**（`docs/shared/events.js` ＋ `docs/shared/nav.js`），2027 年續辦時完全不用動到 2025 或 2026 的頁面：
 
----
-
-## 6. 🗓️ 明年（2027+）網站與活動擴充 SOP（3 步驟零重工）
-
-2026 起本網站已升級為 **多年度永久獨立目錄架構**（`/2025/`、`/2026/`、未來 `/2027/`），明年辦活動完全不需要搬動舊頁面或修改 2025/2026 的任何連結，只要 3 個步驟：
-
-1. **註冊新年度**：編輯 [docs/shared/events.js](docs/shared/events.js)，將 `latest` 改為 `'2027'`，並在 `events` 陣列最上方新增 2027 項目（所有舊頁面 `/2025/`、`/2026/` 的頂部導覽列會**自動**出現 2027！當滿 4 屆時還會自動收折為「歷屆活動 ▾」下拉選單）。
-2. **建立 2027 頁面與目錄**：複製 `docs/2026/` → `docs/2027/` 並調整文案與 `activeYear: '2027'`；同步建立 `2027/submissions/` 與 `2027/received_gifts/`。
-3. **更新根目錄導向**：修改 [docs/index.html](docs/index.html) 的跳轉網址與 OG 分享預覽圖指向 `./2027/` 即可上線！
+1. **複製年度頁面**：
+   ```bash
+   cp -r docs/2026 docs/2027
+   ```
+   修改 `docs/2027/index.html` 的標題/日期與 `docs/2027/script.js` 的 `YEAR = '2027'`，清空 `docs/2027/cards.json`。
+2. **在 `docs/shared/events.js` 登記 2027**：
+   - 把 `latest` 改成 `'2027'`，把 `'2026'` 的 `status` 改成 `'archived'`，在 `events` 陣列最上方新增 `'2027'`。
+   - **所有舊頁面（`/2025/`、`/2026/`）的頂部導覽列會自動同步顯示 2027**（超過 3 屆自動收折為「歷屆 ▾」下拉選單）。
+3. **更新根入口跳轉**：
+   - 修改 `docs/index.html` 的 `meta refresh`、`canonical`、OG 標籤與 `window.location.replace('./2027/')`。
+4. **建立 `2027/submissions/` 與更新 `config/event.yml`**，重複今年順暢流程即可！

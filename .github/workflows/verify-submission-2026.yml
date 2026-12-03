@@ -5,7 +5,7 @@ on:
     branches:
       - master
 
-# Security: strictly read-only, ZERO secrets, ZERO AI calls during PR checks.
+# Security: strictly read-only, ZERO secrets, ZERO external API calls during PR checks.
 permissions:
   contents: read
 
@@ -41,17 +41,19 @@ jobs:
             IS_MAINTAINER="true"
           fi
 
+          # Only allow pure system-maintenance PRs from maintainers (zero participant submissions touched)
           if [ -z "$SUBMISSION_FILES" ] && [ "$IS_MAINTAINER" == "true" ]; then
-            echo "✅ Maintainer non-submission PR detected; running 2026 unit tests."
+            echo "✅ Maintainer non-submission PR detected; running 2026 unit tests & Docker Deno check."
             echo "has_files=false" >> "$GITHUB_OUTPUT"
             echo "run_unit_tests=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
+          # Strict rule: ANY participant PR (or any PR touching 2026/submissions/) MUST NOT touch files outside 2026/submissions/
           if [ -n "$NON_SUBMISSION_FILES" ]; then
-            echo "❌ ERROR: You are only allowed to modify files inside '2026/submissions/<YOUR_GITHUB_ID>/'."
-            echo "❌ 錯誤：您只能新增或修改 '2026/submissions/<你的 GitHub ID>/' 資料夾內的檔案（禁止修改 2025 歷史資料或系統檔案）。"
-            echo "❌ エラー：'2026/submissions/<あなたのGitHub ID>/' ディレクトリ内のファイルのみ変更可能です。"
+            echo "❌ ERROR: Modifying files outside '2026/submissions/' is strictly forbidden!"
+            echo "❌ 錯誤：你只能新增或修改 '2026/submissions/<你的 GitHub ID>/card.js'（或 card.ts），嚴禁修改 2026/submissions/ 以外的任何檔案！"
+            echo "❌ エラー：'2026/submissions/<あなたのGitHub ID>/card.js' (または card.ts) 以外のファイル変更は禁止されています。"
             echo "Disallowed files:"
             echo "$NON_SUBMISSION_FILES"
             exit 1
@@ -60,8 +62,8 @@ jobs:
           ACTIVE_SUBMISSIONS=$(git diff --name-only --diff-filter=d "$BASE_SHA" "$HEAD_SHA" | grep '^2026/submissions/' | grep -v '^2026/submissions/example-santa/' || true)
 
           if [ -z "$ACTIVE_SUBMISSIONS" ]; then
-            echo "❌ ERROR: No valid files found under 2026/submissions/<YOUR_GITHUB_ID>/."
-            echo "❌ 錯誤：請在 2026/submissions/<你的 GitHub ID>/ 下放入 card.txt 或 prompt.md（12/25 現場可加附 front.png）。"
+            echo "❌ ERROR: No card.js or card.ts found under 2026/submissions/<YOUR_GITHUB_ID>/."
+            echo "❌ 錯誤：請在 2026/submissions/<你的 GitHub ID>/ 下放入 card.js（或 card.ts）。"
             exit 1
           fi
 
@@ -71,27 +73,48 @@ jobs:
           echo "has_files=true" >> "$GITHUB_OUTPUT"
           echo "run_unit_tests=false" >> "$GITHUB_OUTPUT"
 
-      - name: Check 2026 Submission Status
+      - name: Check 2026 Submission Window (Closes 2026/12/24 23:59 UTC+8)
         if: steps.files.outputs.has_files == 'true'
         run: |
-          STATUS=$(grep "accepting_submissions:" config/event.yml | awk '{print $2}')
-          if [ "$STATUS" == "false" ]; then
-            echo "⛔️ SUBMISSIONS ARE CLOSED! / 2026 投稿已截止！"
-            exit 1
-          fi
-          echo "✅ SantaCode 2026 submissions are OPEN."
+          python3 - <<'PY'
+          import datetime
+          import re
+          import sys
+          from pathlib import Path
 
-      - name: Validate Identity & Allowed Filenames
+          cfg = Path("config/event.yml").read_text(encoding="utf-8")
+
+          acc_match = re.search(r"accepting_submissions:\s*(true|false)", cfg)
+          if not acc_match or acc_match.group(1) != "true":
+              print("⛔️ SUBMISSIONS ARE CLOSED! / 2026 投稿已停止收集！")
+              sys.exit(1)
+
+          dl_match = re.search(r'submission_deadline:\s*"([^"]+)"', cfg)
+          if dl_match:
+              deadline = datetime.datetime.fromisoformat(dl_match.group(1))
+              now_tw = datetime.datetime.now(deadline.tzinfo)
+              if now_tw > deadline:
+                  print(f"⛔️ SUBMISSIONS ARE CLOSED! Deadline was {deadline.strftime('%Y-%m-%d %H:%M %Z')}.")
+                  print("⛔️ 2026/12/24 23:59 (UTC+8) 投稿收集已截止！歡迎 12/25 19:00 來現場一起玩！")
+                  sys.exit(1)
+              print(f"✅ Submission window OPEN (now={now_tw.strftime('%Y-%m-%d %H:%M %Z')}, closes={deadline.strftime('%Y-%m-%d %H:%M %Z')}).")
+          else:
+              print("✅ SantaCode 2026 submissions are OPEN.")
+          PY
+
+      - name: Validate Identity & Single card.js / card.ts Rule
         id: identity
         if: steps.files.outputs.has_files == 'true'
         env:
           PR_USER: ${{ github.event.pull_request.user.login }}
         run: |
           FILES="${{ steps.files.outputs.files }}"
+          COUNT=0
           TARGET_DIR=""
 
           while IFS= read -r file; do
             [ -z "$file" ] && continue
+            COUNT=$((COUNT + 1))
 
             TARGET_USER=$(echo "$file" | cut -d'/' -f3)
             FILE_NAME=$(echo "$file" | cut -d'/' -f4)
@@ -103,52 +126,50 @@ jobs:
               exit 1
             fi
 
-            if [ -n "$EXTRA_DEPTH" ]; then
-              echo "❌ ERROR: Nested subdirectories are not allowed ($file)."
+            if [[ ( "$FILE_NAME" != "card.js" && "$FILE_NAME" != "card.ts" ) || -n "$EXTRA_DEPTH" ]]; then
+              echo "❌ ERROR: Only a single '2026/submissions/$PR_USER/card.js' (or 'card.ts') is allowed (found: $file)."
+              echo "❌ 錯誤：僅允許繳交單一檔案 '2026/submissions/$PR_USER/card.js'（或 card.ts），偵測到：$file。"
               exit 1
             fi
-
-            case "${FILE_NAME,,}" in
-              card.txt|prompt.md|front.png|front.jpg|front.jpeg|front.webp)
-                ;;
-              *)
-                echo "❌ ERROR: Disallowed file '$FILE_NAME'. Allowed: card.txt, prompt.md, optional front.png|jpg|webp."
-                echo "❌ 錯誤：不允許的檔名 '$FILE_NAME'。僅允許 card.txt、prompt.md，以及選填的 front.png/jpg/webp。"
-                exit 1
-                ;;
-            esac
 
             TARGET_DIR="2026/submissions/$TARGET_USER"
           done <<< "$FILES"
 
-          echo "target_dir=$TARGET_DIR" >> "$GITHUB_OUTPUT"
-          echo "✅ Identity & filenames verified: $TARGET_DIR"
+          if [ "$COUNT" -ne 1 ]; then
+            echo "❌ ERROR: Expected exactly 1 code file (card.js or card.ts), found $COUNT."
+            echo "❌ 錯誤：一次只能提交單一 card.js 或 card.ts（偵測到 $COUNT 個檔案）。"
+            exit 1
+          fi
 
-      - name: Set up Python & Pillow
+          echo "target_dir=$TARGET_DIR" >> "$GITHUB_OUTPUT"
+          echo "✅ Identity & single JS/TS file verified: $TARGET_DIR"
+
+      - name: Set up Python, Pillow & Fonts
         if: steps.files.outputs.has_files == 'true' || steps.files.outputs.run_unit_tests == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
 
-      - name: Install Pillow & Fonts for Deterministic 1024x768 Render Check
+      - name: Install Pillow, Fonts & Pull Deno Sandbox Image
         if: steps.files.outputs.has_files == 'true' || steps.files.outputs.run_unit_tests == 'true'
         run: |
           pip install --quiet pillow
           sudo apt-get -qq update
           sudo apt-get -qq install -y fonts-dejavu-core fonts-noto-cjk >/dev/null
+          docker pull --quiet denoland/deno:alpine
 
-      - name: Run LeetCode 80x32 Spec Judge & 1024x768 PNG Render Check
+      - name: Run Dual-Sandbox Judge (Deno + Docker) & 1024x768 Render Check
         if: steps.files.outputs.has_files == 'true'
         env:
           TARGET_DIR: ${{ steps.identity.outputs.target_dir }}
         run: |
           echo "---------------------------------------------------"
-          echo "🎄 Judging SantaCode 2026 Submission: $TARGET_DIR"
+          echo "🎄 Judging SantaCode 2026 JS/TS Submission: $TARGET_DIR"
           echo "---------------------------------------------------"
-          python3 challenges/2026-card/validator.py "$TARGET_DIR" --render-check /tmp/render_check
+          python3 challenges/2026-card/validator.py "$TARGET_DIR" --runtime docker-deno --receiver gdg-friend --render-check /tmp/render_check
 
-      - name: Run 2026 Unit Tests (Maintainer PR)
+      - name: Run 2026 Unit Tests & Example Docker Deno Check (Maintainer PR)
         if: steps.files.outputs.run_unit_tests == 'true'
         run: |
           python3 -m unittest discover -s tests -v
-          python3 challenges/2026-card/validator.py 2026/submissions/example-santa --render-check /tmp/example_render
+          python3 challenges/2026-card/validator.py 2026/submissions/example-santa --runtime docker-deno --receiver gdg-friend --render-check /tmp/example_render

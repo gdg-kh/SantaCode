@@ -1,8 +1,8 @@
 {
   "year": 2026,
+  "eventDate": "2026-12-25",
   "status": "collecting",
   "exchangedAt": null,
-  "provider": null,
   "participantCount": 0,
   "cards": []
 }

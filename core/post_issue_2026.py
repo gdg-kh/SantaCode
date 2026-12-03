@@ -12,7 +12,7 @@ def post_summary_issue() -> int:
         return 1
 
     print("🚀 Posting SantaCode 2026 summary Issue to GitHub...")
-    title = "🎄 SantaCode 2026 AI 聖誕卡交換派發完成！"
+    title = "🎄 SantaCode 2026 聖誕賀卡交換派發完成！（12/25 現場開獎）"
 
     try:
         result = subprocess.run(
