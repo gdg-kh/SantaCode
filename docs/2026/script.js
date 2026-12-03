@@ -1,183 +1,316 @@
-// SantaCode 2026 — Lightweight Attendee-Focused Site Script (Unified JS/TS card.js · 12/24 23:59 cutoff · 12/25 19:00 live reveal)
+// SantaCode 2026 — Tree Gift Pile, Interactive Postcard Workbench, Gallery, & Native Dialog
 
 const REPO = (window.SANTACODE_EVENTS && window.SANTACODE_EVENTS.repo) || 'gdg-kh/SantaCode';
 const YEAR = '2026';
 
+const GIFT_PALETTES = [
+  { box: '#c93328', lid: '#e0483d', ribbon: '#eab949' },
+  { box: '#1f7a4c', lid: '#2a965f', ribbon: '#eab949' },
+  { box: '#2b6cb0', lid: '#3b82cc', ribbon: '#f2f7f4' },
+  { box: '#b78424', lid: '#d49d35', ribbon: '#c93328' },
+];
+
+const CARD_THEMES = {
+  midnight: {
+    bg: 'rgb(11, 16, 23)',
+    panel: 'rgb(15, 22, 32)',
+    canvas: 'rgb(7, 11, 17)',
+    border: 'rgb(44, 61, 82)',
+    accent: 'rgb(63, 185, 80)',
+    gold: 'rgb(227, 179, 65)',
+    crimson: 'rgb(229, 83, 75)',
+    fg: 'rgb(230, 237, 243)',
+    muted: 'rgb(139, 154, 173)',
+  },
+  terminal: {
+    bg: 'rgb(5, 10, 7)',
+    panel: 'rgb(9, 18, 12)',
+    canvas: 'rgb(4, 8, 5)',
+    border: 'rgb(34, 84, 52)',
+    accent: 'rgb(72, 235, 126)',
+    gold: 'rgb(180, 245, 130)',
+    crimson: 'rgb(255, 110, 105)',
+    fg: 'rgb(95, 230, 138)',
+    muted: 'rgb(92, 155, 112)',
+  },
+  crimson: {
+    bg: 'rgb(22, 10, 15)',
+    panel: 'rgb(34, 15, 22)',
+    canvas: 'rgb(16, 7, 11)',
+    border: 'rgb(94, 42, 54)',
+    accent: 'rgb(235, 95, 90)',
+    gold: 'rgb(245, 200, 82)',
+    crimson: 'rgb(240, 105, 98)',
+    fg: 'rgb(246, 236, 238)',
+    muted: 'rgb(176, 138, 146)',
+  },
+  snow: {
+    bg: 'rgb(13, 22, 34)',
+    panel: 'rgb(19, 32, 48)',
+    canvas: 'rgb(10, 18, 28)',
+    border: 'rgb(56, 84, 116)',
+    accent: 'rgb(112, 194, 255)',
+    gold: 'rgb(242, 210, 116)',
+    crimson: 'rgb(242, 118, 112)',
+    fg: 'rgb(238, 246, 255)',
+    muted: 'rgb(146, 172, 198)',
+  },
+  gold: {
+    bg: 'rgb(12, 14, 24)',
+    panel: 'rgb(19, 22, 36)',
+    canvas: 'rgb(9, 11, 19)',
+    border: 'rgb(98, 82, 46)',
+    accent: 'rgb(235, 190, 78)',
+    gold: 'rgb(250, 212, 105)',
+    crimson: 'rgb(232, 98, 92)',
+    fg: 'rgb(244, 239, 226)',
+    muted: 'rgb(166, 158, 140)',
+  },
+};
+
 const DEMO_SLIDES = {
   js: {
     src: './demo-ascii-1024x768.png',
+    alt: {
+      'zh-TW': 'SantaCode 2026 1024×768 高雄港星夜聖誕樹 ASCII 賀卡成品',
+      en: 'SantaCode 2026 1024x768 Kaohsiung Harbor ASCII Christmas tree card output',
+      ja: 'SantaCode 2026 1024×768 高雄港の星夜クリスマスツリー ASCII カード見本',
+    },
     caption: {
       'zh-TW': '1024×768 PNG · 由範例程式 example-santa/card.js 即時執行產出',
-      en: '1024×768 PNG · Generated live from example-santa/card.js',
+      en: '1024x768 PNG · Rendered live from example-santa/card.js',
       ja: '1024×768 PNG · サンプルコード example-santa/card.js から自動生成',
     },
   },
   colored: {
     src: './demo-colored-ascii-1024x768.png',
+    alt: {
+      'zh-TW': 'SantaCode 2026 1024×768 全彩像素風格 ASCII 聖誕賀卡成品',
+      en: 'SantaCode 2026 1024x768 full-color pixel-style ASCII Christmas card output',
+      ja: 'SantaCode 2026 1024×768 フルカラーピクセル風 ASCII カード見本',
+    },
     caption: {
-      'zh-TW': '1024×768 PNG · 進階全彩像素風格 ASCII 賀卡範例',
-      en: '1024×768 PNG · Full-Color Pixel-Style ASCII Card Demo',
-      ja: '1024×768 PNG · フルカラーピクセル風 ASCII カード見本',
+      'zh-TW': '1024×768 PNG · 進階全彩 24-bit TrueColor ANSI 像素風格範例',
+      en: '1024x768 PNG · Full-color 24-bit TrueColor ANSI pixel-art sample',
+      ja: '1024×768 PNG · フルカラー 24-bit TrueColor ANSI ピクセル見本',
     },
   },
 };
 
 const TRANSLATIONS = {
   'zh-TW': {
-    hero_badge: '🎄 GDG KAOHSIUNG · 2026/12/25（五）19:00',
+    html_lang: 'zh-Hant',
+    skip_to_content: '跳至主要內容',
     hero_subtitle:
-      '開發者的程式碼聖誕賀卡交換禮物！今年統一使用 <strong>JavaScript / TypeScript</strong>（自己寫或請 AI 幫寫都行），在 <strong>12/24 23:59 前</strong>交出一支 <code>card.js</code>，<strong>12/25（五）晚上 19:00</strong> 雲端自動執行變身精美賀卡、現場一起開獎並秀出你的程式與卡牌！',
-    pill_deadline: '📅 投稿截止：2026/12/24 23:59',
-    pill_event: '🎉 現場開獎：2026/12/25 19:00',
-    pill_file: '💻 統一語言：JS / TS (card.js)',
-    cta_how_to: '🚀 看怎麼玩',
-    cta_readme: '📘 詳細格式與投稿 (GitHub) ↗',
-    cta_archive_2025: '🎁 2025 交換回顧 (15 棵樹)',
-    status_initializing: '> SantaCode 2026 募集中（12/24 23:59 截止）... 快來交出你的 card.js！',
-    status_open: (n) => `> 🎅 投稿募集中（12/24 23:59 截止）！目前已有 ${n} 位開發者交出賀卡程式！`,
-    status_open_zero: '> 🎅 投稿募集中（12/24 23:59 截止）！快成為第一位發 PR 交程式的開發者！',
-    status_exchanged: (n) => `> 🎉 2026 聖誕交換完成！雲端共產出 ${n} 張 1024×768 聖誕賀卡！`,
-    counter_badge: (n) => `[已投稿：${n} 人]`,
-    counter_exchanged: (n) => `[已交換：${n} 張賀卡]`,
-    gallery_demo_title: '🖼️ 程式碼跑出來的成品會長這樣！',
+      '寫一支 <code>card.js</code> 印出聖誕卡，12/24 23:59 前發 PR，讓你的禮物與 ID 放上聖誕樹下，12/25 19:00 現場開獎交換。',
+    cta_how_to: '看四步驟玩法',
+    cta_archive_2025: '瀏覽 2025 交換回顧 (15 棵樹)',
+    hero_schedule:
+      'GDG Kaohsiung · JS / TS (Deno) · 投稿截止 2026/12/24 23:59 · 現場開獎 2026/12/25 19:00',
+    status_initializing: '> SantaCode 2026 募集中 (12/24 23:59 截止)，通過 PR 的禮物會自動排在聖誕樹下',
+    status_open: (n) => `> 聖誕樹下已收集 ${n} 份開發者禮物 (12/24 23:59 截止)`,
+    status_open_zero: '> 聖誕樹下等待第一位開發者送出 PR 禮物 (12/24 23:59 截止)',
+    status_exchanged: (n) => `> 2026 聖誕交換完成 · 樹下共完成 ${n} 份 1024×768 賀卡交換`,
+    counter_badge: (n) => `已收禮 ${n} 份`,
+    counter_exchanged: (n) => `已交換 ${n} 張`,
+    gift_placeholder_label: '@你的_GitHub_ID · 等待第一份 PR',
+    gift_title_open: (id) => `查看 @${id} 的 2026 禮物程式碼`,
+    gift_title_exchanged: (sender, receiver) => `@${sender} 送給 @${receiver} 的聖誕賀卡`,
+    gallery_demo_title: '程式碼變身 1024×768 聖誕賀卡',
     gallery_demo_desc:
-      '開獎時雲端會自動執行大家的 <code>card.js</code>，甚至能動態寫上收禮人的名字，再轉成標準 <strong>1024×768 賀卡圖片</strong>（手機、電腦看都絕不跑版！12/25 19:00 開獎後這裡會變成大家的賀卡畫廊）：',
-    gallery_live_title: '🎉 SantaCode 2026 聖誕賀卡交換畫廊',
-    gallery_live_desc: '2026 交換禮物開獎完成！點擊任一張 1024×768 賀卡即可全螢幕欣賞並查看原作者程式碼：',
-    tab_js: '✨ 範例程式直出：高雄港星夜聖誕樹 (card.js)',
-    tab_colored: '🌈 進階玩法：全彩像素風格 ASCII 賀卡',
-    btn_view_example: '💻 看範例程式碼 card.js ↗',
-    howto_title: '🎁 怎麼玩？四步驟輕鬆參加',
+      '開獎時雲端會自動執行大家的 <code>card.js</code>，寫入收禮人的 GitHub ID 並轉成標準 1024×768 PNG 賀卡。12/25 19:00 開獎後，這裡會直接切換為所有人的賀卡畫廊。',
+    gallery_live_title: 'SantaCode 2026 聖誕賀卡交換畫廊',
+    gallery_live_desc: '2026 交換禮物開獎完成！點擊任一張 1024×768 賀卡即可放大欣賞並查看原作者程式碼。',
+    tab_live: '即時互動：輸入 ID 試玩 card.js',
+    tab_colored: '進階玩法：全彩像素風格 PNG',
+    tab_js: '官方範例實測 PNG 輸出',
+    btn_view_example: '查看 example-santa/card.js 原始碼 ↗',
+    workbench_handle_label: '預覽收禮人 ID',
+    workbench_theme_legend: '選擇賀卡色彩主題',
+    workbench_caption:
+      '即時模擬 Deno 沙盒執行 <code>example-santa/card.js</code> 並套用雲端 1024×768 主題算圖',
+    howto_title: '四步驟輕鬆參加',
     howto_desc:
-      '延續 2025 的交換禮物精神，但今年統一語言、全雲端自動跑圖！只要在 <strong>12/24 23:59 前</strong> 交出你的程式碼就好：',
-    step1_title: '寫一支會印出聖誕賀卡的 <code>card.js</code>（或 <code>card.ts</code>）',
+      '延續 2025 的交換禮物精神，今年統一使用 JavaScript / TypeScript 並交由雲端安全沙盒自動算圖。只要在 12/24 23:59 前交出你的程式即可參加。',
+    step1_title: '寫一支印出聖誕賀卡的 <code>card.js</code> 或 <code>card.ts</code>',
     step1_desc:
-      '自己手寫演算法、或叫 AI 幫你寫 JavaScript / TypeScript 都可以！只要程式執行時印出你的 ASCII 聖誕卡（還能讀取抽到的對方名字客製化祝福，詳細規格請看 GitHub README）。',
+      '自己寫演算法或請 AI 協助都可以。執行時將 80×32 以內的半形 ASCII 賀卡印到標準輸出，也能讀取參數動態填入收禮人 ID。',
     step2_title: '12/24 23:59 前發 Pull Request 交件',
     step2_desc:
-      'Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.js</code>（或 <code>card.ts</code>）並發 PR（⚠️ 請勿更動該資料夾以外的任何檔案），雲端自動試跑通過就會幫你合併！',
+      'Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.js</code>（或 <code>card.ts</code>），不要更動其他檔案。雲端試跑通過就會自動合併，你的禮物與 ID 也會出現在首頁聖誕樹下。',
     step3_title: '開啟 GitHub Issues 通知',
     step3_desc:
-      '到專案右上角點擊 <strong>Watch → Custom → 勾選 Issues</strong>，12/25 開獎時才會第一時間收到你抽到誰的聖誕卡！',
-    step4_title: '12/25（五）19:00 現場開獎＆秀程式與卡牌！',
+      '在專案右上角點選 Watch → Custom → 勾選 Issues，12/25 開獎時就能第一時間收到屬於你的交換結果。',
+    step4_title: '12/25 (五) 19:00 現場開獎與秀作品',
     step4_desc:
-      '活動現場主持人按下交換按鈕，雲端自動執行每個人的程式、產出專屬 1024×768 聖誕卡並在 GitHub Issues 開獎！現場大家輪流介紹自己的 ASCII 程式巧思與卡牌 🎄',
-    readme_callout_text:
-      '想知道 <code>card.js</code> 範本、80×32 輸出規格、怎麼讀收禮人名字、彩色寫法與本機測試指令？技術細節都整理在 GitHub README！',
-    btn_open_readme: '📘 前往 README.md 看詳細規格 ↗',
-    btn_fork_now: '🍴 直接 Fork 專案 ↗',
-    footer_org: '🎄 <strong>SantaCode 2026</strong> · Hosted by <strong>GDG Kaohsiung</strong> · 2026/12/25 19:00',
-    footer_link_2025: '🎁 2025 交換回顧',
-    modal_open_png: '🖼️ 開啟原尺寸 PNG ↗',
-    modal_open_code: '💻 查看原作者程式碼 ↗',
-    modal_open_repo: '📂 禮物資料夾 ↗',
-    card_open: '✨ 放大欣賞 & 看程式碼',
+      '活動現場由主持人觸發雲端交換，所有賀卡會算成 1024×768 PNG 並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。',
+    starter_caption: '最小可執行範本：<code>card.js</code>',
+    btn_copy_starter: '複製範本',
+    copied_ok: '已複製 card.js 範本到剪貼簿',
+    copied_fail: '無法自動複製，請手動選取程式碼複製',
+    faq_heading: '投稿規格速查',
+    faq1_q: '輸出尺寸與 ANSI 色彩支援範圍',
+    faq1_a:
+      '每行最多 80 個半形可列印 ASCII 字元（0x20 至 0x7E），最多 32 行。支援 16 色、256 色與 24-bit TrueColor ANSI 色碼，色碼字元不計入 80 欄寬度。',
+    faq2_q: '如何取得收禮人的 GitHub ID？',
+    faq2_a:
+      '雲端執行時會把抽到的收禮人 ID 當成第一個命令列參數傳入，使用 <code>Deno.args[0] ?? process.argv[2]</code> 即可相容 Deno 與 Node.js。',
+    faq3_q: '如何在本機驗證算圖結果？',
+    faq3_a:
+      '先用 <code>node card.js friend</code> 確認輸出，接著執行專案根目錄的 <code>python3 test_local.py</code> 即可檢查 80×32 規格並輸出預覽圖。',
+    btn_open_readme: '前往 GitHub README 看完整規格 ↗',
+    btn_fork_now: '直接 Fork 專案 ↗',
+    footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
+    footer_link_2025: '2025 交換回顧',
+    modal_open_png: '開啟原尺寸 PNG ↗',
+    modal_open_code: '查看原作者程式碼 ↗',
+    modal_open_repo: '禮物資料夾 ↗',
+    modal_close_label: '關閉視窗',
   },
   en: {
-    hero_badge: '🎄 GDG KAOHSIUNG · DEC 25, 2026 · 19:00',
+    html_lang: 'en',
+    skip_to_content: 'Skip to main content',
     hero_subtitle:
-      'A developer Secret Santa card exchange! This year everyone uses <strong>JavaScript / TypeScript</strong> (hand-coded or AI-assisted). Submit a single <code>card.js</code> before <strong>Dec 24, 23:59</strong>, and join us live on <strong>Dec 25 at 19:00</strong> as the cloud runs everyone\'s code into crisp cards!',
-    pill_deadline: '📅 Deadline: Dec 24, 23:59',
-    pill_event: '🎉 Live Reveal: Dec 25, 19:00',
-    pill_file: '💻 Unified Lang: JS / TS (card.js)',
-    cta_how_to: '🚀 How to Play',
-    cta_readme: '📘 Full Spec & Submit (GitHub) ↗',
-    cta_archive_2025: '🎁 2025 Archive (15 Trees)',
-    status_initializing: '> SantaCode 2026 is OPEN (closes Dec 24, 23:59)... Submit your card.js!',
-    status_open: (n) => `> 🎅 Submissions OPEN (until Dec 24, 23:59)! ${n} developer(s) submitted so far!`,
-    status_open_zero: '> 🎅 Submissions OPEN (until Dec 24, 23:59)! Be the first to open a PR!',
-    status_exchanged: (n) => `> 🎉 SantaCode 2026 Exchange Complete! ${n} cards rendered in the cloud!`,
-    counter_badge: (n) => `[Joined: ${n}]`,
-    counter_exchanged: (n) => `[Exchanged: ${n} cards]`,
-    gallery_demo_title: '🖼️ What Your Code Turns Into',
+      'Write a <code>card.js</code> that prints a holiday card, open a PR by Dec 24 23:59 to place your gift under the tree, and reveal live on Dec 25 at 19:00.',
+    cta_how_to: 'See how to play',
+    cta_archive_2025: 'Browse 2025 archive (15 trees)',
+    hero_schedule:
+      'GDG Kaohsiung · JS / TS (Deno) · Cutoff 2026/12/24 23:59 · Live Reveal 2026/12/25 19:00',
+    status_initializing: '> SantaCode 2026 is open until Dec 24, 23:59. Merged PR gifts appear under the tree.',
+    status_open: (n) => `> ${n} developer gift(s) placed under the tree (cutoff Dec 24, 23:59)`,
+    status_open_zero: '> Waiting for the first developer gift under the tree (cutoff Dec 24, 23:59)',
+    status_exchanged: (n) => `> SantaCode 2026 exchange complete · ${n} gifts rendered under the tree`,
+    counter_badge: (n) => `${n} gifts`,
+    counter_exchanged: (n) => `${n} cards`,
+    gift_placeholder_label: '@your-github-id · First PR spot',
+    gift_title_open: (id) => `Inspect 2026 gift code by @${id}`,
+    gift_title_exchanged: (sender, receiver) => `Card from @${sender} to @${receiver}`,
+    gallery_demo_title: 'What your code renders into',
     gallery_demo_desc:
-      'At reveal time, the cloud executes every <code>card.js</code> (even injecting the lucky recipient\'s name!) and renders an exact <strong>1024×768 PNG card</strong> that never breaks on any screen:',
-    gallery_live_title: '🎉 SantaCode 2026 Exchanged Card Gallery',
-    gallery_live_desc: 'The 2026 Secret Santa reveal is live! Click any card to view full-screen and inspect its source code:',
-    tab_js: '✨ Live Code Output: example-santa/card.js',
-    tab_colored: '🌈 Full-Color Pixel-Style ASCII Card',
-    btn_view_example: '💻 View Example card.js ↗',
-    howto_title: '🎁 How to Play (4 Simple Steps)',
+      'At reveal time, the cloud runs every <code>card.js</code> with the recipient handle and outputs an exact 1024x768 PNG card. After Dec 25 at 19:00, this section switches to the live gallery.',
+    gallery_live_title: 'SantaCode 2026 Exchanged Card Gallery',
+    gallery_live_desc: 'The 2026 gift exchange is live. Select any 1024x768 card to inspect the image and source code.',
+    tab_live: 'Live simulator: Try card.js with your ID',
+    tab_colored: 'Advanced: Full-color pixel PNG',
+    tab_js: 'Official sample PNG render',
+    btn_view_example: 'View example-santa/card.js source ↗',
+    workbench_handle_label: 'Preview recipient ID',
+    workbench_theme_legend: 'Choose card color theme',
+    workbench_caption:
+      'Live preview simulating <code>example-santa/card.js</code> inside the Deno 1024x768 renderer',
+    howto_title: 'Join in four steps',
     howto_desc:
-      'Same festive spirit as 2025—now unified in one language and compiled in the cloud! Just submit your script before <strong>Dec 24, 23:59</strong>:',
-    step1_title: 'Write a <code>card.js</code> (or <code>card.ts</code>) that prints an ASCII card',
+      'Everyone shares the same JS / TS runtime this year. Just submit your script before Dec 24, 23:59 and let the sandbox render your card.',
+    step1_title: 'Write a <code>card.js</code> or <code>card.ts</code> that prints an ASCII card',
     step1_desc:
-      'Code it yourself or pair with AI! Your script prints an ASCII Christmas card (and can even read the recipient\'s GitHub ID to personalize greetings—see GitHub README for exact format rules).',
+      'Code it by hand or pair with AI. Print up to 80x32 half-width ASCII characters to stdout and optionally personalize greetings using the recipient ID.',
     step2_title: 'Open a Pull Request before Dec 24, 23:59',
     step2_desc:
-      'Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>, add ONLY <code>2026/submissions/&lt;YOUR_ID&gt;/card.js</code> (or <code>card.ts</code>), and open a PR (do not modify any other files). Passing PRs auto-merge!',
-    step3_title: 'Turn on GitHub Issue Notifications',
+      'Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>, add only <code>2026/submissions/&lt;YOUR_ID&gt;/card.js</code> (or <code>card.ts</code>), and leave other files untouched. Passing PRs merge automatically and place your gift under the tree.',
+    step3_title: 'Enable GitHub Issues notifications',
     step3_desc:
-      'Click <strong>Watch → Custom → Issues</strong> at the top-right of the repo so you get notified right when gifts are revealed.',
-    step4_title: 'Join Live Reveal & Show-and-Tell (Dec 25, 19:00)',
+      'Select Watch → Custom → Issues on the repository so you receive your exchange match as soon as the reveal runs.',
+    step4_title: 'Join the live reveal on Dec 25 at 19:00',
     step4_desc:
-      'At 19:00 on Dec 25, the host clicks the exchange button to run everyone\'s code, reveal all 1024×768 cards in GitHub Issues, and kick off on-site demos of your code & card! 🎄',
-    readme_callout_text:
-      'Need the starter <code>card.js</code>, 80×32 stdout rules, ANSI color tips, or local test commands? All technical details live in GitHub README!',
-    btn_open_readme: '📘 Read Full Spec in README.md ↗',
-    btn_fork_now: '🍴 Fork Repository ↗',
-    footer_org: '🎄 <strong>SantaCode 2026</strong> · Hosted by <strong>GDG Kaohsiung</strong> · Dec 25, 2026 19:00',
-    footer_link_2025: '🎁 2025 Archive',
-    modal_open_png: '🖼️ Open Full PNG ↗',
-    modal_open_code: '💻 View Source Code ↗',
-    modal_open_repo: '📂 Gift Folder ↗',
-    card_open: '✨ View Card & Source Code',
+      'The host triggers the cloud shuffle live, generating 1024x768 PNG cards in GitHub Issues and this gallery for on-site show-and-tell.',
+    starter_caption: 'Minimal runnable starter: <code>card.js</code>',
+    btn_copy_starter: 'Copy starter',
+    copied_ok: 'Starter card.js copied to clipboard',
+    copied_fail: 'Unable to copy automatically; please select and copy the code',
+    faq_heading: 'Quick spec reference',
+    faq1_q: 'Grid size and ANSI color support',
+    faq1_a:
+      'Up to 80 printable half-width ASCII columns (0x20 to 0x7E) by 32 rows. 16-color, 256-color, and 24-bit TrueColor ANSI escape codes are supported and excluded from column width.',
+    faq2_q: 'How do I read the recipient GitHub ID?',
+    faq2_a:
+      'The runner passes the recipient ID as the first CLI argument. Use <code>Deno.args[0] ?? process.argv[2]</code> so it works in both Deno and Node.js.',
+    faq3_q: 'How do I verify my card locally?',
+    faq3_a:
+      'Run <code>node card.js friend</code> to inspect stdout, then run <code>python3 test_local.py</code> from the repository root to validate 80x32 rules and render a preview PNG.',
+    btn_open_readme: 'Read full spec in GitHub README ↗',
+    btn_fork_now: 'Fork repository ↗',
+    footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
+    footer_link_2025: '2025 Archive',
+    modal_open_png: 'Open full-size PNG ↗',
+    modal_open_code: 'View author source code ↗',
+    modal_open_repo: 'Gift folder ↗',
+    modal_close_label: 'Close dialog',
   },
   ja: {
-    hero_badge: '🎄 GDG KAOHSIUNG · 2026/12/25（金）19:00',
+    html_lang: 'ja',
+    skip_to_content: 'メインコンテンツへ移動',
     hero_subtitle:
-      'エンジニアのためのクリスマスカード交換会！今年は <strong>JavaScript / TypeScript</strong> に統一（手書きも AI 補助も OK）。<strong>12/24 23:59 までに</strong> <code>card.js</code> を PR 提出し、<strong>12/25（金）19:00</strong> 会場でクラウド自動生成＆作品紹介しよう！',
-    pill_deadline: '📅 締切：2026/12/24 23:59',
-    pill_event: '🎉 会場交換：2026/12/25 19:00',
-    pill_file: '💻 統一言語：JS / TS (card.js)',
-    cta_how_to: '🚀 遊び方を見る',
-    cta_readme: '📘 詳細ルール・提出 (GitHub) ↗',
-    cta_archive_2025: '🎁 2025 アーカイブ (15本)',
-    status_initializing: '> SantaCode 2026 募集中（12/24 23:59 締切）… card.js の PR をお待ちしています！',
-    status_open: (n) => `> 🎅 募集中（12/24 23:59 締切）！現在 ${n} 名がコードを提出済み！`,
-    status_open_zero: '> 🎅 募集中（12/24 23:59 締切）！最初の PR 提出者になりましょう！',
-    status_exchanged: (n) => `> 🎉 2026 交換完了！${n} 枚の 1024×768 カードをクラウド生成しました！`,
-    counter_badge: (n) => `[提出済み：${n} 名]`,
-    counter_exchanged: (n) => `[交換完了：${n} 枚]`,
-    gallery_demo_title: '🖼️ コードから生成されるカード見本',
+      '<code>card.js</code> を書いて 12/24 23:59 までに PR を送ると、クリスマスツリーの下にあなたのギフトと ID が並びます。12/25 19:00 に会場で公開交換します。',
+    cta_how_to: '参加手順を見る',
+    cta_archive_2025: '2025 アーカイブ (15本)',
+    hero_schedule:
+      'GDG Kaohsiung · JS / TS (Deno) · 締切 2026/12/24 23:59 · 公開 2026/12/25 19:00',
+    status_initializing: '> SantaCode 2026 募集中 (12/24 23:59 締切) · PR 通過でツリーの下にギフトが並びます',
+    status_open: (n) => `> ツリーの下に ${n} 個のギフトが集まりました (12/24 23:59 締切)`,
+    status_open_zero: '> ツリーの下で最初の開発者ギフトを待っています (12/24 23:59 締切)',
+    status_exchanged: (n) => `> 2026 交換完了 · ツリーの下で ${n} 枚の 1024×768 カードを生成しました`,
+    counter_badge: (n) => `${n} 件受付`,
+    counter_exchanged: (n) => `${n} 枚生成`,
+    gift_placeholder_label: '@あなたのID · 最初の PR 枠',
+    gift_title_open: (id) => `@${id} の 2026 ギフトコードを見る`,
+    gift_title_exchanged: (sender, receiver) => `@${sender} から @${receiver} へのクリスマスカード`,
+    gallery_demo_title: 'コードから生成されるカード',
     gallery_demo_desc:
-      '交換時にクラウド上でみんなの <code>card.js</code> を自動実行し、受取人の名前入りで <strong>1024×768 PNG 画像</strong>に変換します（スマホでも崩れません！）：',
-    gallery_live_title: '🎉 SantaCode 2026 交換カードギャラリー',
-    gallery_live_desc: '2026 の交換が完了しました！カードをクリックして拡大表示・ソースコード閲覧ができます：',
-    tab_js: '✨ サンプル実行結果：example-santa/card.js',
-    tab_colored: '🌈 フルカラーピクセル風 ASCII カード',
-    btn_view_example: '💻 サンプル card.js を見る ↗',
-    howto_title: '🎁 遊び方（かんたん 4 ステップ）',
+      '交換時にクラウドで全員の <code>card.js</code> を実行し、受取人 ID 入りの 1024×768 PNG 画像を生成します。12/25 19:00 の公開後はみんなのギャラリーに切り替わります。',
+    gallery_live_title: 'SantaCode 2026 交換カードギャラリー',
+    gallery_live_desc: '2026 年の交換が完了しました。カードを選ぶと拡大画像とソースコードを確認できます。',
+    tab_live: 'ライブ試作：ID を入力して card.js を体験',
+    tab_colored: '応用例：フルカラーピクセル PNG',
+    tab_js: '公式サンプル PNG 出力',
+    btn_view_example: 'example-santa/card.js のソースを見る ↗',
+    workbench_handle_label: '受取人 ID プレビュー',
+    workbench_theme_legend: 'カードテーマを選択',
+    workbench_caption:
+      'Deno サンドボックスで <code>example-santa/card.js</code> を実行した場合の 1024×768 リアルタイムプレビュー',
+    howto_title: '4 ステップで簡単参加',
     howto_desc:
-      '2025 の楽しさはそのままに、今年は言語を統一してクラウド自動生成！<strong>12/24 23:59 まで</strong>にコードを提出するだけです：',
-    step1_title: 'クリスマスカードを出力する <code>card.js</code>（または <code>card.ts</code>）を書く',
+      '今年は JS / TS に統一し、クラウドの安全なサンドボックスで自動レンダリングします。12/24 23:59 までにコードを提出するだけで参加できます。',
+    step1_title: 'クリスマスカードを出力する <code>card.js</code> / <code>card.ts</code> を作成',
     step1_desc:
-      '自力でも AI 補助でも OK！実行すると ASCII カードを出力する JS / TS スクリプトを作成してください（詳しい仕様は GitHub README へ）。',
+      '手書きでも AI 補助でも OK です。80×32 以内の半角 ASCII アートを標準出力に書き出し、引数から受取人 ID を受け取ることもできます。',
     step2_title: '12/24 23:59 までに Pull Request を提出',
     step2_desc:
-      '<a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a> を Fork し、<code>2026/submissions/あなたのID/card.js</code>（または <code>card.ts</code>）のみを追加して PR 送信（他のファイル変更禁止）。クラウド試走通過で自動マージ！',
-    step3_title: 'GitHub Issues の通知をオンにする',
+      '<a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a> を Fork し、<code>2026/submissions/あなたのID/card.js</code>（または <code>card.ts</code>）のみを追加してください。テスト通過で自動マージされ、ツリーの下にギフトが並びます。',
+    step3_title: 'GitHub Issues の通知を有効化',
     step3_desc:
-      'リポジトリ右上の <strong>Watch → Custom → Issues</strong> をオンにして、交換結果の通知を受け取りましょう。',
-    step4_title: '12/25（金）19:00 会場で交換＆作品紹介！',
+      'リポジトリ右上の Watch → Custom → Issues を有効にすると、12/25 の公開時に交換結果をすぐ受け取れます。',
+    step4_title: '12/25 (金) 19:00 会場で交換と作品紹介',
     step4_desc:
-      '会場で主催者が交換ボタンを押し、クラウドで全員のコードを実行して GitHub Issues で一斉公開！みんなで自分のコードとカードを紹介し合います 🎄',
-    readme_callout_text:
-      '<code>card.js</code> のテンプレートや 80×32 の仕様、受取人名の取得方法、ローカル検証コマンドは GitHub README にまとめています！',
-    btn_open_readme: '📘 README.md で技術仕様を見る ↗',
-    btn_fork_now: '🍴 リポジトリを Fork ↗',
-    footer_org: '🎄 <strong>SantaCode 2026</strong> · Hosted by <strong>GDG Kaohsiung</strong> · 2026/12/25 19:00',
-    footer_link_2025: '🎁 2025 アーカイブ',
-    modal_open_png: '🖼️ 原寸 PNG を開く ↗',
-    modal_open_code: '💻 ソースコードを見る ↗',
-    modal_open_repo: '📂 ギフトフォルダ ↗',
-    card_open: '✨ 拡大＆コードを見る',
+      '会場で主催者がシャッフルを実行し、1024×768 PNG カードを GitHub Issues と本ページで公開して作品を紹介し合います。',
+    starter_caption: '最小構成テンプレート：<code>card.js</code>',
+    btn_copy_starter: 'コピー',
+    copied_ok: 'card.js テンプレートをクリップボードにコピーしました',
+    copied_fail: '自動コピーに失敗しました。手動で選択してコピーしてください',
+    faq_heading: '仕様クイックリファレンス',
+    faq1_q: '出力サイズと ANSI カラー対応',
+    faq1_a:
+      '1 行あたり最大 80 文字の半角 ASCII（0x20〜0x7E）、最大 32 行まで対応します。16 色・256 色・24-bit TrueColor の ANSI エスケープシーケンスは桁数に含まれません。',
+    faq2_q: '受取人の GitHub ID の取得方法',
+    faq2_a:
+      '実行時に第 1 引数として渡されます。<code>Deno.args[0] ?? process.argv[2]</code> を使えば Deno と Node.js の両方で動作します。',
+    faq3_q: 'ローカルで出力を確認するには',
+    faq3_a:
+      '<code>node card.js friend</code> で出力を確認した後、ルートで <code>python3 test_local.py</code> を実行すると 80×32 検証と PNG プレビューが行えます。',
+    btn_open_readme: 'GitHub README で詳細仕様を見る ↗',
+    btn_fork_now: 'リポジトリを Fork ↗',
+    footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
+    footer_link_2025: '2025 アーカイブ',
+    modal_open_png: '原寸 PNG を開く ↗',
+    modal_open_code: '作者のソースコードを見る ↗',
+    modal_open_repo: 'ギフトフォルダ ↗',
+    modal_close_label: 'ダイアログを閉じる',
   },
 };
 
 let currentLang = 'zh-TW';
-let activeDemoKey = 'js';
-let eventState = { mode: 'open', count: 0, cards: [] };
+let activeShowcaseTab = 'live';
+let activeThemeKey = 'midnight';
+let eventState = { mode: 'open', count: 0, cards: [], submitters: [] };
 
 function escapeHtml(str) {
   return String(str)
@@ -187,9 +320,292 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function sanitizeHandle(raw) {
+  const cleaned = String(raw || '')
+    .replace(/[^\x20-\x7e]/g, '')
+    .replace(/^@+/, '')
+    .trim()
+    .slice(0, 24);
+  return cleaned || 'gdg-friend';
+}
+
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function buildGiftBoxSvg(seedId, isPlaceholder = false) {
+  if (isPlaceholder) {
+    return `<svg class="gift-box-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2"/>
+      <rect x="3" y="7" width="18" height="3.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 7v13" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M12 7C10.5 4.2 7.5 4 7.5 5.8c0 1.2 2.2 1.2 4.5 1.2Zm0 0c1.5-2.8 4.5-3 4.5-1.2 0 1.2-2.2 1.2-4.5 1.2Z" stroke="currentColor" stroke-width="1.5"/>
+    </svg>`;
+  }
+
+  const p = GIFT_PALETTES[hashString(seedId) % GIFT_PALETTES.length];
+  return `<svg class="gift-box-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="4" y="10" width="16" height="10.5" rx="2" fill="${p.box}"/>
+    <rect x="3" y="7" width="18" height="4" rx="1.2" fill="${p.lid}"/>
+    <rect x="10.7" y="7" width="2.6" height="13.5" fill="${p.ribbon}"/>
+    <rect x="4" y="14.2" width="16" height="2" fill="${p.ribbon}" fill-opacity="0.85"/>
+    <path d="M12 7.2C10.4 3.8 6.8 3.6 6.8 5.6c0 1.4 2.5 1.6 5.2 1.6Zm0 0c1.6-3.4 5.2-3.6 5.2-1.6 0 1.4-2.5 1.6-5.2 1.6Z" stroke="${p.ribbon}" stroke-width="1.7" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+/* ==========================================================================
+   Live 1024x768 Postcard Canvas Simulator (mirrors example-santa/card.js)
+   ========================================================================== */
+
+function buildExampleGrid(receiver) {
+  const W = 78;
+  const H = 28;
+  const grid = Array.from({ length: H }, () => Array.from({ length: W }, () => null));
+
+  let seed = 20261225;
+  for (const ch of receiver) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+
+  const put = (x, y, ch, r, g, b) => {
+    if (x >= 0 && x < W && y >= 0 && y < H) {
+      grid[y][x] = { ch, color: `rgb(${r}, ${g}, ${b})` };
+    }
+  };
+
+  for (let y = 1; y < H - 7; y++) {
+    for (let x = 2; x < W - 2; x++) {
+      const p = rand();
+      if (p > 0.986) put(x, y, '*', 255, 232, 130);
+      else if (p > 0.968) put(x, y, '.', 120, 175, 245);
+    }
+  }
+
+  const moon = ['  .--.', ' /   /', '(   ( ', ' \\   \\', "  '--'"];
+  moon.forEach((row, dy) => {
+    [...row].forEach((ch, dx) => {
+      if (ch !== ' ') put(63 + dx, 2 + dy, ch, 255, 224, 115);
+    });
+  });
+
+  const cx = 38;
+  put(cx, 2, '*', 255, 230, 80);
+  put(cx - 1, 3, '\\', 255, 210, 70);
+  put(cx, 3, '|', 255, 245, 160);
+  put(cx + 1, 3, '/', 255, 210, 70);
+
+  const ornamentColors = [
+    [255, 95, 95],
+    [255, 215, 75],
+    [90, 210, 255],
+    [240, 130, 255],
+  ];
+
+  for (let row = 0; row < 15; row++) {
+    const y = 4 + row;
+    const half = Math.floor(row * 1.15) + 1;
+    for (let dx = -half; dx <= half; dx++) {
+      const x = cx + dx;
+      if (dx === -half) {
+        put(x, y, '/', 65, 205, 110);
+      } else if (dx === half) {
+        put(x, y, '\\', 65, 205, 110);
+      } else if ((row + Math.abs(dx) * 3) % 7 === 0 && row > 1) {
+        const [r, g, b] = ornamentColors[(row + dx + 32) % ornamentColors.length];
+        put(x, y, 'o', r, g, b);
+      } else if ((row * 5 + dx) % 5 === 0) {
+        put(x, y, '+', 120, 238, 145);
+      } else {
+        const gShade = 135 + Math.min(85, row * 5);
+        put(x, y, '*', 42, gShade, 88);
+      }
+    }
+  }
+
+  for (let dx = -17; dx <= 17; dx++) put(cx + dx, 19, '=', 72, 195, 110);
+  for (let dy = 0; dy < 2; dy++) {
+    for (let dx = -2; dx <= 2; dx++) put(cx + dx, 20 + dy, '#', 180, 118, 64);
+  }
+  const giftLeft = '[===]';
+  const giftRight = '[+++]';
+  [...giftLeft].forEach((ch, i) => put(cx - 10 + i, 21, ch, 245, 95, 95));
+  [...giftRight].forEach((ch, i) => put(cx + 6 + i, 21, ch, 95, 195, 255));
+
+  for (let x = 2; x < W - 2; x++) {
+    const wave = Math.sin(x * 0.35) > 0 ? '~' : '-';
+    const nearCenter = Math.abs(x - cx) < 16;
+    put(x, 23, wave, nearCenter ? 75 : 55, nearCenter ? 195 : 130, nearCenter ? 165 : 195);
+  }
+
+  const banner = `*** MERRY CHRISTMAS 2026, @${receiver}! ***`;
+  const bx = Math.max(2, Math.floor((W - banner.length) / 2));
+  [...banner].forEach((ch, i) => put(bx + i, 25, ch, 255, 223, 108));
+
+  const sub = 'GDG Kaohsiung  |  Generated Live in Deno Sandbox  |  Dec 25, 2026';
+  const sx = Math.max(2, Math.floor((W - sub.length) / 2));
+  [...sub].forEach((ch, i) => put(sx + i, 26, ch, 130, 205, 255));
+
+  for (let x = 1; x < W - 1; x++) {
+    put(x, 0, '=', 227, 179, 65);
+    put(x, H - 1, '=', 227, 179, 65);
+  }
+  for (let y = 1; y < H - 1; y++) {
+    put(0, y, '|', 227, 179, 65);
+    put(W - 1, y, '|', 227, 179, 65);
+  }
+  put(0, 0, '+', 255, 223, 108);
+  put(W - 1, 0, '+', 255, 223, 108);
+  put(0, H - 1, '+', 255, 223, 108);
+  put(W - 1, H - 1, '+', 255, 223, 108);
+
+  return grid;
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function renderLiveCardCanvas() {
+  const canvas = document.getElementById('live-card-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const handleInput = document.getElementById('preview-handle');
+  const receiver = sanitizeHandle(handleInput ? handleInput.value : 'gdg-friend');
+  const palette = CARD_THEMES[activeThemeKey] || CARD_THEMES.midnight;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = 1024 * dpr;
+  const targetH = 768 * dpr;
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+
+  ctx.save();
+  ctx.scale(dpr, dpr);
+
+  ctx.fillStyle = palette.bg;
+  ctx.fillRect(0, 0, 1024, 768);
+
+  drawRoundedRect(ctx, 12, 12, 1000, 744, 16);
+  ctx.fillStyle = palette.panel;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = palette.border;
+  ctx.stroke();
+
+  // Subtle decorative stars confined to top edge, clear of header text
+  let starSeed = 42;
+  for (const ch of receiver + activeThemeKey) starSeed = (starSeed * 33 + ch.charCodeAt(0)) >>> 0;
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 12; i++) {
+    starSeed = (starSeed * 1664525 + 1013904223) >>> 0;
+    const sx = 28 + (starSeed % 968);
+    starSeed = (starSeed * 1664525 + 1013904223) >>> 0;
+    const sy = 16 + (starSeed % 10);
+    ctx.fillStyle = i % 2 === 0 ? palette.gold : palette.accent;
+    ctx.beginPath();
+    ctx.arc(sx, sy, i % 3 === 0 ? 1.4 : 1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  const monoFont = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+  const sansFont = '"Noto Sans TC", system-ui, sans-serif';
+
+  drawRoundedRect(ctx, 28, 25, 146, 30, 7);
+  ctx.fillStyle = palette.canvas;
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = palette.accent;
+  ctx.stroke();
+
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 13px ${monoFont}`;
+  ctx.fillStyle = palette.accent;
+  ctx.textAlign = 'center';
+  ctx.fillText('SANTACODE 2026', 101, 40);
+
+  ctx.textAlign = 'left';
+  ctx.font = `700 18px ${sansFont}`;
+  ctx.fillStyle = palette.fg;
+  ctx.fillText('高雄港星夜聖誕樹 (Generative JS)', 190, 40);
+
+  ctx.textAlign = 'right';
+  ctx.font = `600 13px ${monoFont}`;
+  ctx.fillStyle = palette.gold;
+  ctx.fillText(`To @${receiver}`, 992, 40);
+
+  const canvasX0 = 32;
+  const canvasY0 = 72;
+  drawRoundedRect(ctx, canvasX0 - 4, canvasY0 - 4, 968, 648, 10);
+  ctx.fillStyle = palette.canvas;
+  ctx.fill();
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = palette.border;
+  ctx.stroke();
+
+  const grid = buildExampleGrid(receiver);
+  const cellW = 12;
+  const cellH = 20;
+  const colOffset = Math.floor((80 - 78) / 2);
+  const rowOffset = Math.floor((32 - 28) / 2);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = `700 16px ${monoFont}`;
+
+  for (let r = 0; r < grid.length; r++) {
+    const py = canvasY0 + (rowOffset + r) * cellH + cellH / 2;
+    const row = grid[r];
+    for (let c = 0; c < row.length; c++) {
+      const cell = row[c];
+      if (!cell || cell.ch === ' ') continue;
+      const px = canvasX0 + (colOffset + c) * cellW + cellW / 2;
+      ctx.fillStyle = cell.color;
+      ctx.fillText(cell.ch, px, py);
+    }
+  }
+
+  ctx.textAlign = 'left';
+  ctx.font = `600 13px ${monoFont}`;
+  ctx.fillStyle = palette.crimson;
+  const fromLabel = 'From @example-santa · 2026-12-25';
+  ctx.fillText(fromLabel, 32, 738);
+
+  const fromWidth = ctx.measureText(fromLabel).width;
+  ctx.font = `500 14px ${sansFont}`;
+  ctx.fillStyle = palette.fg;
+  ctx.fillText(`|  嗨 @${receiver}！祝你 2027 零 Bug、PR 秒過、部署順利！`, 32 + fromWidth + 16, 738);
+
+  ctx.textAlign = 'right';
+  ctx.font = `600 13px ${monoFont}`;
+  ctx.fillStyle = palette.muted;
+  ctx.fillText('[SANTACODE 2026 · 1024x768]', 992, 738);
+
+  ctx.restore();
+}
+
+/* ==========================================================================
+   Translations, Tree Gift Pile, Showcase Tabs, & Exchanged Gallery
+   ========================================================================== */
+
 function applyTranslations(lang) {
   currentLang = TRANSLATIONS[lang] ? lang : 'zh-TW';
   const t = TRANSLATIONS[currentLang];
+
+  document.documentElement.lang = t.html_lang;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -198,30 +614,49 @@ function applyTranslations(lang) {
     }
   });
 
-  if (eventState.mode === 'exchanged') {
-    const heading = document.getElementById('gallery-heading');
-    const desc = document.getElementById('gallery-desc');
-    if (heading) heading.textContent = t.gallery_live_title;
-    if (desc) desc.textContent = t.gallery_live_desc;
-  }
+  const closeBtn = document.getElementById('modal-close-btn');
+  if (closeBtn) closeBtn.setAttribute('aria-label', t.modal_close_label);
 
-  updateDemoStage(activeDemoKey);
+  updateShowcaseTab(activeShowcaseTab);
   updateStatusBanner();
+  renderGiftPile();
   if (eventState.mode === 'exchanged') {
     renderExchangedGallery(eventState.cards);
   }
 }
 
-function updateDemoStage(key) {
-  activeDemoKey = DEMO_SLIDES[key] ? key : 'js';
-  const slide = DEMO_SLIDES[activeDemoKey];
+function updateShowcaseTab(key) {
+  activeShowcaseTab = key === 'colored' || key === 'js' ? key : 'live';
+
+  const livePanel = document.getElementById('panel-live-workbench');
+  const pngPanel = document.getElementById('panel-png-demo');
   const img = document.getElementById('demo-stage-img');
   const caption = document.getElementById('demo-stage-caption');
-  if (img) img.src = slide.src;
-  if (caption) caption.textContent = slide.caption[currentLang] || slide.caption['zh-TW'];
 
-  document.querySelectorAll('.postcard-tab').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.demo === activeDemoKey);
+  if (activeShowcaseTab === 'live') {
+    if (livePanel) livePanel.hidden = false;
+    if (pngPanel) pngPanel.hidden = true;
+    renderLiveCardCanvas();
+  } else {
+    if (livePanel) livePanel.hidden = true;
+    if (pngPanel) pngPanel.hidden = false;
+    const slide = DEMO_SLIDES[activeShowcaseTab];
+    if (img && slide) {
+      img.src = slide.src;
+      img.alt = slide.alt[currentLang] || slide.alt['zh-TW'];
+    }
+    if (caption && slide) {
+      caption.textContent = slide.caption[currentLang] || slide.caption['zh-TW'];
+    }
+    if (pngPanel) {
+      pngPanel.setAttribute('aria-labelledby', `tab-btn-${activeShowcaseTab}`);
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    const isSelected = btn.dataset.demo === activeShowcaseTab;
+    btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    btn.tabIndex = isSelected ? 0 : -1;
   });
 }
 
@@ -245,40 +680,163 @@ function updateStatusBanner() {
   }
 }
 
-function renderExchangedGallery(cards) {
+function renderGiftPile(overrideSubmitters) {
+  const listEl = document.getElementById('submitter-list');
+  if (!listEl) return;
+
   const t = TRANSLATIONS[currentLang];
+  listEl.innerHTML = '';
+
+  if (Array.isArray(overrideSubmitters)) {
+    eventState = {
+      mode: 'open',
+      count: overrideSubmitters.length,
+      cards: [],
+      submitters: overrideSubmitters,
+    };
+    updateStatusBanner();
+  }
+
+  if (eventState.mode === 'exchanged' && eventState.cards.length > 0) {
+    const sortedCards = [...eventState.cards].sort((a, b) =>
+      String(a.sender || '').localeCompare(String(b.sender || ''))
+    );
+
+    sortedCards.forEach((card) => {
+      const li = document.createElement('li');
+      li.className = 'gift-pile-item';
+
+      const link = document.createElement('a');
+      link.className = 'tree-gift';
+      link.href = `#card-${card.receiver}`;
+      link.title = t.gift_title_exchanged(card.sender, card.receiver);
+      link.innerHTML = `
+        ${buildGiftBoxSvg(card.sender)}
+        <span class="gift-handle">@${escapeHtml(card.sender)}</span>
+      `;
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openCardModal(card, link);
+      });
+      li.appendChild(link);
+      listEl.appendChild(li);
+    });
+    return;
+  }
+
+  const submitters = [...(eventState.submitters || [])].sort((a, b) =>
+    String(a.name || '').localeCompare(String(b.name || ''))
+  );
+
+  if (submitters.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'gift-pile-item';
+    li.innerHTML = `
+      <a class="tree-gift tree-gift-placeholder" href="#how-to">
+        ${buildGiftBoxSvg('placeholder', true)}
+        <span class="gift-handle">${escapeHtml(t.gift_placeholder_label)}</span>
+      </a>
+    `;
+    listEl.appendChild(li);
+    return;
+  }
+
+  submitters.forEach((u) => {
+    const li = document.createElement('li');
+    li.className = 'gift-pile-item';
+
+    const link = document.createElement('a');
+    link.className = 'tree-gift';
+    link.href = u.html_url || `https://github.com/${REPO}/tree/master/2026/submissions/${encodeURIComponent(u.name)}`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = t.gift_title_open(u.name);
+    link.innerHTML = `
+      ${buildGiftBoxSvg(u.name)}
+      <span class="gift-handle">@${escapeHtml(u.name)}</span>
+    `;
+    li.appendChild(link);
+    listEl.appendChild(li);
+  });
+}
+
+function renderExchangedGallery(cards) {
   const demoView = document.getElementById('demo-view');
+  const exchangedHeader = document.getElementById('exchanged-header');
   const grid = document.getElementById('exchanged-gallery');
   if (!grid) return;
 
-  if (demoView) demoView.style.display = 'none';
-  grid.style.display = 'grid';
+  if (demoView) demoView.hidden = true;
+  if (exchangedHeader) exchangedHeader.hidden = false;
+  grid.hidden = false;
   grid.innerHTML = '';
 
   cards.forEach((card) => {
-    const item = document.createElement('article');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'card-tile';
     item.id = `card-${card.receiver}`;
 
     const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/ascii_1024x768.png`}`;
-    const pill = card.codeFile || card.theme || 'card.js';
+    const codeFile = card.codeFile || 'card.js';
+    const title = card.title || 'SantaCode 2026 Card';
+
     item.innerHTML = `
-      <div class="card-thumb">
-        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(card.title)}" loading="lazy" />
-        <span class="card-theme-pill">${escapeHtml(pill)}</span>
-      </div>
-      <div class="card-meta">
-        <h3>${escapeHtml(card.title || 'SantaCode 2026 Card')}</h3>
-        <div class="card-pair">🎁 To <strong>@${escapeHtml(card.receiver)}</strong> · From @${escapeHtml(card.sender)}</div>
-        <div class="card-open-hint">${escapeHtml(t.card_open)}</div>
-      </div>
+      <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" width="1024" height="768" loading="lazy" />
+      <span class="card-tile-body">
+        <span class="card-tile-title">${escapeHtml(title)}</span>
+        <span class="card-tile-meta">To @${escapeHtml(card.receiver)} · From @${escapeHtml(card.sender)} · ${escapeHtml(codeFile)}</span>
+      </span>
     `;
-    item.addEventListener('click', () => openCardModal(card));
+    item.addEventListener('click', () => openCardModal(card, item));
     grid.appendChild(item);
   });
 }
 
-function openCardModal(card) {
+/* ==========================================================================
+   Native Top-Layer Dialog + Animated Exit + Safari closedby Fallback
+   ========================================================================== */
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
+async function closeTopLayer(modal) {
+  if (!modal || !modal.open) return;
+  if (!supportsTopLayerExit()) {
+    modal.setAttribute('data-closing', '');
+    const animations = modal.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 400)),
+      ]);
+    }
+    if (!modal.hasAttribute('data-closing')) return;
+    modal.removeAttribute('data-closing');
+  }
+  modal.close();
+}
+
+let lastTriggerElement = null;
+
+function openCardModal(card, triggerEl) {
   const modal = document.getElementById('card-modal');
   const titleEl = document.getElementById('modal-title');
   const metaEl = document.getElementById('modal-meta');
@@ -289,12 +847,16 @@ function openCardModal(card) {
   const repoLink = document.getElementById('modal-repo-link');
   if (!modal || !imgEl) return;
 
+  lastTriggerElement = triggerEl || document.activeElement;
+  modal.removeAttribute('data-closing');
+
   const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/ascii_1024x768.png`}`;
   const codeFile = card.codeFile || 'card.js';
-  titleEl.textContent = `🎄 ${card.title || 'SantaCode 2026 Card'}`;
+  titleEl.textContent = card.title || 'SantaCode 2026 Card';
   metaEl.textContent = `To @${card.receiver} · From @${card.sender} · ${codeFile} · 1024×768 PNG`;
   imgEl.src = imgSrc;
-  msgEl.textContent = card.toMessage ? `💌 "${card.toMessage}"` : '';
+  imgEl.alt = card.title || 'SantaCode 2026 1024×768 Card';
+  msgEl.textContent = card.toMessage || '';
   imgLink.href = imgSrc;
   if (codeLink) {
     codeLink.href =
@@ -302,13 +864,14 @@ function openCardModal(card) {
   }
   repoLink.href = card.repoUrl || `https://github.com/${REPO}/tree/master/2026/received_gifts/${card.receiver}`;
 
-  modal.classList.add('open');
+  if (!modal.open) {
+    modal.showModal();
+  }
 }
 
-function closeCardModal() {
-  const modal = document.getElementById('card-modal');
-  if (modal) modal.classList.remove('open');
-}
+/* ==========================================================================
+   Data Loader & Initialization
+   ========================================================================== */
 
 async function load2026Data() {
   try {
@@ -316,7 +879,7 @@ async function load2026Data() {
     if (res.ok) {
       const manifest = await res.json();
       if (manifest.status === 'exchanged' && Array.isArray(manifest.cards) && manifest.cards.length > 0) {
-        eventState = { mode: 'exchanged', count: manifest.cards.length, cards: manifest.cards };
+        eventState = { mode: 'exchanged', count: manifest.cards.length, cards: manifest.cards, submitters: [] };
         applyTranslations(currentLang);
         if (window.location.hash.startsWith('#card-')) {
           const targetUser = window.location.hash.slice(6);
@@ -337,22 +900,9 @@ async function load2026Data() {
       const users = Array.isArray(items)
         ? items.filter((item) => item.type === 'dir' && item.name !== 'example-santa' && !item.name.startsWith('.'))
         : [];
-      eventState = { mode: 'open', count: users.length, cards: [] };
+      eventState = { mode: 'open', count: users.length, cards: [], submitters: users };
       updateStatusBanner();
-
-      const listEl = document.getElementById('submitter-list');
-      if (listEl) {
-        listEl.innerHTML = '';
-        users.forEach((u) => {
-          const badge = document.createElement('a');
-          badge.className = 'participant-badge';
-          badge.href = u.html_url;
-          badge.target = '_blank';
-          badge.rel = 'noopener';
-          badge.textContent = `🎅 @${u.name}`;
-          listEl.appendChild(badge);
-        });
-      }
+      renderGiftPile();
       return;
     }
   } catch (err) {
@@ -360,27 +910,119 @@ async function load2026Data() {
   }
 
   updateStatusBanner();
+  renderGiftPile();
 }
 
-function createSnow() {
-  const container = document.getElementById('snow-container');
-  if (!container) return;
-  const flakes = ['❄', '❅', '❆', '·', '*'];
-  for (let i = 0; i < 24; i++) {
-    const el = document.createElement('div');
-    el.className = 'snowflake';
-    el.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-    el.style.left = `${Math.random() * 100}%`;
-    el.style.fontSize = `${Math.random() * 10 + 10}px`;
-    el.style.animationDuration = `${Math.random() * 6 + 6}s`;
-    el.style.animationDelay = `${Math.random() * 6}s`;
-    container.appendChild(el);
+function initScrollHeader() {
+  const nav = document.getElementById('santacode-nav');
+  const sentinel = document.getElementById('nav-sentinel');
+  if (!nav || !sentinel || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const scrolled = !entries[0].isIntersecting;
+      nav.classList.toggle('is-scrolled', scrolled);
+    },
+    { threshold: 0 }
+  );
+  observer.observe(sentinel);
+}
+
+function initCopyStarter() {
+  const copyBtn = document.getElementById('copy-starter-btn');
+  const codeBlock = document.getElementById('starter-code-block');
+  const statusEl = document.getElementById('copy-status');
+  if (!copyBtn || !codeBlock || !statusEl) return;
+
+  copyBtn.addEventListener('click', async () => {
+    const t = TRANSLATIONS[currentLang];
+    try {
+      await navigator.clipboard.writeText(codeBlock.textContent || '');
+      statusEl.textContent = t.copied_ok;
+    } catch {
+      statusEl.textContent = t.copied_fail;
+    }
+  });
+}
+
+function initShowcaseTabs() {
+  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+  tabs.forEach((btn, index) => {
+    btn.addEventListener('click', () => updateShowcaseTab(btn.dataset.demo));
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        updateShowcaseTab(tabs[nextIdx].dataset.demo);
+      }
+    });
+  });
+}
+
+function initDialogControls() {
+  const modal = document.getElementById('card-modal');
+  const closeBtn = document.getElementById('modal-close-btn');
+  if (!modal) return;
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => closeTopLayer(modal));
+  }
+
+  modal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeTopLayer(modal);
+  });
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    modal.addEventListener('click', (event) => {
+      if (event.target !== modal) return;
+      const rect = modal.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) {
+        closeTopLayer(modal);
+      }
+    });
+  }
+
+  modal.addEventListener('close', () => {
+    if (lastTriggerElement && typeof lastTriggerElement.focus === 'function') {
+      lastTriggerElement.focus();
+    }
+  });
+}
+
+function initWorkbench() {
+  const handleInput = document.getElementById('preview-handle');
+  if (handleInput) {
+    handleInput.addEventListener('input', renderLiveCardCanvas);
+  }
+
+  document.querySelectorAll('input[name="card-theme"]').forEach((radio) => {
+    radio.addEventListener('change', (e) => {
+      activeThemeKey = e.currentTarget.value;
+      renderLiveCardCanvas();
+    });
+  });
+
+  renderLiveCardCanvas();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderLiveCardCanvas);
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  createSnow();
+window.__SantaCode2026PreviewGifts = renderGiftPile;
 
+document.addEventListener('DOMContentLoaded', () => {
   if (window.SantaCodeNav) {
     currentLang = window.SantaCodeNav.init({
       activeYear: YEAR,
@@ -391,21 +1033,10 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTranslations(currentLang);
   }
 
-  document.querySelectorAll('.postcard-tab').forEach((btn) => {
-    btn.addEventListener('click', () => updateDemoStage(btn.dataset.demo));
-  });
-
-  const closeBtn = document.getElementById('modal-close-btn');
-  const modal = document.getElementById('card-modal');
-  if (closeBtn) closeBtn.addEventListener('click', closeCardModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeCardModal();
-    });
-  }
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeCardModal();
-  });
-
+  initScrollHeader();
+  initWorkbench();
+  initShowcaseTabs();
+  initCopyStarter();
+  initDialogControls();
   load2026Data();
 });

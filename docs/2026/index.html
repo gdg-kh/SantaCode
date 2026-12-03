@@ -3,261 +3,414 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SantaCode 2026 — JS/TS 程式碼聖誕賀卡交換（12/25 19:00）</title>
+    <title>SantaCode 2026 | JS/TS 程式碼聖誕賀卡交換 (12/25 19:00)</title>
 
     <meta
       name="description"
-      content="GDG Kaohsiung SantaCode 2026！寫一支 JavaScript / TypeScript 程式（card.js）印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25（五）19:00 現場開獎交換並秀出你的程式與卡牌！"
+      content="GDG Kaohsiung SantaCode 2026：寫一支 JavaScript / TypeScript 程式 (card.js) 印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25 (五) 19:00 現場開獎交換並秀出你的程式與卡牌。"
     />
     <meta name="author" content="GDG Kaohsiung" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gdg-kh.github.io/SantaCode/2026/" />
-    <meta property="og:title" content="SantaCode 2026 — JS/TS 程式碼聖誕賀卡交換（12/25 19:00）" />
+    <meta property="og:title" content="SantaCode 2026 | JS/TS 程式碼聖誕賀卡交換 (12/25 19:00)" />
     <meta
       property="og:description"
-      content="12/24 23:59 前交出你的 card.js 聖誕賀卡程式，12/25 19:00 雲端自動跑出 1024×768 賀卡圖片交換並現場秀作品！"
+      content="12/24 23:59 前交出你的 card.js 聖誕賀卡程式，12/25 19:00 雲端自動跑出 1024×768 賀卡圖片交換並現場秀作品。"
     />
     <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-ascii-1024x768.png" />
 
-    <link rel="stylesheet" href="../style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="snow-container" aria-hidden="true"></div>
-    <nav class="top-nav" id="santacode-nav"></nav>
+    <a class="skip-link visually-hidden" href="#main-content" data-i18n="skip_to_content">跳至主要內容</a>
+    <div id="nav-sentinel" aria-hidden="true"></div>
+    <nav class="top-nav" id="santacode-nav" aria-label="Primary"></nav>
 
-    <div class="container">
-      <!-- Hero -->
-      <header class="hero">
-        <div class="hero-badge" data-i18n="hero_badge">
-          🎄 GDG KAOHSIUNG · 2026/12/25（五）19:00
-        </div>
-
-        <!-- Pixel-aligned pure half-width ASCII hero tree -->
-        <div class="ascii-art-wrap">
-          <pre class="ascii-art" aria-hidden="true">          *
-         / \
-        /o* \
-       / * o \
-      /o * * o\
-     / * o * * \
-    /o * * o * o\
-   /_____________\
-        |###|
-  * SANTACODE 2026 *
-   JS / TS CARD NIGHT</pre>
-        </div>
-
+    <header class="hero">
+      <div class="hero-inner">
         <h1>SantaCode <span class="year-accent">2026</span></h1>
         <p class="hero-subtitle" data-i18n="hero_subtitle">
-          開發者的程式碼聖誕賀卡交換禮物！今年統一使用 <strong>JavaScript / TypeScript</strong>（自己寫或請 AI 幫寫都行），在 <strong>12/24 23:59 前</strong>交出一支 <code>card.js</code>，<strong>12/25（五）晚上 19:00</strong> 雲端自動執行變身精美賀卡、現場一起開獎並秀出你的程式與卡牌！
+          寫一支 <code>card.js</code> 印出聖誕卡，12/24 23:59 前發 PR，讓你的禮物與 ID 放上聖誕樹下，12/25 19:00 現場開獎交換。
         </p>
 
-        <div class="event-pills">
-          <span class="event-pill event-pill-accent" data-i18n="pill_deadline">📅 投稿截止：2026/12/24 23:59</span>
-          <span class="event-pill" data-i18n="pill_event">🎉 現場開獎：2026/12/25 19:00</span>
-          <span class="event-pill" data-i18n="pill_file">💻 統一語言：JS / TS (card.js)</span>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="#how-to" data-i18n="cta_how_to">看四步驟玩法</a>
+          <a href="../2025/index.html" data-i18n="cta_archive_2025">瀏覽 2025 交換回顧 (15 棵樹)</a>
         </div>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#how-to" data-i18n="cta_how_to">
-            🚀 看怎麼玩
-          </a>
-          <a
-            class="btn btn-green"
-            href="https://github.com/gdg-kh/SantaCode#readme"
-            target="_blank"
-            rel="noopener"
-            data-i18n="cta_readme"
-          >
-            📘 詳細格式與投稿 (GitHub) ↗
-          </a>
-          <a class="btn btn-secondary" href="../2025/index.html" data-i18n="cta_archive_2025">
-            🎁 2025 交換回顧 (15 棵樹)
-          </a>
-        </div>
-
-        <p class="status-line">
-          <span id="event-status" data-i18n="status_initializing">
-            &gt; SantaCode 2026 募集中（12/24 23:59 截止）... 快來交出你的 card.js！
-          </span>
-          <span id="gift-counter" class="count-highlight" style="display: none"></span>
+        <p class="hero-meta-line" data-i18n="hero_schedule">
+          GDG Kaohsiung · JS / TS (Deno) · 投稿截止 2026/12/24 23:59 · 現場開獎 2026/12/25 19:00
         </p>
 
-        <div id="submitter-list" aria-live="polite"></div>
-      </header>
+        <!-- Glowing Christmas Tree & Under-the-Tree Live PR Gift Pile -->
+        <section class="tree-stage" aria-labelledby="event-status">
+          <pre class="hero-tree" aria-hidden="true">           <span class="tree-star">*</span>
+          <span class="tree-star">\|/</span>
+          <span class="tree-pine">/</span><span class="tree-pine">*</span><span class="tree-pine">\</span>
+         <span class="tree-pine">/</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-orn-gold">o</span><span class="tree-pine">\</span>
+        <span class="tree-pine">/</span><span class="tree-pine">*</span><span class="tree-orn-sky">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">*</span><span class="tree-pine">\</span>
+       <span class="tree-pine">/</span><span class="tree-orn-gold">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">*</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">\</span>
+      <span class="tree-pine">/</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-sky">o</span><span class="tree-pine">*</span><span class="tree-orn-gold">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-pine">\</span>
+     <span class="tree-pine">/</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">*</span><span class="tree-orn-gold">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-sky">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">*</span><span class="tree-pine">\</span>
+    <span class="tree-pine">/</span><span class="tree-pine">*</span><span class="tree-orn-sky">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-gold">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">\</span>
+   <span class="tree-pine">/</span><span class="tree-orn-gold">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-sky">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-pine">*</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-gold">o</span><span class="tree-pine">*</span><span class="tree-pine">+</span><span class="tree-orn-sky">o</span><span class="tree-pine">*</span><span class="tree-pine">\</span>
+  <span class="tree-pine">/_________________\</span>
+         <span class="tree-trunk">|###|</span>
+         <span class="tree-trunk">|###|</span></pre>
 
-      <!-- Section 1: Visual Preview / Live Exchange Gallery -->
-      <section class="panel" id="card-gallery">
-        <h2 id="gallery-heading" data-i18n="gallery_demo_title">🖼️ 程式碼跑出來的成品會長這樣！</h2>
-        <p id="gallery-desc" data-i18n="gallery_demo_desc">
-          開獎時雲端會自動執行大家的 <code>card.js</code>，甚至能動態寫上收禮人的名字，再轉成標準 <strong>1024×768 賀卡圖片</strong>（手機、電腦看都絕不跑版！12/25 19:00 開獎後這裡會變成大家的賀卡畫廊）：
-        </p>
+          <div class="tree-ground" aria-hidden="true"></div>
 
-        <!-- Pre-exchange 2-tab real 1024x768 PNG demo -->
-        <div id="demo-view">
-          <div class="postcard-tabs" role="tablist" aria-label="Card Style Preview">
-            <button class="postcard-tab active" type="button" data-demo="js" data-i18n="tab_js">
-              ✨ 範例程式直出：高雄港星夜聖誕樹 (card.js)
-            </button>
-            <button class="postcard-tab" type="button" data-demo="colored" data-i18n="tab_colored">
-              🌈 進階玩法：全彩像素風格 ASCII 賀卡
-            </button>
-          </div>
+          <p class="status-line">
+            <span id="event-status" data-i18n="status_initializing">
+              &gt; SantaCode 2026 募集中 (12/24 23:59 截止)，通過 PR 的禮物會自動排在聖誕樹下
+            </span>
+            <span id="gift-counter" class="count-highlight" style="display: none"></span>
+          </p>
 
-          <div class="postcard-stage">
-            <img
-              id="demo-stage-img"
-              src="./demo-ascii-1024x768.png"
-              alt="SantaCode 2026 1024x768 Generative JS ASCII Card Demo"
-              width="1024"
-              height="768"
-            />
-            <div class="postcard-stage-bar">
-              <span id="demo-stage-caption">1024×768 PNG · 由範例程式 example-santa/card.js 即時執行產出</span>
-              <a
-                class="btn btn-secondary btn-sm"
-                href="https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/example-santa/card.js"
-                target="_blank"
-                rel="noopener"
-                data-i18n="btn_view_example"
-              >
-                💻 看範例程式碼 card.js ↗
-              </a>
+          <ul id="submitter-list" class="gift-pile" role="list" aria-live="polite"></ul>
+        </section>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Section 1: How to Play + Starter Code + Native Exclusive FAQ -->
+      <section class="section-band section-band-surface" id="how-to">
+        <div class="section-inner">
+          <h2 data-i18n="howto_title">四步驟輕鬆參加</h2>
+          <p class="section-lead" data-i18n="howto_desc">
+            延續 2025 的交換禮物精神，今年統一使用 JavaScript / TypeScript 並交由雲端安全沙盒自動算圖。只要在 12/24 23:59 前交出你的程式即可參加。
+          </p>
+
+          <div class="howto-grid">
+            <ol class="steps-list" role="list">
+              <li>
+                <div class="step-index">1</div>
+                <div class="step-content">
+                  <h3 data-i18n="step1_title">寫一支印出聖誕賀卡的 <code>card.js</code> 或 <code>card.ts</code></h3>
+                  <p data-i18n="step1_desc">
+                    自己寫演算法或請 AI 協助都可以。執行時將 80×32 以內的半形 ASCII 賀卡印到標準輸出，也能讀取參數動態填入收禮人 ID。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="step-index">2</div>
+                <div class="step-content">
+                  <h3 data-i18n="step2_title">12/24 23:59 前發 Pull Request 交件</h3>
+                  <p data-i18n="step2_desc">
+                    Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.js</code>（或 <code>card.ts</code>），不要更動其他檔案。雲端試跑通過就會自動合併，你的禮物與 ID 也會出現在首頁聖誕樹下。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="step-index">3</div>
+                <div class="step-content">
+                  <h3 data-i18n="step3_title">開啟 GitHub Issues 通知</h3>
+                  <p data-i18n="step3_desc">
+                    在專案右上角點選 Watch → Custom → 勾選 Issues，12/25 開獎時就能第一時間收到屬於你的交換結果。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="step-index">4</div>
+                <div class="step-content">
+                  <h3 data-i18n="step4_title">12/25 (五) 19:00 現場開獎與秀作品</h3>
+                  <p data-i18n="step4_desc">
+                    活動現場由主持人觸發雲端交換，所有賀卡會算成 1024×768 PNG 並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="starter-panel">
+              <figure>
+                <div class="code-figure-head">
+                  <figcaption id="starter-code-caption" data-i18n="starter_caption">
+                    最小可執行範本：<code>card.js</code>
+                  </figcaption>
+                  <button
+                    class="btn-secondary"
+                    id="copy-starter-btn"
+                    type="button"
+                    data-i18n="btn_copy_starter"
+                  >
+                    複製範本
+                  </button>
+                </div>
+                <pre role="region" aria-labelledby="starter-code-caption" tabindex="0"><code id="starter-code-block">const to = (globalThis.Deno?.args?.[0] ?? globalThis.process?.argv?.[2]) || "friend";
+console.log("---");
+console.log('title: "My 2026 Holiday Card"');
+console.log(`to_message: "Merry Christmas @${to}!"`);
+console.log('theme: "midnight"');
+console.log("---");
+console.log("    *    ");
+console.log("   /|\\   ");
+console.log("  /*|*\\  ");
+console.log(" /__|__\\ ");
+console.log(`To @${to}`);</code></pre>
+                <div id="copy-status" class="copy-status" aria-live="polite"></div>
+              </figure>
+
+              <section class="faq-section" aria-labelledby="faq-heading">
+                <h3 id="faq-heading" data-i18n="faq_heading">投稿規格速查</h3>
+                <details class="faq-item" name="spec-faq">
+                  <summary data-i18n="faq1_q">輸出尺寸與 ANSI 色彩支援範圍</summary>
+                  <p data-i18n="faq1_a">
+                    每行最多 80 個半形可列印 ASCII 字元（0x20 至 0x7E），最多 32 行。支援 16 色、256 色與 24-bit TrueColor ANSI 色碼，色碼字元不計入 80 欄寬度。
+                  </p>
+                </details>
+                <details class="faq-item" name="spec-faq">
+                  <summary data-i18n="faq2_q">如何取得收禮人的 GitHub ID？</summary>
+                  <p data-i18n="faq2_a">
+                    雲端執行時會把抽到的收禮人 ID 當成第一個命令列參數傳入，使用 <code>Deno.args[0] ?? process.argv[2]</code> 即可相容 Deno 與 Node.js。
+                  </p>
+                </details>
+                <details class="faq-item" name="spec-faq">
+                  <summary data-i18n="faq3_q">如何在本機驗證算圖結果？</summary>
+                  <p data-i18n="faq3_a">
+                    先用 <code>node card.js friend</code> 確認輸出，接著執行專案根目錄的 <code>python3 test_local.py</code> 即可檢查 80×32 規格並輸出預覽圖。
+                  </p>
+                </details>
+              </section>
             </div>
           </div>
-        </div>
 
-        <!-- Post-exchange Gallery Grid (populated automatically from ./cards.json) -->
-        <div id="exchanged-gallery" class="gallery-grid" style="display: none"></div>
-      </section>
-
-      <!-- Section 2: Simple 4-Step How to Play -->
-      <section class="panel" id="how-to">
-        <h2 data-i18n="howto_title">🎁 怎麼玩？四步驟輕鬆參加</h2>
-        <p data-i18n="howto_desc">
-          延續 2025 的交換禮物精神，但今年統一語言、全雲端自動跑圖！只要在 <strong>12/24 23:59 前</strong> 交出你的程式碼就好：
-        </p>
-
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <strong data-i18n="step1_title">寫一支會印出聖誕賀卡的 <code>card.js</code>（或 <code>card.ts</code>）</strong>
-            <span data-i18n="step1_desc">
-              自己手寫演算法、或叫 AI 幫你寫 JavaScript / TypeScript 都可以！只要程式執行時印出你的 ASCII 聖誕卡（還能讀取抽到的對方名字客製化祝福，詳細規格請看 GitHub README）。
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <strong data-i18n="step2_title">12/24 23:59 前發 Pull Request 交件</strong>
-            <span data-i18n="step2_desc">
-              Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.js</code>（或 <code>card.ts</code>）並發 PR（⚠️ 請勿更動該資料夾以外的任何檔案），雲端自動試跑通過就會幫你合併！
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <strong data-i18n="step3_title">開啟 GitHub Issues 通知</strong>
-            <span data-i18n="step3_desc">
-              到專案右上角點擊 <strong>Watch → Custom → 勾選 Issues</strong>，12/25 開獎時才會第一時間收到你抽到誰的聖誕卡！
-            </span>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <strong data-i18n="step4_title">12/25（五）19:00 現場開獎＆秀程式與卡牌！</strong>
-            <span data-i18n="step4_desc">
-              活動現場主持人按下交換按鈕，雲端自動執行每個人的程式、產出專屬 1024×768 聖誕卡並在 GitHub Issues 開獎！現場大家輪流介紹自己的 ASCII 程式巧思與卡牌 🎄
-            </span>
-          </div>
-        </div>
-
-        <div class="readme-callout">
-          <p data-i18n="readme_callout_text">
-            想知道 <code>card.js</code> 範本、80×32 輸出規格、怎麼讀收禮人名字、彩色寫法與本機測試指令？技術細節都整理在 GitHub README！
-          </p>
-          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
+          <div class="howto-cta-row">
             <a
-              class="btn btn-primary btn-sm"
+              class="btn-primary"
               href="https://github.com/gdg-kh/SantaCode#readme"
               target="_blank"
               rel="noopener"
               data-i18n="btn_open_readme"
             >
-              📘 前往 README.md 看詳細規格 ↗
+              前往 GitHub README 看完整規格 ↗
             </a>
             <a
-              class="btn btn-secondary btn-sm"
               href="https://github.com/gdg-kh/SantaCode/fork"
               target="_blank"
               rel="noopener"
               data-i18n="btn_fork_now"
             >
-              🍴 直接 Fork 專案 ↗
+              直接 Fork 專案 ↗
             </a>
           </div>
         </div>
       </section>
 
-      <!-- Footer -->
-      <footer class="site-footer">
-        <p data-i18n="footer_org">
-          🎄 <strong>SantaCode 2026</strong> · Hosted by <strong>GDG Kaohsiung</strong> · 2026/12/25 19:00
-        </p>
-        <p>
-          <a href="../2025/index.html" data-i18n="footer_link_2025">🎁 2025 交換回顧</a>
-          &nbsp;·&nbsp;
-          <a href="https://github.com/gdg-kh/SantaCode#readme" target="_blank" rel="noopener">GitHub README</a>
-          &nbsp;·&nbsp;
-          <a href="https://github.com/gdg-kh/SantaCode/blob/master/HOST_GUIDE.md" target="_blank" rel="noopener">Host Guide</a>
-        </p>
-      </footer>
-    </div>
-
-    <!-- Fullscreen 1024x768 PNG Lightbox Modal (for Exchanged Gallery) -->
-    <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <div class="modal-title-group">
-            <h3 id="modal-title" class="modal-title">🎄 SantaCode 2026 Card</h3>
-            <p id="modal-meta" class="modal-sub"></p>
-          </div>
-          <button class="modal-close" id="modal-close-btn" type="button" aria-label="Close">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="modal-image-wrap">
-            <img id="modal-card-img" src="" alt="SantaCode 2026 1024x768 Card" />
-          </div>
-          <div class="modal-footer">
-            <span id="modal-message"></span>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
-              <a id="modal-img-link" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="modal_open_png">
-                🖼️ 開啟原尺寸 PNG ↗
-              </a>
-              <a id="modal-code-link" class="btn btn-green btn-sm" href="#" target="_blank" rel="noopener" data-i18n="modal_open_code">
-                💻 查看原作者程式碼 ↗
-              </a>
-              <a id="modal-repo-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="modal_open_repo">
-                📂 禮物資料夾 ↗
+      <!-- Section 2: Unified 1024x768 Interactive Workbench + PNG Showcase / Post-Exchange Gallery -->
+      <section class="section-band" id="card-gallery">
+        <div class="section-inner">
+          <div id="demo-view">
+            <div class="showcase-head">
+              <div>
+                <h2 id="gallery-heading" data-i18n="gallery_demo_title">程式碼變身 1024×768 聖誕賀卡</h2>
+                <p id="gallery-desc" class="section-lead" data-i18n="gallery_demo_desc">
+                  開獎時雲端會自動執行大家的 <code>card.js</code>，寫入收禮人的 GitHub ID 並轉成標準 1024×768 PNG 賀卡。12/25 19:00 開獎後，這裡會直接切換為所有人的賀卡畫廊。
+                </p>
+              </div>
+              <a
+                class="demo-source-link"
+                href="https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/example-santa/card.js"
+                target="_blank"
+                rel="noopener"
+                data-i18n="btn_view_example"
+              >
+                查看 example-santa/card.js 原始碼 ↗
               </a>
             </div>
+
+            <div class="tablist" role="tablist" aria-label="Card simulator and rendered samples">
+              <button
+                class="tab-btn"
+                id="tab-btn-live"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-live-workbench"
+                data-demo="live"
+                tabindex="0"
+                data-i18n="tab_live"
+              >
+                即時互動：輸入 ID 試玩 card.js
+              </button>
+              <button
+                class="tab-btn"
+                id="tab-btn-colored"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-png-demo"
+                data-demo="colored"
+                tabindex="-1"
+                data-i18n="tab_colored"
+              >
+                進階玩法：全彩像素風格 PNG
+              </button>
+              <button
+                class="tab-btn"
+                id="tab-btn-js"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-png-demo"
+                data-demo="js"
+                tabindex="-1"
+                data-i18n="tab_js"
+              >
+                官方範例實測 PNG 輸出
+              </button>
+            </div>
+
+            <!-- Panel A: Live Interactive Canvas Workbench -->
+            <div
+              class="workbench"
+              id="panel-live-workbench"
+              role="tabpanel"
+              aria-labelledby="tab-btn-live"
+            >
+              <div class="workbench-bar">
+                <div class="handle-control">
+                  <label for="preview-handle" data-i18n="workbench_handle_label">預覽收禮人 ID</label>
+                  <input
+                    id="preview-handle"
+                    type="text"
+                    value="gdg-friend"
+                    maxlength="24"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="gdg-friend"
+                  />
+                </div>
+
+                <fieldset class="theme-fieldset">
+                  <legend class="visually-hidden" data-i18n="workbench_theme_legend">選擇賀卡色彩主題</legend>
+                  <div class="segmented-group" role="radiogroup" aria-label="Card theme">
+                    <label class="segmented-option">
+                      <input type="radio" name="card-theme" value="midnight" checked />
+                      <span>Midnight</span>
+                    </label>
+                    <label class="segmented-option">
+                      <input type="radio" name="card-theme" value="terminal" />
+                      <span>Terminal</span>
+                    </label>
+                    <label class="segmented-option">
+                      <input type="radio" name="card-theme" value="crimson" />
+                      <span>Crimson</span>
+                    </label>
+                    <label class="segmented-option">
+                      <input type="radio" name="card-theme" value="snow" />
+                      <span>Snow</span>
+                    </label>
+                    <label class="segmented-option">
+                      <input type="radio" name="card-theme" value="gold" />
+                      <span>Gold</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="workbench-stage">
+                <canvas
+                  id="live-card-canvas"
+                  width="1024"
+                  height="768"
+                  role="img"
+                  aria-label="SantaCode 2026 1024×768 即時個人化 ASCII 聖誕賀卡預覽"
+                ></canvas>
+              </div>
+
+              <div class="workbench-caption">
+                <span id="workbench-caption-text" data-i18n="workbench_caption">
+                  即時模擬 Deno 沙盒執行 <code>example-santa/card.js</code> 並套用雲端 1024×768 主題算圖
+                </span>
+                <span>80×32 ASCII · 1024×768 PNG</span>
+              </div>
+            </div>
+
+            <!-- Panel B: Rendered 1024x768 PNG Demo -->
+            <figure
+              id="panel-png-demo"
+              class="stage-figure"
+              role="tabpanel"
+              aria-labelledby="tab-btn-colored"
+              hidden
+            >
+              <img
+                id="demo-stage-img"
+                src="./demo-colored-ascii-1024x768.png"
+                alt="SantaCode 2026 1024×768 全彩像素風格 ASCII 聖誕賀卡成品"
+                width="1024"
+                height="768"
+                loading="lazy"
+              />
+              <figcaption id="demo-stage-caption">
+                1024×768 PNG · 進階全彩 24-bit TrueColor ANSI 像素風格範例
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Post-exchange heading + grid (shown automatically when ./cards.json status === 'exchanged') -->
+          <div id="exchanged-header" hidden>
+            <h2 id="exchanged-heading" data-i18n="gallery_live_title">SantaCode 2026 聖誕賀卡交換畫廊</h2>
+            <p id="exchanged-desc" class="section-lead" data-i18n="gallery_live_desc">
+              2026 交換禮物開獎完成！點擊任一張 1024×768 賀卡即可放大欣賞並查看原作者程式碼。
+            </p>
+          </div>
+          <div id="exchanged-gallery" class="gallery-grid" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p data-i18n="footer_org">
+          SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00
+        </p>
+        <div class="footer-links">
+          <a href="../2025/index.html" data-i18n="footer_link_2025">2025 交換回顧</a>
+          <a href="https://github.com/gdg-kh/SantaCode#readme" target="_blank" rel="noopener">GitHub README</a>
+          <a href="https://github.com/gdg-kh/SantaCode/blob/master/HOST_GUIDE.md" target="_blank" rel="noopener">Host Guide</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Native Top-Layer Lightbox Dialog -->
+    <dialog id="card-modal" closedby="any" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">SantaCode 2026 Card</h2>
+          <p id="modal-meta" class="modal-sub"></p>
+        </div>
+        <button class="modal-close" id="modal-close-btn" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image-wrap">
+          <img id="modal-card-img" src="" alt="SantaCode 2026 1024×768 Card" width="1024" height="768" />
+        </div>
+        <div class="modal-footer">
+          <p id="modal-message" class="modal-message"></p>
+          <div class="modal-actions">
+            <a id="modal-img-link" class="btn-primary" href="#" target="_blank" rel="noopener" data-i18n="modal_open_png">
+              開啟原尺寸 PNG ↗
+            </a>
+            <a id="modal-code-link" href="#" target="_blank" rel="noopener" data-i18n="modal_open_code">
+              查看原作者程式碼 ↗
+            </a>
+            <a id="modal-repo-link" href="#" target="_blank" rel="noopener" data-i18n="modal_open_repo">
+              禮物資料夾 ↗
+            </a>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
     <script src="../shared/events.js"></script>
     <script src="../shared/nav.js"></script>
