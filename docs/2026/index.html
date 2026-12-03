@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SantaCode 2026 — 聖誕賀卡交換禮物（12/25 19:00）</title>
+    <title>SantaCode 2026 — JS/TS 程式碼聖誕賀卡交換（12/25 19:00）</title>
 
     <meta
       name="description"
-      content="GDG Kaohsiung SantaCode 2026！用你喜歡的方式做一張 card.txt 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25（五）19:00 現場開獎交換並秀出你的 ASCII 程式與卡牌！"
+      content="GDG Kaohsiung SantaCode 2026！寫一支 JavaScript / TypeScript 程式（card.js）印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25（五）19:00 現場開獎交換並秀出你的程式與卡牌！"
     />
     <meta name="author" content="GDG Kaohsiung" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://gdg-kh.github.io/SantaCode/2026/" />
-    <meta property="og:title" content="SantaCode 2026 — 聖誕賀卡交換禮物（12/25 19:00）" />
+    <meta property="og:title" content="SantaCode 2026 — JS/TS 程式碼聖誕賀卡交換（12/25 19:00）" />
     <meta
       property="og:description"
-      content="12/24 23:59 前交出你的 card.txt 聖誕卡，12/25 19:00 現場開獎變成 1024×768 賀卡圖片交換並秀出你的作品！"
+      content="12/24 23:59 前交出你的 card.js 聖誕賀卡程式，12/25 19:00 雲端自動跑出 1024×768 賀卡圖片交換並現場秀作品！"
     />
-    <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-colored-ascii-1024x768.png" />
+    <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-ascii-1024x768.png" />
 
     <link rel="stylesheet" href="../style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -51,18 +51,18 @@
    /_____________\
         |###|
   * SANTACODE 2026 *
-   ASCII CARD NIGHT</pre>
+   JS / TS CARD NIGHT</pre>
         </div>
 
         <h1>SantaCode <span class="year-accent">2026</span></h1>
         <p class="hero-subtitle" data-i18n="hero_subtitle">
-          開發者的聖誕賀卡交換禮物！不管你用手寫、寫程式、還是用 AI 幫忙，只要做出一張 <code>card.txt</code>，在 <strong>12/24 23:59 前發 PR 交件</strong>，就能在 <strong>12/25（五）晚上 19:00</strong> 現場一起開獎交換、秀出你的作品！
+          開發者的程式碼聖誕賀卡交換禮物！今年統一使用 <strong>JavaScript / TypeScript</strong>（自己寫或請 AI 幫寫都行），在 <strong>12/24 23:59 前</strong>交出一支 <code>card.js</code>，<strong>12/25（五）晚上 19:00</strong> 雲端自動執行變身精美賀卡、現場一起開獎並秀出你的程式與卡牌！
         </p>
 
         <div class="event-pills">
           <span class="event-pill event-pill-accent" data-i18n="pill_deadline">📅 投稿截止：2026/12/24 23:59</span>
           <span class="event-pill" data-i18n="pill_event">🎉 現場開獎：2026/12/25 19:00</span>
-          <span class="event-pill" data-i18n="pill_file">📄 統一交件：card.txt</span>
+          <span class="event-pill" data-i18n="pill_file">💻 統一語言：JS / TS (card.js)</span>
         </div>
 
         <div class="hero-actions">
@@ -85,7 +85,7 @@
 
         <p class="status-line">
           <span id="event-status" data-i18n="status_initializing">
-            &gt; SantaCode 2026 募集中（12/24 23:59 截止）... 快來交出你的聖誕賀卡！
+            &gt; SantaCode 2026 募集中（12/24 23:59 截止）... 快來交出你的 card.js！
           </span>
           <span id="gift-counter" class="count-highlight" style="display: none"></span>
         </p>
@@ -95,40 +95,40 @@
 
       <!-- Section 1: Visual Preview / Live Exchange Gallery -->
       <section class="panel" id="card-gallery">
-        <h2 id="gallery-heading" data-i18n="gallery_demo_title">🖼️ 成品會長這樣！</h2>
+        <h2 id="gallery-heading" data-i18n="gallery_demo_title">🖼️ 程式碼跑出來的成品會長這樣！</h2>
         <p id="gallery-desc" data-i18n="gallery_demo_desc">
-          開獎時系統會把每張 <code>card.txt</code> 自動轉成精美的 <strong>1024×768 賀卡圖片</strong>，手機、電腦打開都不會跑版！點下面看看兩種風格範例（12/25 19:00 開獎後這裡會變成大家的賀卡畫廊）：
+          開獎時雲端會自動執行大家的 <code>card.js</code>，甚至能動態寫上收禮人的名字，再轉成標準 <strong>1024×768 賀卡圖片</strong>（手機、電腦看都絕不跑版！12/25 19:00 開獎後這裡會變成大家的賀卡畫廊）：
         </p>
 
         <!-- Pre-exchange 2-tab real 1024x768 PNG demo -->
         <div id="demo-view">
           <div class="postcard-tabs" role="tablist" aria-label="Card Style Preview">
-            <button class="postcard-tab active" type="button" data-demo="colored" data-i18n="tab_colored">
-              🌈 進階玩法：全彩 ASCII 賀卡
+            <button class="postcard-tab active" type="button" data-demo="js" data-i18n="tab_js">
+              ✨ 範例程式直出：高雄港星夜聖誕樹 (card.js)
             </button>
-            <button class="postcard-tab" type="button" data-demo="hand" data-i18n="tab_hand">
-              ⌨️ 經典玩法：手寫 ASCII 賀卡
+            <button class="postcard-tab" type="button" data-demo="colored" data-i18n="tab_colored">
+              🌈 進階玩法：全彩像素風格 ASCII 賀卡
             </button>
           </div>
 
           <div class="postcard-stage">
             <img
               id="demo-stage-img"
-              src="./demo-colored-ascii-1024x768.png"
-              alt="SantaCode 2026 1024x768 ASCII Card Demo"
+              src="./demo-ascii-1024x768.png"
+              alt="SantaCode 2026 1024x768 Generative JS ASCII Card Demo"
               width="1024"
               height="768"
             />
             <div class="postcard-stage-bar">
-              <span id="demo-stage-caption">1024×768 PNG · 進階彩色 ASCII 賀卡範例</span>
+              <span id="demo-stage-caption">1024×768 PNG · 由範例程式 example-santa/card.js 即時執行產出</span>
               <a
                 class="btn btn-secondary btn-sm"
-                href="https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/example-santa/card.txt"
+                href="https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/example-santa/card.js"
                 target="_blank"
                 rel="noopener"
                 data-i18n="btn_view_example"
               >
-                📂 看範例 card.txt ↗
+                💻 看範例程式碼 card.js ↗
               </a>
             </div>
           </div>
@@ -142,15 +142,15 @@
       <section class="panel" id="how-to">
         <h2 data-i18n="howto_title">🎁 怎麼玩？四步驟輕鬆參加</h2>
         <p data-i18n="howto_desc">
-          玩法跟 2025 一樣簡單！不需要在本機跑別人的程式碼，只要在 <strong>12/24 23:59 前</strong> 把你的聖誕卡交上來就好：
+          延續 2025 的交換禮物精神，但今年統一語言、全雲端自動跑圖！只要在 <strong>12/24 23:59 前</strong> 交出你的程式碼就好：
         </p>
 
         <div class="step">
           <div class="step-num">1</div>
           <div class="step-body">
-            <strong data-i18n="step1_title">做出你的聖誕賀卡（<code>card.txt</code>）</strong>
+            <strong data-i18n="step1_title">寫一支會印出聖誕賀卡的 <code>card.js</code>（或 <code>card.ts</code>）</strong>
             <span data-i18n="step1_desc">
-              不限任何工具！你可以自己手畫、寫任何語言的程式產生、或叫 AI 幫你畫，最後存成一張 <code>card.txt</code> 就行（格式限制與色彩教學請看 GitHub README）。
+              自己手寫演算法、或叫 AI 幫你寫 JavaScript / TypeScript 都可以！只要程式執行時印出你的 ASCII 聖誕卡（還能讀取抽到的對方名字客製化祝福，詳細規格請看 GitHub README）。
             </span>
           </div>
         </div>
@@ -160,7 +160,7 @@
           <div class="step-body">
             <strong data-i18n="step2_title">12/24 23:59 前發 Pull Request 交件</strong>
             <span data-i18n="step2_desc">
-              Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.txt</code> 並發 PR（⚠️ 請勿更動該資料夾以外的任何檔案），系統自動檢查通過就會幫你合併！
+              Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.js</code>（或 <code>card.ts</code>）並發 PR（⚠️ 請勿更動該資料夾以外的任何檔案），雲端自動試跑通過就會幫你合併！
             </span>
           </div>
         </div>
@@ -170,7 +170,7 @@
           <div class="step-body">
             <strong data-i18n="step3_title">開啟 GitHub Issues 通知</strong>
             <span data-i18n="step3_desc">
-              到專案右上角點擊 <strong>Watch → Custom → 勾選 Issues</strong>，這樣開獎時才會第一時間收到你抽到誰的聖誕卡！
+              到專案右上角點擊 <strong>Watch → Custom → 勾選 Issues</strong>，12/25 開獎時才會第一時間收到你抽到誰的聖誕卡！
             </span>
           </div>
         </div>
@@ -178,16 +178,16 @@
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-body">
-            <strong data-i18n="step4_title">12/25（五）19:00 現場開獎＆秀作品！</strong>
+            <strong data-i18n="step4_title">12/25（五）19:00 現場開獎＆秀程式與卡牌！</strong>
             <span data-i18n="step4_desc">
-              活動現場主持人會按下交換按鈕，在 GitHub Issues 揭曉大家的 1024×768 聖誕卡！接著由現場參加者輪流分享你怎麼做這支 ASCII 程式以及最後產生的卡牌 🎄
+              活動現場主持人按下交換按鈕，雲端自動執行每個人的程式、產出專屬 1024×768 聖誕卡並在 GitHub Issues 開獎！現場大家輪流介紹自己的 ASCII 程式巧思與卡牌 🎄
             </span>
           </div>
         </div>
 
         <div class="readme-callout">
           <p data-i18n="readme_callout_text">
-            想知道詳細的 <code>card.txt</code> 範本、80×32 字元規定、彩色寫法與本機小工具？技術細節都整理在 GitHub README！
+            想知道 <code>card.js</code> 範本、80×32 輸出規格、怎麼讀收禮人名字、彩色寫法與本機測試指令？技術細節都整理在 GitHub README！
           </p>
           <div style="display: flex; gap: 0.6rem; flex-wrap: wrap">
             <a
@@ -245,10 +245,13 @@
             <span id="modal-message"></span>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
               <a id="modal-img-link" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="modal_open_png">
-                🖼️ 開啟原尺寸 1024×768 PNG ↗
+                🖼️ 開啟原尺寸 PNG ↗
+              </a>
+              <a id="modal-code-link" class="btn btn-green btn-sm" href="#" target="_blank" rel="noopener" data-i18n="modal_open_code">
+                💻 查看原作者程式碼 ↗
               </a>
               <a id="modal-repo-link" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener" data-i18n="modal_open_repo">
-                📂 查看 GitHub 禮物資料夾 ↗
+                📂 禮物資料夾 ↗
               </a>
             </div>
           </div>

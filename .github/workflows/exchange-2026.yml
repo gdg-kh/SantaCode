@@ -1,4 +1,4 @@
-name: Gift Exchange 2026 (1024x768 ASCII Card - Admin Only)
+name: Gift Exchange 2026 (JS/TS Deno Sandbox - Admin Only)
 
 on:
   workflow_dispatch:
@@ -33,14 +33,15 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Install Pillow & Monospace/CJK Fonts (Deterministic 1024x768 Renderer)
+      - name: Install Pillow, Fonts & Pull Deno Sandbox Image
         run: |
           python3 -m pip install --upgrade pip
           pip install pillow
           sudo apt-get -qq update
           sudo apt-get -qq install -y fonts-dejavu-core fonts-noto-cjk >/dev/null
+          docker pull --quiet denoland/deno:alpine
 
-      - name: Run Deterministic 1024x768 ASCII Card Exchange
+      - name: Run Dual-Sandbox JS/TS Exchange (Deno + Docker -> 1024x768 PNG)
         env:
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -48,7 +49,7 @@ jobs:
           INPUT_INCLUDE_EXAMPLE: ${{ github.event.inputs.include_example }}
           INPUT_CONFIRM: ${{ github.event.inputs.confirm_exchange }}
         run: |
-          ARGS=()
+          ARGS=(--runtime docker-deno)
           if [ "$INPUT_INCLUDE_EXAMPLE" == "true" ]; then
             ARGS+=(--include-example)
           fi
