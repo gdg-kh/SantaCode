@@ -20,11 +20,8 @@ challenge:
   docker_image: "denoland/deno:alpine"
   timeout_seconds: 5
   max_code_bytes: 131072
-  # LeetCode-style stdout output contract -> rendered deterministically to 1024x768 PNG
-  ascii_max_cols: 80
-  ascii_max_rows: 32
-  output_width_px: 1024
-  output_height_px: 768
+  # Unrestricted stdout dimensions -> rendered deterministically to auto-sized PNG
+  auto_size_png: true
   allowed_themes:
     - midnight
     - terminal

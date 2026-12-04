@@ -5,8 +5,8 @@
 > *English version below / [Jump to English README](#-english-version)*
 
 **SantaCode 2026** 是由 **GDG Kaohsiung** 獨立舉辦的聖誕節開發者交換禮物活動！
-今年延續寫程式交換禮物的精神，但全面升級為 **「統一單一語言（JavaScript / TypeScript）＋ 雲端雙重安全沙盒（Deno + Docker）＋ 確定性 `1024×768` PNG 賀卡」**：
-不管你是手寫演算法、或用 AI 協作寫程式，只要在 **2026/12/24 23:59 (UTC+8) 前** 提交一支單檔 `card.js`（或 `card.ts`），**2026/12/25（五）晚上 19:00** 主持人按下開獎按鈕後，GitHub 雲端就會自動在斷網沙盒裡執行每個人的程式碼（還能動態傳入收禮人的 GitHub ID！），將程式印出的 `80×32` ASCII 算圖成標準 **`1024×768` PNG 聖誕卡**（絕不跑版！），於 GitHub Issues 開獎，現場大家再輪流分享自己的程式巧思與卡牌！
+今年延續寫程式交換禮物的精神，但全面升級為 **「統一單一語言（JavaScript / TypeScript）＋ 雲端雙重安全沙盒（Deno + Docker）＋ 確定性自動調整尺寸的 PNG 賀卡」**：
+不管你是手寫演算法、或用 AI 協作寫程式，只要在 **2026/12/24 23:59 (UTC+8) 前** 提交一支單檔 `card.js`（或 `card.ts`），**2026/12/25（五）晚上 19:00** 主持人按下開獎按鈕後，GitHub 雲端就會自動在斷網沙盒裡執行每個人的程式碼（還能動態傳入收禮人的 GitHub ID！），將程式印出的半形 ASCII 依實際輸出尺寸算圖成 **PNG 聖誕卡**，於 GitHub Issues 開獎，現場大家再輪流分享自己的程式巧思與卡牌！
 
 ---
 
@@ -24,7 +24,7 @@
 2. **建立唯一程式碼檔**：新增 `2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`，資料夾名稱須與 GitHub ID 一致）。
    > ⚠️ **嚴格規則**：Pull Request **只能新增或修改你自己的 `2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`）**。只要修改到 `2026/submissions/` 以外的任何檔案（包含 2025 的 `submissions/`、網站或系統檔），GitHub Action 會立刻紅燈失敗！
 3. **發送 Pull Request 到 `master`**：
-   - `Verify Submission 2026` 會自動檢查路徑、投稿時間（2026/12/24 23:59 前）、靜態安檢、在 **Deno + Docker 斷網唯讀沙盒** 裡實際試跑你的程式、驗證輸出符合 `80×32` 規格，並實測算圖為 `1024×768` PNG！
+   - `Verify Submission 2026` 會自動檢查路徑、投稿時間（2026/12/24 23:59 前）、靜態安檢、在 **Deno + Docker 斷網唯讀沙盒** 裡實際試跑你的程式、驗證輸出符合半形 ASCII 規格，並實測算圖為 PNG 圖檔！
    - 綠燈通過後，`Auto-merge 2026 Submission PR` 會在數秒內自動合併並留言確認！
 4. **開啟通知**：點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 19:00 開獎時才會第一時間收到通知！
 
@@ -44,15 +44,15 @@
 
 ### 2. 標準輸出（`stdout`）格式契約
 
-你的程式只需用 `console.log(...)` 將以下內容印到 `stdout`，雲端就會自動轉為精準 **`1024×768` PNG**：
+你的程式只需用 `console.log(...)` 將以下內容印到 `stdout`，雲端就會自動依輸出尺寸轉為 **PNG 圖檔**：
 
 | 項目 | 規定 |
 | :--- | :--- |
 | **YAML Frontmatter（選填）** | 輸出最前面用 `---` 包覆，可設 `title`（≤ 60 字）、`to_message`（≤ 140 字）、`theme`（皆支援中文、英文、日文） |
 | **主題（`theme`）** | `midnight`（預設）、`terminal`、`crimson`、`snow`、`gold` |
-| **ASCII 畫布尺寸** | 最多 **80 欄 × 32 行**（內框 `960×640 px`，每格 `12×20 px`，加標題與祝福列剛好 **`1024×768 px` PNG**） |
+| **ASCII 畫布尺寸** | **不限長寬**（欄數與行數不限），系統依實際輸出自動調整畫布尺寸轉為 **PNG 圖檔** |
 | **畫布允許字元** | 僅限**半形可印 ASCII（`0x20–0x7E`）**，**禁止 Tab（請用空白鍵）、禁止全形中文與 Emoji**（避免等寬網格錯位；中文祝福請印在 Frontmatter 的 `title` 與 `to_message`） |
-| **彩色支援（選填）** | 支援標準 ANSI SGR 色彩控制碼（不計入 80 欄寬度）：Reset (`0`)、Bold (`1`)、16 色 (`30–37`, `40–47`, `90–97`, `100–107`)、256 色 (`38;5;N` / `48;5;N`)、24-bit TrueColor RGB (`38;2;R;G;B` / `48;2;R;G;B`) |
+| **彩色支援（選填）** | 支援標準 ANSI SGR 色彩控制碼（不計入寬度）：Reset (`0`)、Bold (`1`)、16 色 (`30–37`, `40–47`, `90–97`, `100–107`)、256 色 (`38;5;N` / `48;5;N`)、24-bit TrueColor RGB (`38;2;R;G;B` / `48;2;R;G;B`) |
 
 ### `card.js` 快速起手範本
 
@@ -103,7 +103,7 @@ node 2026/submissions/<你的ID>/card.js gdg-friend
 deno run --no-prompt --no-config --no-remote --no-npm 2026/submissions/<你的ID>/card.js gdg-friend
 ```
 
-### 2. 本機跑完整 SantaCode Judge ＋ 產出 `1024×768` PNG 預覽圖
+### 2. 本機跑完整 SantaCode Judge ＋ 產出 PNG 預覽圖
 
 ```bash
 pip install pillow
@@ -111,7 +111,7 @@ pip install pillow
 python3 challenges/2026-card/validator.py 2026/submissions/<你的ID> \
   --receiver gdg-friend \
   --render-check /tmp/preview
-# 通過後可打開 /tmp/preview/ascii_1024x768.png 查看精準成品！
+# 通過後可打開 /tmp/preview/card.png 查看精準成品！
 ```
 
 ### 3. 圖片轉成可執行的彩色 `card.js` 工具（選用）
@@ -125,7 +125,7 @@ python3 tools/image_to_ascii.py my_art.png \
   --message "Merry Christmas 2026!" \
   --theme midnight \
   --color truecolor \
-  --preview /tmp/preview_1024x768.png
+  --preview /tmp/preview.png
 ```
 
 ---
@@ -140,7 +140,7 @@ python3 tools/image_to_ascii.py my_art.png \
 2. **Deno 原生零權限沙盒**：
    - 執行指令為 `deno run --no-prompt --no-config --no-remote --no-npm /work/card.js <receiver>`，**不給任何 `--allow-*` 權限**，從語言層阻斷檔案讀寫、網路、環境變數、子程序與遠端套件。
 3. **一次性斷網唯讀 Docker 容器**：
-   - 使用 `denoland/deno:alpine` 搭配 `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=64 --memory=128m --cpus=1 --user 65534:65534` 與 `5 秒`強制逾時，最後再由 Pillow 確定性算圖成純靜態 `1024×768` PNG（零 HTML/JS XSS 風險）。
+   - 使用 `denoland/deno:alpine` 搭配 `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=64 --memory=128m --cpus=1 --user 65534:65534` 與 `5 秒`強制逾時，最後再由 Pillow 確定性算圖成純靜態 PNG 圖檔（零 HTML/JS XSS 風險）。
 4. **安全自動合併與 2025 封存**：
    - [auto-merge.yml](./.github/workflows/auto-merge.yml) 採用 `workflow_run`（符合 2026/12/02 起 GitHub 停用 `pull_request_target` 政策），不 checkout Fork 程式碼。
    - 2025 歷史資料（`submissions/`、`received_gifts/`、`final_issue_body.md`、`challenges/2025-tree/`、`docs/2025/`）完整保留零異動。
@@ -154,7 +154,7 @@ python3 tools/image_to_ascii.py my_art.png \
 > **[🌐 2026 Event Website (How to Play)](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎁 2025 Archive (15 Trees)](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 Host Guide (HOST_GUIDE.md)](./HOST_GUIDE.md)**
 
 **SantaCode 2026** is a developer Secret Santa holiday card exchange hosted by **GDG Kaohsiung**!
-This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), executed inside a **Deno + Docker zero-permission cloud sandbox** on GitHub Actions to deterministically render every participant's ASCII output into a crisp **`1024×768` PNG card**. Submit your PR before **Dec 24, 2026 at 23:59 (UTC+8)** and join the live reveal & code show-and-tell on **Dec 25, 2026 at 19:00**!
+This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), executed inside a **Deno + Docker zero-permission cloud sandbox** on GitHub Actions to deterministically render every participant's ASCII output into an **auto-sized PNG card**. Submit your PR before **Dec 24, 2026 at 23:59 (UTC+8)** and join the live reveal & code show-and-tell on **Dec 25, 2026 at 19:00**!
 
 ## 📅 Schedule
 
@@ -167,7 +167,7 @@ This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), execu
 1. **Fork** `gdg-kh/SantaCode`.
 2. Add **only** one file: `2026/submissions/<YOUR_GITHUB_ID>/card.js` (or `card.ts`).
    - ⚠️ Modifying **any** file outside `2026/submissions/` immediately fails CI.
-3. Open a **Pull Request** to `master`. CI runs your code inside the Deno + Docker sandbox, verifies the `80×32` stdout contract & `1024×768` PNG render, and auto-merges cleanly!
+3. Open a **Pull Request** to `master`. CI runs your code inside the Deno + Docker sandbox, verifies the stdout ASCII contract & PNG render, and auto-merges cleanly!
 4. Click **Watch → Custom → Issues** at the top-right of this repo to get notified on Dec 25 at 19:00!
 
 ## 📐 Technical Contract
@@ -177,7 +177,7 @@ This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), execu
 - **Optional Recipient Personalization**: Read CLI arg 0 via `(globalThis.Deno?.args?.[0] ?? globalThis.process?.argv?.[2]) || "gdg-friend"` (`gdg-friend` during PR check; actual Secret Santa recipient's GitHub ID during Dec 25 reveal!).
 - **Stdout Format**:
   - Optional YAML frontmatter (`title`, `to_message`, `theme` in `midnight|terminal|crimson|snow|gold`; CJK supported).
-  - Max **80 columns × 32 rows** of printable half-width ASCII (`0x20–0x7E`, no tabs, no CJK/emoji inside the grid).
+  - **Unrestricted columns and rows** of printable half-width ASCII (`0x20–0x7E`, no tabs, no CJK/emoji inside the grid); canvas auto-sizes to fit output into a PNG image.
   - Optional ANSI SGR colors (16-color, 256-color, 24-bit RGB `38;2;R;G;B`) excluded from column width counting.
 
 ## 🛠️ Local Testing
@@ -186,7 +186,7 @@ This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), execu
 # Quick terminal test (Node 22+ or Deno)
 node 2026/submissions/<YOUR_ID>/card.js gdg-friend
 
-# Full SantaCode Judge + 1024x768 PNG preview
+# Full SantaCode Judge + PNG preview
 pip install pillow
 python3 challenges/2026-card/validator.py 2026/submissions/<YOUR_ID> --render-check /tmp/preview
 ```
@@ -200,11 +200,11 @@ SantaCode/
 ├── config/event.yml                  # 2026 schedule, 12/24 23:59 cutoff & Deno sandbox settings
 ├── 2026/
 │   ├── submissions/<GitHub_ID>/      # 2026 participant card.js / card.ts files
-│   └── received_gifts/               # Generated 1024x768 PNGs + source copies after 12/25 reveal
+│   └── received_gifts/               # Generated PNG cards + source copies after 12/25 reveal
 ├── challenges/2026-card/
 │   ├── runner_2026.py                # Dual-sandbox Deno + Docker executor
-│   ├── ascii_spec.py                 # 80x32 half-width ASCII & ANSI TrueColor parser
-│   ├── ascii_renderer.py             # Deterministic Pillow 1024x768 PNG renderer
+│   ├── ascii_spec.py                 # Half-width ASCII & ANSI TrueColor parser
+│   ├── ascii_renderer.py             # Deterministic Pillow auto-sized PNG renderer
 │   └── validator.py                  # Static screen + sandbox run + Judge CLI
 ├── core/
 │   ├── exchange_2026.py              # Sandboxed 2026 Secret Santa exchange orchestrator

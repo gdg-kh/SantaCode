@@ -1,4 +1,4 @@
-"""Unit & integration tests for SantaCode 2026 unified JS/TS Deno+Docker -> 1024x768 PNG pipeline."""
+"""Unit & integration tests for SantaCode 2026 unified JS/TS Deno+Docker -> auto-sized PNG pipeline."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO_ROOT / "core"))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 from ascii_renderer import build_official_backup_ascii, render_ascii_card_png  # noqa: E402
-from ascii_spec import CANVAS_HEIGHT, CANVAS_WIDTH, parse_ascii_grid  # noqa: E402
+from ascii_spec import CardMeta, parse_ascii_grid  # noqa: E402
 from exchange_2026 import run_exchange  # noqa: E402
 from image_to_ascii import build_card_js, image_to_ascii_lines  # noqa: E402
 from runner_2026 import build_docker_deno_cmd, run_card_code  # noqa: E402
@@ -26,7 +26,7 @@ from validator import screen_source_code, validate_code_file, validate_submissio
 
 
 class TestSantaCode2026JsTsSandbox(unittest.TestCase):
-    def test_example_santa_card_js_executes_personalizes_and_renders_1024x768(self) -> None:
+    def test_example_santa_card_js_executes_personalizes_and_renders_png(self) -> None:
         example_dir = REPO_ROOT / "2026" / "submissions" / "example-santa"
         ok, bundle, errors = validate_submission_dir(example_dir, receiver_id="kaohsiung-dev")
         self.assertTrue(ok, f"Expected example-santa/card.js to pass, got: {errors}")
@@ -34,10 +34,11 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
         self.assertIn("@kaohsiung-dev", bundle.rendered_stdout)
         self.assertIn("@kaohsiung-dev", bundle.meta.to_message)
         with tempfile.TemporaryDirectory() as td:
-            out_png = Path(td) / "ascii.png"
+            out_png = Path(td) / "card.png"
             render_ascii_card_png(bundle.ascii_grid, bundle.meta, "example-santa", "kaohsiung-dev", out_png)
             with Image.open(out_png) as img:
-                self.assertEqual(img.size, (CANVAS_WIDTH, CANVAS_HEIGHT))
+                # example-santa outputs 78 cols x 28 rows -> (78*12 + 64, 72 + 28*20 + 56) = (1000, 688)
+                self.assertEqual(img.size, (1000, 688))
 
     def test_typescript_card_ts_also_executes_cleanly(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -107,13 +108,29 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             self.assertFalse(res.ok)
             self.assertIn("timed out", res.error.lower())
 
-    def test_ascii_spec_rejects_overflow_tabs_and_non_ascii(self) -> None:
-        _, errs = parse_ascii_grid("X" * 81 + "\n")
-        self.assertTrue(any("exceeds 80" in e for e in errs))
+    def test_ascii_spec_allows_arbitrary_width_and_height_and_renders_auto_sized_png(self) -> None:
+        large_grid, errs = parse_ascii_grid("\n".join(["X" * 120] * 45))
+        self.assertEqual(errs, [])
+        self.assertEqual(len(large_grid), 45)
+        self.assertEqual(len(large_grid[0]), 120)
 
-        _, errs = parse_ascii_grid("\n".join(["*"] * 33))
-        self.assertTrue(any("Too many rows" in e for e in errs))
+        small_grid, errs = parse_ascii_grid("\n".join(["*****"] * 3))
+        self.assertEqual(errs, [])
+        self.assertEqual(len(small_grid), 3)
+        self.assertEqual(len(small_grid[0]), 5)
 
+        with tempfile.TemporaryDirectory() as td:
+            large_png = Path(td) / "large.png"
+            render_ascii_card_png(large_grid, CardMeta(title="Large Card"), "alice", "bob", large_png)
+            with Image.open(large_png) as img:
+                self.assertEqual(img.size, (120 * 12 + 64, 72 + 45 * 20 + 56))
+
+            small_png = Path(td) / "small.png"
+            render_ascii_card_png(small_grid, CardMeta(title="Tiny Card"), "alice", "bob", small_png)
+            with Image.open(small_png) as img:
+                self.assertEqual(img.size, (640, 288))
+
+    def test_ascii_spec_rejects_tabs_and_non_ascii(self) -> None:
         _, errs = parse_ascii_grid("Hello\tWorld 聖誕樹\n")
         self.assertTrue(any("Tab" in e for e in errs))
         self.assertTrue(any("non-ASCII" in e for e in errs))
@@ -153,7 +170,7 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             self.assertFalse(ok)
             self.assertTrue(any("Subdirectories" in e for e in errs))
 
-    def test_image_to_ascii_emits_runnable_card_js_and_1024x768_png(self) -> None:
+    def test_image_to_ascii_emits_runnable_card_js_and_png(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             td_path = Path(td)
             src_img = td_path / "sample.png"
@@ -163,7 +180,7 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
                     img.putpixel((x, y), (40, 210, 90))
             img.save(src_img)
 
-            body = image_to_ascii_lines(src_img, cols=80, rows=32, color_mode="ansi16")
+            body = image_to_ascii_lines(src_img, cols=100, rows=40, color_mode="ansi16")
             js_code = build_card_js(body, title="高雄聖誕樹", to_message="Merry Christmas!", theme="midnight")
             card_js = td_path / "card.js"
             card_js.write_text(js_code, encoding="utf-8")
@@ -175,7 +192,7 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             out_png = td_path / "rendered.png"
             render_ascii_card_png(bundle.ascii_grid, bundle.meta, "alice", "bob", out_png)
             with Image.open(out_png) as rendered:
-                self.assertEqual(rendered.size, (1024, 768))
+                self.assertEqual(rendered.size, (100 * 12 + 64, 72 + 40 * 20 + 56))
 
     def test_event_config_deadline_is_2026_12_24_2359_taipei(self) -> None:
         cfg = (REPO_ROOT / "config" / "event.yml").read_text(encoding="utf-8")
@@ -190,8 +207,7 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
         raw = build_official_backup_ascii("alice", "bob", "BACKUP TEST")
         grid, errs = parse_ascii_grid(raw)
         self.assertEqual(errs, [])
-        self.assertLessEqual(len(grid), 32)
-        self.assertTrue(all(len(row) <= 80 for row in grid))
+        self.assertGreaterEqual(len(grid), 1)
 
     def test_exchange_end_to_end_personalizes_and_guards_broken_code(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -202,13 +218,14 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             manifest = root / "cards.json"
             issue_md = root / "final_issue_body.md"
 
-            # Alice: valid generative card.js reading recipient name
+            # Alice: valid generative card.js outputting 100x36 (beyond old 80x32 limit)
             (subs / "alice").mkdir(parents=True)
             (subs / "alice" / "card.js").write_text(
                 (
                     'const to = (globalThis.Deno?.args?.[0] ?? globalThis.process?.argv?.[2]) || "friend";\n'
                     'console.log("---\\ntitle: \\"Alice JS Card\\"\\nto_message: \\"Hi @" + to + "!\\"\\ntheme: \\"terminal\\"\\n---");\n'
-                    'console.log("   *\\n  /|\\\\\\n /_|_\\\\\\nTo @" + to);\n'
+                    'for (let i = 0; i < 35; i++) console.log("#".repeat(100));\n'
+                    'console.log(("To @" + to).padEnd(100, "."));\n'
                 ),
                 encoding="utf-8",
             )
@@ -244,13 +261,14 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
 
             for c in data["cards"]:
                 self.assertNotEqual(c["sender"], c["receiver"])
-                png_path = docs_cards / c["receiver"] / "ascii_1024x768.png"
+                png_path = docs_cards / c["receiver"] / "card.png"
                 self.assertTrue(png_path.exists())
                 with Image.open(png_path) as img:
-                    self.assertEqual(img.size, (1024, 768))
+                    self.assertEqual(img.size, (c["imageWidth"], c["imageHeight"]))
                 self.assertIn(c["codeFile"], c["sourceCodeUrl"])
 
             self.assertEqual(by_sender["alice"]["status"], "Success")
+            self.assertEqual((by_sender["alice"]["imageWidth"], by_sender["alice"]["imageHeight"]), (1264, 848))
             self.assertIn(f"@{by_sender['alice']['receiver']}", by_sender["alice"]["toMessage"])
             self.assertEqual(by_sender["bob"]["status"], "Success")
             self.assertEqual(by_sender["bob"]["codeFile"], "card.ts")

@@ -1,5 +1,5 @@
 """
-SantaCode 2026 - Unified JS/TS Sandboxed Secret Santa Exchange (Deno + Docker -> 1024x768 PNG)
+SantaCode 2026 - Unified JS/TS Sandboxed Secret Santa Exchange (Deno + Docker -> Auto-sized PNG)
 
 Runs 100% inside GitHub Actions (zero AI API keys, dual Deno + Docker sandbox, zero XSS):
 1. Discovers valid participant submissions in `2026/submissions/<GitHub_ID>/card.js` (or `card.ts`).
@@ -7,9 +7,9 @@ Runs 100% inside GitHub Actions (zero AI API keys, dual Deno + Docker sandbox, z
 3. Executes each sender's JS/TS program inside an isolated, network-disabled, read-only,
    non-root Deno Docker container, passing the receiver's GitHub ID as CLI arg 0 so cards
    can dynamically personalize greetings for the recipient!
-4. Validates stdout against the strict 80x32 ASCII contract (falling back safely to an
-   official backup card if any unexpected runtime issue occurs) and renders an exact
-   1024x768 PNG (`ascii_1024x768.png`).
+4. Validates stdout against the half-width ASCII contract (unrestricted dimensions; falling back
+   safely to an official backup card if any unexpected runtime issue occurs) and renders an
+   auto-sized PNG (`card.png`).
 5. Delivers PNGs + source copies into `2026/received_gifts/<receiver>/` and
    `docs/2026/cards/<receiver>/`, updates `docs/2026/cards.json`, and writes
    `2026/final_issue_body.md` for the 12/25 19:00 live GitHub Issue reveal.
@@ -29,6 +29,8 @@ import shutil
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional
+
+from PIL import Image
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CARD_CHALLENGE_DIR = BASE_DIR / "challenges" / "2026-card"
@@ -86,7 +88,7 @@ def run_exchange(
     runtime: str = "auto",
     include_example: bool = False,
 ) -> int:
-    logger.info("🎅 Starting SantaCode 2026 (JS/TS Deno Sandbox -> 1024x768 PNG Exchange)... 🎄")
+    logger.info("🎅 Starting SantaCode 2026 (JS/TS Deno Sandbox -> Auto-sized PNG Exchange)... 🎄")
 
     participants = get_participants(submissions_dir, include_example=include_example)
     count = len(participants)
@@ -160,7 +162,7 @@ def run_exchange(
         docs_card_dir = docs_cards_root / receiver_id
         docs_card_dir.mkdir(parents=True, exist_ok=True)
 
-        ascii_png_repo = receiver_gift_dir / "ascii_1024x768.png"
+        ascii_png_repo = receiver_gift_dir / "card.png"
         render_ascii_card_png(
             grid=grid,
             meta=meta,
@@ -168,7 +170,9 @@ def run_exchange(
             receiver_id=receiver_id,
             output_path=ascii_png_repo,
         )
-        shutil.copy2(ascii_png_repo, docs_card_dir / "ascii_1024x768.png")
+        with Image.open(ascii_png_repo) as rendered_img:
+            img_width, img_height = rendered_img.size
+        shutil.copy2(ascii_png_repo, docs_card_dir / "card.png")
 
         # Preserve both rendered ASCII output and sender's JS/TS source code for inspection
         (receiver_gift_dir / f"from_{sender_id}_output.txt").write_text(ascii_raw_text, encoding="utf-8")
@@ -189,9 +193,9 @@ def run_exchange(
 
 > {meta.to_message}
 
-### 🖼️ 1024×768 ASCII 聖誕賀卡
+### 🖼️ ASCII 聖誕賀卡（{img_width}×{img_height} PNG）
 
-![ASCII Christmas Card 1024x768](./ascii_1024x768.png)
+![ASCII Christmas Card](./card.png)
 
 *(Source code saved as `{copied_code_name}` · Raw stdout saved as `from_{sender_id}_output.txt`)*
 """
@@ -220,7 +224,9 @@ def run_exchange(
                 "theme": meta.theme,
                 "toMessage": meta.to_message,
                 "status": status,
-                "asciiImagePath": f"cards/{receiver_id}/ascii_1024x768.png",
+                "asciiImagePath": f"cards/{receiver_id}/card.png",
+                "imageWidth": img_width,
+                "imageHeight": img_height,
                 "repoUrl": repo_gift_url,
                 "sourceCodeUrl": source_code_url,
             }
@@ -241,7 +247,7 @@ def run_exchange(
     issue_body_path.parent.mkdir(parents=True, exist_ok=True)
     with issue_body_path.open("w", encoding="utf-8") as f:
         f.write("# 🎄 SantaCode 2026 聖誕賀卡交換開獎！（2026/12/25 19:00）\n\n")
-        f.write("所有參與者的 `card.js` / `card.ts` 都已在 **GitHub 雲端 Deno 斷網沙盒** 中安全執行並算圖為 **1024×768 PNG** 聖誕賀卡！\n")
+        f.write("所有參與者的 `card.js` / `card.ts` 都已在 **GitHub 雲端 Deno 斷網沙盒** 中安全執行並自動轉圖為 **PNG** 聖誕賀卡！\n")
         f.write(f"快前往 **[SantaCode 2026 賀卡畫廊]({pages_2026_url})** 開箱你的專屬卡片，也歡迎現場分享你的程式巧思與卡牌：\n\n")
         f.write("| Receiver (收禮者) | Sender (送禮者) | 賀卡標題 | 程式 | 狀態 | 領取與原始碼 |\n")
         f.write("| :--- | :--- | :--- | :--- | :--- | :--- |\n")

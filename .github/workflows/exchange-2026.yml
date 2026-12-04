@@ -41,7 +41,7 @@ jobs:
           sudo apt-get -qq install -y fonts-dejavu-core fonts-noto-cjk >/dev/null
           docker pull --quiet denoland/deno:alpine
 
-      - name: Run Dual-Sandbox JS/TS Exchange (Deno + Docker -> 1024x768 PNG)
+      - name: Run Dual-Sandbox JS/TS Exchange (Deno + Docker -> PNG)
         env:
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -69,7 +69,7 @@ jobs:
           path: 2026/_dry_run/
           retention-days: 7
 
-      - name: Commit and Push 2026 1024x768 Cards & Gallery
+      - name: Commit and Push 2026 PNG Cards & Gallery
         if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
         run: |
           git config --global user.name "SantaCode Bot"
@@ -80,7 +80,7 @@ jobs:
           git pull origin ${{ github.ref_name }}
 
           git add -f 2026/received_gifts/ 2026/final_issue_body.md docs/2026/cards/ docs/2026/cards.json
-          git commit -m "🎄 Deliver SantaCode 2026 1024x768 ASCII cards [skip ci]" || echo "No changes to commit"
+          git commit -m "🎄 Deliver SantaCode 2026 PNG ASCII cards [skip ci]" || echo "No changes to commit"
           git push origin ${{ github.ref_name }}
 
       - name: Post 2026 Summary Announcement Issue

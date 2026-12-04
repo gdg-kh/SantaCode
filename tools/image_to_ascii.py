@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-SantaCode 2026 - Image to 80x32 Colored ASCII Christmas Card Converter
+SantaCode 2026 - Image to Colored ASCII Christmas Card Converter
 
 Converts any Christmas image (for example generated with your $5 GCP Vertex AI credit)
-into a LeetCode-spec 80x32 `card.txt` (pure half-width ASCII + optional 24-bit RGB or
-16-color ANSI) that renders cleanly into a 1024x768 PNG postcard.
+into a SantaCode 2026 `card.js` or `card.txt` (pure half-width ASCII + optional
+24-bit RGB or 16-color ANSI) that renders cleanly into an auto-sized PNG postcard.
 
 Usage:
-  python3 tools/image_to_ascii.py front.png -o 2026/submissions/YOUR_ID/card.txt \
-      --title "高雄星夜聖誕" --message "2027 零 Bug！" --preview preview_ascii.png
+  python3 tools/image_to_ascii.py front.png -o 2026/submissions/YOUR_ID/card.js \
+      --title "高雄星夜聖誕" --message "2027 零 Bug！" --preview preview.png
 """
 
 from __future__ import annotations
@@ -26,11 +26,12 @@ sys.path.insert(0, str(BASE_DIR / "challenges" / "2026-card"))
 from ascii_spec import (  # noqa: E402
     ALLOWED_THEMES,
     ANSI_16_COLORS,
-    MAX_COLS,
-    MAX_ROWS,
     parse_ascii_grid,
     parse_frontmatter,
 )
+
+DEFAULT_COLS = 80
+DEFAULT_ROWS = 32
 
 CHAR_RAMPS = {
     "detailed": " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
@@ -52,25 +53,25 @@ def _nearest_ansi16(r: int, g: int, b: int) -> int:
 
 def image_to_ascii_lines(
     image_path: Path,
-    cols: int = MAX_COLS,
-    rows: int = MAX_ROWS,
+    cols: int = DEFAULT_COLS,
+    rows: int = DEFAULT_ROWS,
     color_mode: str = "truecolor",  # truecolor | ansi16 | mono
     ramp_name: str = "classic",
     contrast: float = 1.25,
     brightness: float = 1.08,
 ) -> str:
     """
-    Converts an image to a strict half-width ASCII art string of size `cols x rows`.
-    Uses center-fit aspect matching 960x640 (each 12x20 cell has aspect 0.6).
+    Converts an image to a half-width ASCII art string of size `cols x rows`.
+    Fits image to target cell aspect (each 12x20 cell has aspect 0.6).
     """
-    cols = max(16, min(MAX_COLS, cols))
-    rows = max(8, min(MAX_ROWS, rows))
+    cols = max(1, cols)
+    rows = max(1, rows)
     ramp = CHAR_RAMPS.get(ramp_name, CHAR_RAMPS["classic"])
     ramp_len = len(ramp)
 
     with Image.open(image_path) as src:
         img = ImageOps.exif_transpose(src).convert("RGB")
-        # Fit to exact 960:640 (3:2) aspect before sampling into 80x32 cells
+        # Fit to target cell aspect before sampling into cols x rows cells
         target_aspect_w = cols * 12
         target_aspect_h = rows * 20
         fitted = ImageOps.fit(img, (target_aspect_w, target_aspect_h), method=Image.Resampling.LANCZOS)
@@ -143,7 +144,7 @@ def build_card_js(
     to_message: str = "Merry Christmas & Happy New Year!",
     theme: str = "midnight",
 ) -> str:
-    """Wraps an 80x32 ANSI ASCII grid in a zero-dependency SantaCode 2026 card.js script."""
+    """Wraps an ANSI ASCII grid in a zero-dependency SantaCode 2026 card.js script."""
     import json
 
     safe_title = title.replace('"', "'").replace("\n", " ").strip()[:60]
@@ -165,7 +166,7 @@ def build_card_js(
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Convert an image into a SantaCode 2026 zero-dependency card.js (80x32 ASCII)"
+        description="Convert an image into a SantaCode 2026 zero-dependency card.js"
     )
     parser.add_argument("image", type=Path, help="Input image path (PNG / JPG / WebP)")
     parser.add_argument(
@@ -180,9 +181,9 @@ def main() -> int:
     parser.add_argument("--theme", default="midnight", choices=sorted(ALLOWED_THEMES))
     parser.add_argument("--color", default="truecolor", choices=["truecolor", "ansi16", "mono"])
     parser.add_argument("--ramp", default="classic", choices=sorted(CHAR_RAMPS.keys()))
-    parser.add_argument("--cols", type=int, default=MAX_COLS, help="Grid width (max 80)")
-    parser.add_argument("--rows", type=int, default=MAX_ROWS, help="Grid height (max 32)")
-    parser.add_argument("--preview", type=Path, default=None, help="Optional output path for 1024x768 PNG preview")
+    parser.add_argument("--cols", type=int, default=DEFAULT_COLS, help="Grid width in columns (default: 80)")
+    parser.add_argument("--rows", type=int, default=DEFAULT_ROWS, help="Grid height in rows (default: 32)")
+    parser.add_argument("--preview", type=Path, default=None, help="Optional output path for auto-sized PNG preview")
     args = parser.parse_args()
 
     if not args.image.exists():
@@ -206,7 +207,7 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(out_content, encoding="utf-8")
 
-    # Self-verify against strict 80x32 spec
+    # Self-verify against ASCII spec
     meta, body, fm_err = parse_frontmatter(txt_content)
     grid, grid_err = parse_ascii_grid(body)
     if fm_err or grid_err:
@@ -214,13 +215,14 @@ def main() -> int:
         return 1
 
     size_kb = args.output.stat().st_size / 1024
-    print(f"✅ Saved 80x32 ASCII {'card.js' if is_js else 'card.txt'} to {args.output} ({size_kb:.1f} KB, color={args.color})")
+    print(f"✅ Saved {args.cols}x{args.rows} ASCII {'card.js' if is_js else 'card.txt'} to {args.output} ({size_kb:.1f} KB, color={args.color})")
 
     if args.preview:
         from ascii_renderer import render_ascii_card_png
 
         render_ascii_card_png(grid, meta, sender_id="you", receiver_id="secret-santa", output_path=args.preview)
-        print(f"🖼️  Rendered 1024x768 PNG preview to {args.preview}")
+        with Image.open(args.preview) as rendered_img:
+            print(f"🖼️  Rendered {rendered_img.width}x{rendered_img.height} PNG preview to {args.preview}")
 
     return 0
 

@@ -6,7 +6,7 @@ const rawReceiver =
   (globalThis.Deno?.args?.[0] ?? globalThis.process?.argv?.[2]) || "gdg-friend";
 const receiver = rawReceiver.replace(/[^\x20-\x7e]/g, "").slice(0, 24) || "gdg-friend";
 
-// ANSI 24-bit TrueColor helper (excluded from 80-col width count!)
+// ANSI 24-bit TrueColor helper (escape sequences do not add visible column width)
 const rgb = (r, g, b, text) => `\x1b[38;2;${r};${g};${b}m${text}\x1b[0m`;
 
 // Deterministic PRNG based on receiver name so every card has unique twinkling stars
@@ -96,7 +96,7 @@ for (let x = 2; x < W - 2; x++) {
   put(x, 23, wave, nearCenter ? 75 : 55, nearCenter ? 195 : 130, nearCenter ? 165 : 195);
 }
 
-// 5. Personalized holiday banner (fits strictly inside 78 cols!)
+// 5. Personalized holiday banner (centered inside the 78-col frame)
 const banner = `*** MERRY CHRISTMAS 2026, @${receiver}! ***`;
 const bx = Math.max(2, Math.floor((W - banner.length) / 2));
 [...banner].forEach((ch, i) => put(bx + i, 25, ch, 255, 223, 108));

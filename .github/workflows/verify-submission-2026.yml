@@ -158,7 +158,7 @@ jobs:
           sudo apt-get -qq install -y fonts-dejavu-core fonts-noto-cjk >/dev/null
           docker pull --quiet denoland/deno:alpine
 
-      - name: Run Dual-Sandbox Judge (Deno + Docker) & 1024x768 Render Check
+      - name: Run Dual-Sandbox Judge (Deno + Docker) & PNG Render Check
         if: steps.files.outputs.has_files == 'true'
         env:
           TARGET_DIR: ${{ steps.identity.outputs.target_dir }}

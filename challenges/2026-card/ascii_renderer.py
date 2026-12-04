@@ -1,14 +1,15 @@
 """
-SantaCode 2026 - Deterministic 1024x768 PNG ASCII Christmas Card Renderer
+SantaCode 2026 - Deterministic Auto-Sized PNG ASCII Christmas Card Renderer
 
-Renders any LeetCode-spec 80x32 ASCII/ANSI grid (`card.txt`) onto an exact
-1024x768 PNG holiday card with bundled monospace typography, 5 themes, and
-CJK-capable header/footer captions. Zero browser drift, zero XSS, zero AI keys!
+Renders any validated ASCII/ANSI grid onto an auto-sized PNG holiday card
+with bundled monospace typography, 5 themes, and CJK-capable header/footer captions.
+Zero browser drift, zero XSS, zero AI keys!
 """
 
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -16,16 +17,20 @@ from typing import Dict, List, Tuple
 from PIL import Image, ImageDraw, ImageFont
 
 from ascii_spec import (
-    CANVAS_HEIGHT,
-    CANVAS_WIDTH,
     CELL_H,
     CELL_W,
-    MAX_COLS,
-    MAX_ROWS,
     CardMeta,
     Cell,
     RGB,
 )
+
+MIN_INNER_W = 576          # 確保 Header / Footer 不重疊（總寬至少 640px）
+MIN_INNER_H = 160          # 避免極短卡片過扁（總高至少 288px）
+MARGIN_X = 32              # 左右邊距（共 64px）
+HEADER_H = 72              # 頂部 Header 區域高度
+FOOTER_H = 56              # 底部 Footer 區域高度
+MAX_IMAGE_EDGE = 6144      # 單邊安全上限，避免極端長條輸出造成 OOM
+MAX_IMAGE_PIXELS = 25_000_000  # 總像素安全上限
 
 THEMES: Dict[str, Dict[str, RGB]] = {
     "midnight": {
@@ -123,11 +128,14 @@ def _truncate_text(draw: ImageDraw.ImageDraw, text: str, font, max_width: int) -
     return out + "…"
 
 
-def _draw_subtle_stars(draw: ImageDraw.ImageDraw, seed_text: str, accent: RGB, gold: RGB) -> None:
+def _draw_subtle_stars(
+    draw: ImageDraw.ImageDraw, seed_text: str, accent: RGB, gold: RGB, img_width: int
+) -> None:
     """Adds deterministic decorative snow/star dots in the outer margin."""
     digest = hashlib.sha256(seed_text.encode("utf-8")).digest()
+    span = max(1, img_width - 48)
     for i in range(0, len(digest) - 1, 2):
-        x = 24 + (digest[i] * 976) // 255
+        x = 24 + (digest[i] * span) // 255
         y = 18 + (digest[i + 1] * 46) // 255
         if i % 4 == 0:
             draw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=gold)
@@ -143,31 +151,51 @@ def render_ascii_card_png(
     output_path: Path,
 ) -> Path:
     """
-    Renders a validated 80x32 ASCII/ANSI grid to an exact 1024x768 PNG card.
-    Layout:
-      - Full image   : 1024 x 768
-      - Outer frame  : (14, 14) .. (1010, 754)
-      - Header bar   : y = 20 .. 68
-      - ASCII canvas : (32, 74) .. (992, 714) -> exact 960 x 640 (80*12 x 32*20)
-      - Footer bar   : y = 720 .. 752
+    Renders a validated ASCII/ANSI grid to an auto-sized PNG card.
     """
+    num_rows = max(1, len(grid))
+    max_row_w = max(1, max((len(r) for r in grid), default=1))
+
+    cell_w = CELL_W
+    cell_h = CELL_H
+    font_size = 17
+    raw_w = max(MIN_INNER_W, max_row_w * cell_w) + MARGIN_X * 2
+    raw_h = HEADER_H + max(MIN_INNER_H, num_rows * cell_h) + FOOTER_H
+
+    if raw_w > MAX_IMAGE_EDGE or raw_h > MAX_IMAGE_EDGE or raw_w * raw_h > MAX_IMAGE_PIXELS:
+        scale = min(
+            (MAX_IMAGE_EDGE - MARGIN_X * 2) / max(1, max_row_w * CELL_W),
+            (MAX_IMAGE_EDGE - HEADER_H - FOOTER_H) / max(1, num_rows * CELL_H),
+            math.sqrt(MAX_IMAGE_PIXELS / max(1, raw_w * raw_h)),
+        )
+        cell_w = max(2, int(CELL_W * scale))
+        cell_h = max(4, int(CELL_H * scale))
+        font_size = max(6, int(17 * scale))
+
+    inner_w = max(MIN_INNER_W, max_row_w * cell_w)
+    inner_h = max(MIN_INNER_H, num_rows * cell_h)
+    img_w = inner_w + MARGIN_X * 2
+    img_h = HEADER_H + inner_h + FOOTER_H
+
     palette = THEMES.get(meta.theme, THEMES["midnight"])
-    img = Image.new("RGB", (CANVAS_WIDTH, CANVAS_HEIGHT), palette["bg"])
+    img = Image.new("RGB", (img_w, img_h), palette["bg"])
     draw = ImageDraw.Draw(img)
 
     # Outer postcard frame
     draw.rounded_rectangle(
-        (12, 12, CANVAS_WIDTH - 13, CANVAS_HEIGHT - 13),
+        (12, 12, img_w - 13, img_h - 13),
         radius=16,
         fill=palette["panel"],
         outline=palette["border"],
         width=2,
     )
-    _draw_subtle_stars(draw, f"{sender_id}:{receiver_id}:{meta.title}", palette["accent"], palette["gold"])
+    _draw_subtle_stars(
+        draw, f"{sender_id}:{receiver_id}:{meta.title}", palette["accent"], palette["gold"], img_w
+    )
 
     # Fonts
-    ascii_font = _load_font(MONO_FONT_CANDIDATES, size=17)
-    ascii_bold_font = _load_font(MONO_FONT_CANDIDATES, size=17)
+    ascii_font = _load_font(MONO_FONT_CANDIDATES, size=font_size)
+    ascii_bold_font = _load_font(MONO_FONT_CANDIDATES, size=font_size)
     mono_sm = _load_font(MONO_FONT_CANDIDATES, size=13)
     ui_title = _load_font(UI_FONT_CANDIDATES, size=18)
     ui_caption = _load_font(UI_FONT_CANDIDATES, size=14)
@@ -179,15 +207,15 @@ def render_ascii_card_png(
 
     to_text = f"To @{receiver_id}"
     to_w = int(draw.textlength(to_text, font=mono_sm))
-    draw.text((CANVAS_WIDTH - 32 - to_w, 33), to_text, font=mono_sm, fill=palette["gold"])
+    draw.text((img_w - 32 - to_w, 33), to_text, font=mono_sm, fill=palette["gold"])
 
-    max_title_w = CANVAS_WIDTH - 220 - to_w - 30
+    max_title_w = img_w - 220 - to_w - 30
     safe_title = _truncate_text(draw, meta.title, ui_title, max(120, max_title_w))
     draw.text((190, 29), safe_title, font=ui_title, fill=palette["fg"])
 
-    # Inner ASCII canvas box (exact 960 x 640)
-    canvas_x0, canvas_y0 = 32, 72
-    canvas_x1, canvas_y1 = canvas_x0 + MAX_COLS * CELL_W, canvas_y0 + MAX_ROWS * CELL_H
+    # Inner ASCII canvas box (auto-sized)
+    canvas_x0, canvas_y0 = MARGIN_X, HEADER_H
+    canvas_x1, canvas_y1 = canvas_x0 + inner_w, canvas_y0 + inner_h
     draw.rounded_rectangle(
         (canvas_x0 - 4, canvas_y0 - 4, canvas_x1 + 4, canvas_y1 + 4),
         radius=10,
@@ -196,40 +224,40 @@ def render_ascii_card_png(
         width=1,
     )
 
-    # Gently center smaller ASCII art inside the 80x32 canvas while keeping exact grid alignment
-    num_rows = min(len(grid), MAX_ROWS)
-    max_row_w = max((len(r) for r in grid[:num_rows]), default=0)
-    row_offset = (MAX_ROWS - num_rows) // 2
-    col_offset = (MAX_COLS - min(max_row_w, MAX_COLS)) // 2
+    # Gently center very small ASCII art inside the minimum inner box while keeping exact grid alignment
+    content_w = max_row_w * cell_w
+    content_h = num_rows * cell_h
+    offset_x = (inner_w - content_w) // 2 if content_w < inner_w else 0
+    offset_y = (inner_h - content_h) // 2 if content_h < inner_h else 0
 
     default_fg = palette["fg"]
-    for r_idx in range(num_rows):
-        row = grid[r_idx]
-        py = canvas_y0 + (row_offset + r_idx) * CELL_H
-        for c_idx in range(min(len(row), MAX_COLS)):
-            cell = row[c_idx]
-            px = canvas_x0 + (col_offset + c_idx) * CELL_W
+    for r_idx, row in enumerate(grid):
+        py = canvas_y0 + offset_y + r_idx * cell_h
+        for c_idx, cell in enumerate(row):
+            px = canvas_x0 + offset_x + c_idx * cell_w
             if cell.bg is not None:
-                draw.rectangle((px, py, px + CELL_W - 1, py + CELL_H - 1), fill=cell.bg)
+                draw.rectangle((px, py, px + cell_w - 1, py + cell_h - 1), fill=cell.bg)
             if cell.ch != " ":
                 color = cell.fg if cell.fg is not None else default_fg
                 font_to_use = ascii_bold_font if cell.bold else ascii_font
                 draw.text((px + 1, py + 1), cell.ch, font=font_to_use, fill=color)
 
     # Footer bar
-    side_tag = "[SANTACODE 2026 · 1024x768]"
+    footer_mono_y = img_h - 42
+    footer_msg_y = img_h - 44
+    side_tag = f"[SANTACODE 2026 · {img_w}x{img_h}]"
     side_w = int(draw.textlength(side_tag, font=mono_sm))
-    draw.text((CANVAS_WIDTH - 32 - side_w, 726), side_tag, font=mono_sm, fill=palette["muted"])
+    draw.text((img_w - 32 - side_w, footer_mono_y), side_tag, font=mono_sm, fill=palette["muted"])
 
     from_text = f"From @{sender_id} · 2026-12-25"
     from_w = int(draw.textlength(from_text, font=mono_sm))
-    draw.text((32, 726), from_text, font=mono_sm, fill=palette["crimson"])
+    draw.text((32, footer_mono_y), from_text, font=mono_sm, fill=palette["crimson"])
 
     msg_x = 32 + from_w + 18
-    msg_max_w = (CANVAS_WIDTH - 32 - side_w - 16) - msg_x
+    msg_max_w = (img_w - 32 - side_w - 16) - msg_x
     if msg_max_w > 80 and meta.to_message:
         safe_msg = _truncate_text(draw, f"|  {meta.to_message}", ui_caption, msg_max_w)
-        draw.text((msg_x, 724), safe_msg, font=ui_caption, fill=palette["fg"])
+        draw.text((msg_x, footer_msg_y), safe_msg, font=ui_caption, fill=palette["fg"])
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(output_path, format="PNG", optimize=True)
@@ -241,7 +269,7 @@ def build_official_backup_ascii(
     receiver_id: str,
     subtitle: str = "MERRY CHRISTMAS 2026",
 ) -> str:
-    """Guaranteed spec-compliant 80x32 backup ASCII card if a stored submission fails validation."""
+    """Guaranteed spec-compliant backup ASCII card if a stored submission fails validation."""
     from ascii_spec import ANSI_SGR_RE
 
     safe_sender = re.sub(r"[^A-Za-z0-9_.-]", "", sender_id)[:22] or "santa"
@@ -278,7 +306,7 @@ def build_official_backup_ascii(
         box_line("        [__]###[__]        ", "91"),
         box_line(""),
         box_line(f"To: @{safe_receiver}   <--->   From: @{safe_sender}", "97;1"),
-        box_line("GDG Kaohsiung - Dec 25, 2026 - 1024x768 ASCII Edition", "36"),
+        box_line("GDG Kaohsiung - Dec 25, 2026 - ASCII Card Edition", "36"),
         border,
     ]
     return "\n".join(lines) + "\n"

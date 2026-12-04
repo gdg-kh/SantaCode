@@ -8,9 +8,9 @@ Validates a participant's submission folder `2026/submissions/<GitHub_ID>/` (or 
    Node fs/child_process/net modules, Deno system/env/command/FFI APIs, and fetch().
 3. Sandboxed execution: runs the code in Deno + Docker zero-permission sandbox
    (`--runtime docker-deno` in CI; `auto` locally) with 5s timeout & 256 KB stdout cap.
-4. LeetCode-style output contract: verifies stdout strictly obeys 80 cols x 32 rows
-   half-width printable ASCII (0x20-0x7E) + optional ANSI SGR colors + YAML frontmatter.
-5. Optional `--render-check <dir>`: renders exact 1024x768 PNG to verify typography/output.
+4. Output contract: verifies stdout obeys printable half-width ASCII (0x20-0x7E)
+   + optional ANSI SGR colors + YAML frontmatter (unrestricted dimensions).
+5. Optional `--render-check <dir>`: renders auto-sized PNG (`card.png`) to verify typography/output.
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ def validate_code_file(
     receiver_id: str = "gdg-friend",
     runtime: str = "auto",
 ) -> Tuple[bool, Optional[SubmissionBundle], List[str]]:
-    """Validates a single `card.js` or `card.ts` file statically, runs it in sandbox, and checks 80x32 stdout."""
+    """Validates a single `card.js` or `card.ts` file statically, runs it in sandbox, and checks ASCII stdout."""
     errors: List[str] = []
     if not code_path.exists() or not code_path.is_file():
         return False, None, [f"File not found: {code_path}"]
@@ -196,7 +196,7 @@ def main() -> int:
         choices=["auto", "docker-deno", "deno", "node"],
         help="Sandbox runtime (CI always uses docker-deno)",
     )
-    parser.add_argument("--render-check", type=Path, default=None, help="Optional dir to test-render 1024x768 PNG")
+    parser.add_argument("--render-check", type=Path, default=None, help="Optional dir to test-render PNG")
     args = parser.parse_args()
 
     target = args.target
@@ -216,14 +216,15 @@ def main() -> int:
     print(f"✅ PASS: Valid SantaCode 2026 submission ({bundle.user_id})")
     print(f"   File   : {bundle.code_path.name if bundle.code_path else 'card.js'}")
     print(f"   Sandbox: {bundle.runtime_used} ({bundle.elapsed_ms} ms)")
-    print(f"   Grid   : {max_w} cols x {rows} rows (<= 80x32)")
+    print(f"   Grid   : {max_w} cols x {rows} rows")
     print(f"   Title  : {bundle.meta.title} (theme={bundle.meta.theme})")
 
     if args.render_check:
+        from PIL import Image
         from ascii_renderer import render_ascii_card_png
 
         args.render_check.mkdir(parents=True, exist_ok=True)
-        out_ascii = args.render_check / "ascii_1024x768.png"
+        out_ascii = args.render_check / "card.png"
         render_ascii_card_png(
             bundle.ascii_grid,
             bundle.meta,
@@ -231,7 +232,8 @@ def main() -> int:
             receiver_id=args.receiver,
             output_path=out_ascii,
         )
-        print(f"   🖼️  Verified 1024x768 PNG render: {out_ascii}")
+        with Image.open(out_ascii) as rendered_img:
+            print(f"   🖼️  Verified PNG render ({rendered_img.width}x{rendered_img.height}): {out_ascii}")
 
     return 0
 

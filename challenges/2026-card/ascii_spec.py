@@ -1,13 +1,13 @@
 """
 SantaCode 2026 - LeetCode-style ASCII Christmas Card Specification & ANSI Parser
 
-Strict output contract (guarantees pixel-exact 1024x768 PNG rendering with zero layout drift):
-- Grid size   : max 80 columns x 32 rows (classic terminal aspect)
+Output contract (auto-sized PNG rendering with zero layout drift):
+- Grid size   : unrestricted columns and rows (canvas auto-sizes to fit stdout)
 - Characters  : printable half-width ASCII only (0x20 - 0x7E)
 - Color codes : optional ANSI SGR escape sequences:
                 reset (0), bold (1), 16 colors (30-37, 40-47, 90-97, 100-107),
                 256 colors (38;5;N / 48;5;N), 24-bit RGB (38;2;R;G;B / 48;2;R;G;B)
-- Output PNG  : exact 1024 x 768 pixels (inner ASCII canvas 960 x 640 = 80*12 x 32*20)
+- Output PNG  : auto-sized PNG image (each character cell 12x20 px by default, scaled only for extreme sizes)
 """
 
 from __future__ import annotations
@@ -16,14 +16,10 @@ import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
-MAX_COLS = 80
-MAX_ROWS = 32
-CANVAS_WIDTH = 1024
-CANVAS_HEIGHT = 768
 CELL_W = 12
 CELL_H = 20
 
-MAX_CARD_TXT_BYTES = 128 * 1024  # 128 KB (plenty for 80x32 24-bit truecolor ANSI)
+MAX_CARD_TXT_BYTES = 128 * 1024  # 128 KB max card text size
 
 ALLOWED_THEMES = {"midnight", "terminal", "crimson", "snow", "gold"}
 
@@ -141,9 +137,8 @@ def parse_frontmatter(raw_text: str) -> Tuple[CardMeta, str, List[str]]:
 def parse_ascii_grid(body: str) -> Tuple[List[List[Cell]], List[str]]:
     """
     Parses ASCII art (with optional ANSI SGR color codes) into a validated 2D Cell grid.
-    Enforces LeetCode-style contract:
-    - 1 <= rows <= 32
-    - Each row visible width <= 80 columns
+    Enforces character contract (unrestricted columns and rows):
+    - At least 1 visible row
     - Printable half-width ASCII (0x20-0x7E) only; no tabs, cursor movement, or wide CJK/Emoji.
     """
     errors: List[str] = []
@@ -154,11 +149,6 @@ def parse_ascii_grid(body: str) -> Tuple[List[List[Cell]], List[str]]:
 
     if not raw_lines or all(not ANSI_SGR_RE.sub("", ln).strip() for ln in raw_lines):
         return [], ["ASCII card body is empty! Please include at least 1 visible row."]
-
-    if len(raw_lines) > MAX_ROWS:
-        errors.append(
-            f"Too many rows: got {len(raw_lines)} rows, maximum is {MAX_ROWS} rows (80x32 spec). / 行數超過上限（目前 {len(raw_lines)} 行，上限 {MAX_ROWS} 行）。"
-        )
 
     grid: List[List[Cell]] = []
     fg: Optional[RGB] = None
@@ -242,15 +232,11 @@ def parse_ascii_grid(body: str) -> Tuple[List[List[Cell]], List[str]]:
             else:
                 if not non_ascii_reported:
                     errors.append(
-                        f"Line {row_idx}: non-ASCII character '{ch}' (U+{code_pt:04X}) is not allowed in the 80x32 canvas (half-width ASCII 0x20-0x7E only; put CJK text in frontmatter title/to_message). / 第 {row_idx} 行含非半形 ASCII 字元 '{ch}'，為防止跑版畫布限用半形 ASCII，中文祝福請放 frontmatter。"
+                        f"Line {row_idx}: non-ASCII character '{ch}' (U+{code_pt:04X}) is not allowed in the ASCII canvas (half-width ASCII 0x20-0x7E only; put CJK text in frontmatter title/to_message). / 第 {row_idx} 行含非半形 ASCII 字元 '{ch}'，為防止跑版畫布限用半形 ASCII，中文祝福請放 frontmatter。"
                     )
                     non_ascii_reported = True
             i += 1
 
-        if len(row_cells) > MAX_COLS:
-            errors.append(
-                f"Line {row_idx} exceeds {MAX_COLS} columns (got {len(row_cells)} cols). / 第 {row_idx} 行寬度超出 {MAX_COLS} 欄（目前 {len(row_cells)} 欄）。"
-            )
         grid.append(row_cells)
 
     return grid, errors
