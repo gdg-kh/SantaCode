@@ -16,7 +16,7 @@
     <meta property="og:title" content="SantaCode 2026 | JS/TS 程式碼聖誕賀卡交換 (12/25 19:00)" />
     <meta
       property="og:description"
-      content="12/24 23:59 前交出你的 card.js 聖誕賀卡程式，12/25 19:00 雲端自動跑出 1024×768 賀卡圖片交換並現場秀作品。"
+      content="12/24 23:59 前交出你的 card.js 聖誕賀卡程式，12/25 19:00 雲端自動轉成 PNG 聖誕賀卡圖片交換並現場秀作品。"
     />
     <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-ascii-1024x768.png" />
 
@@ -41,7 +41,16 @@
         </p>
 
         <div class="hero-cta-row">
-          <a class="btn-primary" href="#how-to" data-i18n="cta_how_to">看四步驟玩法</a>
+          <a
+            class="btn-primary"
+            href="https://gdg.community.dev/e/m2m993/"
+            target="_blank"
+            rel="noopener"
+            data-i18n="cta_register"
+          >
+            報名 12/25 現場活動 ↗
+          </a>
+          <a class="btn-secondary" href="#how-to" data-i18n="cta_how_to">看四步驟玩法</a>
           <a href="../2025/index.html" data-i18n="cta_archive_2025">瀏覽 2025 交換回顧 (15 棵樹)</a>
         </div>
 
@@ -95,7 +104,7 @@
                 <div class="step-content">
                   <h3 data-i18n="step1_title">寫一支印出聖誕賀卡的 <code>card.js</code> 或 <code>card.ts</code></h3>
                   <p data-i18n="step1_desc">
-                    自己寫演算法或請 AI 協助都可以。執行時將 80×32 以內的半形 ASCII 賀卡印到標準輸出，也能讀取參數動態填入收禮人 ID。
+                    自己寫演算法或請 AI 協助都可以。執行時將半形 ASCII 賀卡印到標準輸出（不限長寬），也能讀取參數動態填入收禮人 ID。
                   </p>
                 </div>
               </li>
@@ -122,7 +131,7 @@
                 <div class="step-content">
                   <h3 data-i18n="step4_title">12/25 (五) 19:00 現場開獎與秀作品</h3>
                   <p data-i18n="step4_desc">
-                    活動現場由主持人觸發雲端交換，所有賀卡會算成 1024×768 PNG 並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。
+                    請先至 <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung 活動頁報名</a>。活動現場由主持人觸發雲端交換，所有賀卡會依輸出自動轉成 PNG 圖檔並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。
                   </p>
                 </div>
               </li>
@@ -160,9 +169,9 @@ console.log(`To @${to}`);</code></pre>
               <section class="faq-section" aria-labelledby="faq-heading">
                 <h3 id="faq-heading" data-i18n="faq_heading">投稿規格速查</h3>
                 <details class="faq-item" name="spec-faq">
-                  <summary data-i18n="faq1_q">輸出尺寸與 ANSI 色彩支援範圍</summary>
+                  <summary data-i18n="faq1_q">輸出規格與 ANSI 色彩支援範圍</summary>
                   <p data-i18n="faq1_a">
-                    每行最多 80 個半形可列印 ASCII 字元（0x20 至 0x7E），最多 32 行。支援 16 色、256 色與 24-bit TrueColor ANSI 色碼，色碼字元不計入 80 欄寬度。
+                    不限制長寬（欄數與行數不限），系統會依實際輸出自動調整畫布尺寸轉為 PNG 圖檔。僅限半形可列印 ASCII 字元（0x20 至 0x7E），並支援 16 色、256 色與 24-bit TrueColor ANSI 色碼。
                   </p>
                 </details>
                 <details class="faq-item" name="spec-faq">
@@ -174,7 +183,7 @@ console.log(`To @${to}`);</code></pre>
                 <details class="faq-item" name="spec-faq">
                   <summary data-i18n="faq3_q">如何在本機驗證算圖結果？</summary>
                   <p data-i18n="faq3_a">
-                    先用 <code>node card.js friend</code> 確認輸出，接著執行專案根目錄的 <code>python3 test_local.py</code> 即可檢查 80×32 規格並輸出預覽圖。
+                    先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 challenges/2026-card/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。
                   </p>
                 </details>
               </section>
@@ -203,15 +212,15 @@ console.log(`To @${to}`);</code></pre>
         </div>
       </section>
 
-      <!-- Section 2: Unified 1024x768 Interactive Workbench + PNG Showcase / Post-Exchange Gallery -->
+      <!-- Section 2: Interactive Workbench + PNG Showcase / Post-Exchange Gallery -->
       <section class="section-band" id="card-gallery">
         <div class="section-inner">
           <div id="demo-view">
             <div class="showcase-head">
               <div>
-                <h2 id="gallery-heading" data-i18n="gallery_demo_title">程式碼變身 1024×768 聖誕賀卡</h2>
+                <h2 id="gallery-heading" data-i18n="gallery_demo_title">程式碼變身專屬聖誕賀卡圖檔</h2>
                 <p id="gallery-desc" class="section-lead" data-i18n="gallery_demo_desc">
-                  開獎時雲端會自動執行大家的 <code>card.js</code>，寫入收禮人的 GitHub ID 並轉成標準 1024×768 PNG 賀卡。12/25 19:00 開獎後，這裡會直接切換為所有人的賀卡畫廊。
+                  開獎時雲端會自動執行大家的 <code>card.js</code>，寫入收禮人的 GitHub ID 並依實際輸出自動轉成 PNG 賀卡圖檔。12/25 19:00 開獎後，這裡會直接切換為所有人的賀卡畫廊。
                 </p>
               </div>
               <a
@@ -323,19 +332,19 @@ console.log(`To @${to}`);</code></pre>
                   width="1024"
                   height="768"
                   role="img"
-                  aria-label="SantaCode 2026 1024×768 即時個人化 ASCII 聖誕賀卡預覽"
+                  aria-label="SantaCode 2026 即時個人化 ASCII 聖誕賀卡預覽"
                 ></canvas>
               </div>
 
               <div class="workbench-caption">
                 <span id="workbench-caption-text" data-i18n="workbench_caption">
-                  即時模擬 Deno 沙盒執行 <code>example-santa/card.js</code> 並套用雲端 1024×768 主題算圖
+                  即時模擬 Deno 沙盒執行 <code>example-santa/card.js</code> 並套用雲端自動尺寸主題算圖
                 </span>
-                <span>80×32 ASCII · 1024×768 PNG</span>
+                <span>Free-size ASCII · Auto-fit PNG</span>
               </div>
             </div>
 
-            <!-- Panel B: Rendered 1024x768 PNG Demo -->
+            <!-- Panel B: Rendered PNG Demo -->
             <figure
               id="panel-png-demo"
               class="stage-figure"
@@ -346,13 +355,13 @@ console.log(`To @${to}`);</code></pre>
               <img
                 id="demo-stage-img"
                 src="./demo-colored-ascii-1024x768.png"
-                alt="SantaCode 2026 1024×768 全彩像素風格 ASCII 聖誕賀卡成品"
+                alt="SantaCode 2026 全彩像素風格 ASCII 聖誕賀卡成品"
                 width="1024"
                 height="768"
                 loading="lazy"
               />
               <figcaption id="demo-stage-caption">
-                1024×768 PNG · 進階全彩 24-bit TrueColor ANSI 像素風格範例
+                PNG 範例 · 進階全彩 24-bit TrueColor ANSI 像素風格
               </figcaption>
             </figure>
           </div>
@@ -361,7 +370,7 @@ console.log(`To @${to}`);</code></pre>
           <div id="exchanged-header" hidden>
             <h2 id="exchanged-heading" data-i18n="gallery_live_title">SantaCode 2026 聖誕賀卡交換畫廊</h2>
             <p id="exchanged-desc" class="section-lead" data-i18n="gallery_live_desc">
-              2026 交換禮物開獎完成！點擊任一張 1024×768 賀卡即可放大欣賞並查看原作者程式碼。
+              2026 交換禮物開獎完成！點擊任一張賀卡即可放大欣賞並查看原作者程式碼。
             </p>
           </div>
           <div id="exchanged-gallery" class="gallery-grid" hidden></div>
@@ -375,6 +384,14 @@ console.log(`To @${to}`);</code></pre>
           SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00
         </p>
         <div class="footer-links">
+          <a
+            href="https://gdg.community.dev/e/m2m993/"
+            target="_blank"
+            rel="noopener"
+            data-i18n="footer_link_register"
+          >
+            現場活動報名 ↗
+          </a>
           <a href="../2025/index.html" data-i18n="footer_link_2025">2025 交換回顧</a>
           <a href="https://github.com/gdg-kh/SantaCode#readme" target="_blank" rel="noopener">GitHub README</a>
           <a href="https://github.com/gdg-kh/SantaCode/blob/master/HOST_GUIDE.md" target="_blank" rel="noopener">Host Guide</a>
@@ -393,7 +410,7 @@ console.log(`To @${to}`);</code></pre>
       </div>
       <div class="modal-body">
         <div class="modal-image-wrap">
-          <img id="modal-card-img" src="" alt="SantaCode 2026 1024×768 Card" width="1024" height="768" />
+          <img id="modal-card-img" src="" alt="SantaCode 2026 Card" />
         </div>
         <div class="modal-footer">
           <p id="modal-message" class="modal-message"></p>

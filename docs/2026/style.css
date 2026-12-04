@@ -405,6 +405,12 @@
     flex-wrap: wrap;
   }
 
+  .hero-cta-row .btn-secondary {
+    min-block-size: 46px;
+    padding: 0.7rem 1.35rem;
+    font-size: var(--text-body);
+  }
+
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -856,8 +862,7 @@
   .stage-figure img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   .stage-figure figcaption {
@@ -899,8 +904,8 @@
   .card-tile img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    max-height: 360px;
+    object-fit: contain;
     background-color: var(--bg-code);
   }
 
@@ -1216,7 +1221,6 @@
   .modal-image-wrap img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
   }
 
   .modal-footer {

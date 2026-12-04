@@ -72,27 +72,27 @@ const DEMO_SLIDES = {
   js: {
     src: './demo-ascii-1024x768.png',
     alt: {
-      'zh-TW': 'SantaCode 2026 1024×768 高雄港星夜聖誕樹 ASCII 賀卡成品',
-      en: 'SantaCode 2026 1024x768 Kaohsiung Harbor ASCII Christmas tree card output',
-      ja: 'SantaCode 2026 1024×768 高雄港の星夜クリスマスツリー ASCII カード見本',
+      'zh-TW': 'SantaCode 2026 高雄港星夜聖誕樹 ASCII 賀卡成品',
+      en: 'SantaCode 2026 Kaohsiung Harbor ASCII Christmas tree card output',
+      ja: 'SantaCode 2026 高雄港の星夜クリスマスツリー ASCII カード見本',
     },
     caption: {
-      'zh-TW': '1024×768 PNG · 由範例程式 example-santa/card.js 即時執行產出',
-      en: '1024x768 PNG · Rendered live from example-santa/card.js',
-      ja: '1024×768 PNG · サンプルコード example-santa/card.js から自動生成',
+      'zh-TW': 'PNG 範例 · 由範例程式 example-santa/card.js 即時執行產出',
+      en: 'PNG sample · Rendered live from example-santa/card.js',
+      ja: 'PNG 見本 · サンプルコード example-santa/card.js から自動生成',
     },
   },
   colored: {
     src: './demo-colored-ascii-1024x768.png',
     alt: {
-      'zh-TW': 'SantaCode 2026 1024×768 全彩像素風格 ASCII 聖誕賀卡成品',
-      en: 'SantaCode 2026 1024x768 full-color pixel-style ASCII Christmas card output',
-      ja: 'SantaCode 2026 1024×768 フルカラーピクセル風 ASCII カード見本',
+      'zh-TW': 'SantaCode 2026 全彩像素風格 ASCII 聖誕賀卡成品',
+      en: 'SantaCode 2026 full-color pixel-style ASCII Christmas card output',
+      ja: 'SantaCode 2026 フルカラーピクセル風 ASCII カード見本',
     },
     caption: {
-      'zh-TW': '1024×768 PNG · 進階全彩 24-bit TrueColor ANSI 像素風格範例',
-      en: '1024x768 PNG · Full-color 24-bit TrueColor ANSI pixel-art sample',
-      ja: '1024×768 PNG · フルカラー 24-bit TrueColor ANSI ピクセル見本',
+      'zh-TW': 'PNG 範例 · 進階全彩 24-bit TrueColor ANSI 像素風格',
+      en: 'PNG sample · Full-color 24-bit TrueColor ANSI pixel-art',
+      ja: 'PNG 見本 · フルカラー 24-bit TrueColor ANSI ピクセル',
     },
   },
 };
@@ -103,6 +103,7 @@ const TRANSLATIONS = {
     skip_to_content: '跳至主要內容',
     hero_subtitle:
       '寫一支 <code>card.js</code> 印出聖誕卡，12/24 23:59 前發 PR，讓你的禮物與 ID 放上聖誕樹下，12/25 19:00 現場開獎交換。',
+    cta_register: '報名 12/25 現場活動 ↗',
     cta_how_to: '看四步驟玩法',
     cta_archive_2025: '瀏覽 2025 交換回顧 (15 棵樹)',
     hero_schedule:
@@ -110,17 +111,17 @@ const TRANSLATIONS = {
     status_initializing: '> SantaCode 2026 募集中 (12/24 23:59 截止)，通過 PR 的禮物會自動排在聖誕樹下',
     status_open: (n) => `> 聖誕樹下已收集 ${n} 份開發者禮物 (12/24 23:59 截止)`,
     status_open_zero: '> 聖誕樹下等待第一位開發者送出 PR 禮物 (12/24 23:59 截止)',
-    status_exchanged: (n) => `> 2026 聖誕交換完成 · 樹下共完成 ${n} 份 1024×768 賀卡交換`,
+    status_exchanged: (n) => `> 2026 聖誕交換完成 · 樹下共完成 ${n} 份 PNG 賀卡交換`,
     counter_badge: (n) => `已收禮 ${n} 份`,
     counter_exchanged: (n) => `已交換 ${n} 張`,
     gift_placeholder_label: '@你的_GitHub_ID · 等待第一份 PR',
     gift_title_open: (id) => `查看 @${id} 的 2026 禮物程式碼`,
     gift_title_exchanged: (sender, receiver) => `@${sender} 送給 @${receiver} 的聖誕賀卡`,
-    gallery_demo_title: '程式碼變身 1024×768 聖誕賀卡',
+    gallery_demo_title: '程式碼變身專屬聖誕賀卡圖檔',
     gallery_demo_desc:
-      '開獎時雲端會自動執行大家的 <code>card.js</code>，寫入收禮人的 GitHub ID 並轉成標準 1024×768 PNG 賀卡。12/25 19:00 開獎後，這裡會直接切換為所有人的賀卡畫廊。',
+      '開獎時雲端會自動執行大家的 <code>card.js</code>，寫入收禮人的 GitHub ID 並依實際輸出自動轉成 PNG 賀卡圖檔。12/25 19:00 開獎後，這裡會直接切換為所有人的賀卡畫廊。',
     gallery_live_title: 'SantaCode 2026 聖誕賀卡交換畫廊',
-    gallery_live_desc: '2026 交換禮物開獎完成！點擊任一張 1024×768 賀卡即可放大欣賞並查看原作者程式碼。',
+    gallery_live_desc: '2026 交換禮物開獎完成！點擊任一張賀卡即可放大欣賞並查看原作者程式碼。',
     tab_live: '即時互動：輸入 ID 試玩 card.js',
     tab_colored: '進階玩法：全彩像素風格 PNG',
     tab_js: '官方範例實測 PNG 輸出',
@@ -128,13 +129,13 @@ const TRANSLATIONS = {
     workbench_handle_label: '預覽收禮人 ID',
     workbench_theme_legend: '選擇賀卡色彩主題',
     workbench_caption:
-      '即時模擬 Deno 沙盒執行 <code>example-santa/card.js</code> 並套用雲端 1024×768 主題算圖',
+      '即時模擬 Deno 沙盒執行 <code>example-santa/card.js</code> 並套用雲端自動尺寸主題算圖',
     howto_title: '四步驟輕鬆參加',
     howto_desc:
       '延續 2025 的交換禮物精神，今年統一使用 JavaScript / TypeScript 並交由雲端安全沙盒自動算圖。只要在 12/24 23:59 前交出你的程式即可參加。',
     step1_title: '寫一支印出聖誕賀卡的 <code>card.js</code> 或 <code>card.ts</code>',
     step1_desc:
-      '自己寫演算法或請 AI 協助都可以。執行時將 80×32 以內的半形 ASCII 賀卡印到標準輸出，也能讀取參數動態填入收禮人 ID。',
+      '自己寫演算法或請 AI 協助都可以。執行時將半形 ASCII 賀卡印到標準輸出（不限長寬），也能讀取參數動態填入收禮人 ID。',
     step2_title: '12/24 23:59 前發 Pull Request 交件',
     step2_desc:
       'Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>，只新增 <code>2026/submissions/你的GitHub_ID/card.js</code>（或 <code>card.ts</code>），不要更動其他檔案。雲端試跑通過就會自動合併，你的禮物與 ID 也會出現在首頁聖誕樹下。',
@@ -143,24 +144,25 @@ const TRANSLATIONS = {
       '在專案右上角點選 Watch → Custom → 勾選 Issues，12/25 開獎時就能第一時間收到屬於你的交換結果。',
     step4_title: '12/25 (五) 19:00 現場開獎與秀作品',
     step4_desc:
-      '活動現場由主持人觸發雲端交換，所有賀卡會算成 1024×768 PNG 並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。',
+      '請先至 <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung 活動頁報名</a>。活動現場由主持人觸發雲端交換，所有賀卡會依輸出自動轉成 PNG 圖檔並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。',
     starter_caption: '最小可執行範本：<code>card.js</code>',
     btn_copy_starter: '複製範本',
     copied_ok: '已複製 card.js 範本到剪貼簿',
     copied_fail: '無法自動複製，請手動選取程式碼複製',
     faq_heading: '投稿規格速查',
-    faq1_q: '輸出尺寸與 ANSI 色彩支援範圍',
+    faq1_q: '輸出規格與 ANSI 色彩支援範圍',
     faq1_a:
-      '每行最多 80 個半形可列印 ASCII 字元（0x20 至 0x7E），最多 32 行。支援 16 色、256 色與 24-bit TrueColor ANSI 色碼，色碼字元不計入 80 欄寬度。',
+      '不限制長寬（欄數與行數不限），系統會依實際輸出自動調整畫布尺寸轉為 PNG 圖檔。僅限半形可列印 ASCII 字元（0x20 至 0x7E），並支援 16 色、256 色與 24-bit TrueColor ANSI 色碼。',
     faq2_q: '如何取得收禮人的 GitHub ID？',
     faq2_a:
       '雲端執行時會把抽到的收禮人 ID 當成第一個命令列參數傳入，使用 <code>Deno.args[0] ?? process.argv[2]</code> 即可相容 Deno 與 Node.js。',
     faq3_q: '如何在本機驗證算圖結果？',
     faq3_a:
-      '先用 <code>node card.js friend</code> 確認輸出，接著執行專案根目錄的 <code>python3 test_local.py</code> 即可檢查 80×32 規格並輸出預覽圖。',
+      '先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 challenges/2026-card/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。',
     btn_open_readme: '前往 GitHub README 看完整規格 ↗',
     btn_fork_now: '直接 Fork 專案 ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
+    footer_link_register: '現場活動報名 ↗',
     footer_link_2025: '2025 交換回顧',
     modal_open_png: '開啟原尺寸 PNG ↗',
     modal_open_code: '查看原作者程式碼 ↗',
@@ -172,6 +174,7 @@ const TRANSLATIONS = {
     skip_to_content: 'Skip to main content',
     hero_subtitle:
       'Write a <code>card.js</code> that prints a holiday card, open a PR by Dec 24 23:59 to place your gift under the tree, and reveal live on Dec 25 at 19:00.',
+    cta_register: 'RSVP for Dec 25 Event ↗',
     cta_how_to: 'See how to play',
     cta_archive_2025: 'Browse 2025 archive (15 trees)',
     hero_schedule:
@@ -187,9 +190,9 @@ const TRANSLATIONS = {
     gift_title_exchanged: (sender, receiver) => `Card from @${sender} to @${receiver}`,
     gallery_demo_title: 'What your code renders into',
     gallery_demo_desc:
-      'At reveal time, the cloud runs every <code>card.js</code> with the recipient handle and outputs an exact 1024x768 PNG card. After Dec 25 at 19:00, this section switches to the live gallery.',
+      'At reveal time, the cloud runs every <code>card.js</code> with the recipient handle and automatically renders your ASCII output to a PNG card. After Dec 25 at 19:00, this section switches to the live gallery.',
     gallery_live_title: 'SantaCode 2026 Exchanged Card Gallery',
-    gallery_live_desc: 'The 2026 gift exchange is live. Select any 1024x768 card to inspect the image and source code.',
+    gallery_live_desc: 'The 2026 gift exchange is live. Select any card to inspect the image and source code.',
     tab_live: 'Live simulator: Try card.js with your ID',
     tab_colored: 'Advanced: Full-color pixel PNG',
     tab_js: 'Official sample PNG render',
@@ -197,13 +200,13 @@ const TRANSLATIONS = {
     workbench_handle_label: 'Preview recipient ID',
     workbench_theme_legend: 'Choose card color theme',
     workbench_caption:
-      'Live preview simulating <code>example-santa/card.js</code> inside the Deno 1024x768 renderer',
+      'Live preview simulating <code>example-santa/card.js</code> inside the Deno auto-fit PNG renderer',
     howto_title: 'Join in four steps',
     howto_desc:
       'Everyone shares the same JS / TS runtime this year. Just submit your script before Dec 24, 23:59 and let the sandbox render your card.',
     step1_title: 'Write a <code>card.js</code> or <code>card.ts</code> that prints an ASCII card',
     step1_desc:
-      'Code it by hand or pair with AI. Print up to 80x32 half-width ASCII characters to stdout and optionally personalize greetings using the recipient ID.',
+      'Code it by hand or pair with AI. Print half-width ASCII characters to stdout (any width or height) and optionally personalize greetings using the recipient ID.',
     step2_title: 'Open a Pull Request before Dec 24, 23:59',
     step2_desc:
       'Fork <a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a>, add only <code>2026/submissions/&lt;YOUR_ID&gt;/card.js</code> (or <code>card.ts</code>), and leave other files untouched. Passing PRs merge automatically and place your gift under the tree.',
@@ -212,24 +215,25 @@ const TRANSLATIONS = {
       'Select Watch → Custom → Issues on the repository so you receive your exchange match as soon as the reveal runs.',
     step4_title: 'Join the live reveal on Dec 25 at 19:00',
     step4_desc:
-      'The host triggers the cloud shuffle live, generating 1024x768 PNG cards in GitHub Issues and this gallery for on-site show-and-tell.',
+      'Please <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">RSVP on the GDG Kaohsiung event page</a> first. The host triggers the cloud shuffle live, auto-rendering PNG cards in GitHub Issues and this gallery for on-site show-and-tell.',
     starter_caption: 'Minimal runnable starter: <code>card.js</code>',
     btn_copy_starter: 'Copy starter',
     copied_ok: 'Starter card.js copied to clipboard',
     copied_fail: 'Unable to copy automatically; please select and copy the code',
     faq_heading: 'Quick spec reference',
-    faq1_q: 'Grid size and ANSI color support',
+    faq1_q: 'Output format and ANSI color support',
     faq1_a:
-      'Up to 80 printable half-width ASCII columns (0x20 to 0x7E) by 32 rows. 16-color, 256-color, and 24-bit TrueColor ANSI escape codes are supported and excluded from column width.',
+      'No column or row limits — the canvas auto-sizes to fit your output into a PNG image. Use printable half-width ASCII characters (0x20 to 0x7E); 16-color, 256-color, and 24-bit TrueColor ANSI escape codes are supported.',
     faq2_q: 'How do I read the recipient GitHub ID?',
     faq2_a:
       'The runner passes the recipient ID as the first CLI argument. Use <code>Deno.args[0] ?? process.argv[2]</code> so it works in both Deno and Node.js.',
     faq3_q: 'How do I verify my card locally?',
     faq3_a:
-      'Run <code>node card.js friend</code> to inspect stdout, then run <code>python3 test_local.py</code> from the repository root to validate 80x32 rules and render a preview PNG.',
+      'Run <code>node card.js friend</code> to inspect stdout, then run <code>python3 challenges/2026-card/validator.py &lt;YOUR_DIR&gt; --render-check /tmp/preview</code> to validate and render an auto-sized preview PNG.',
     btn_open_readme: 'Read full spec in GitHub README ↗',
     btn_fork_now: 'Fork repository ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
+    footer_link_register: 'RSVP for Live Event ↗',
     footer_link_2025: '2025 Archive',
     modal_open_png: 'Open full-size PNG ↗',
     modal_open_code: 'View author source code ↗',
@@ -241,6 +245,7 @@ const TRANSLATIONS = {
     skip_to_content: 'メインコンテンツへ移動',
     hero_subtitle:
       '<code>card.js</code> を書いて 12/24 23:59 までに PR を送ると、クリスマスツリーの下にあなたのギフトと ID が並びます。12/25 19:00 に会場で公開交換します。',
+    cta_register: '12/25 会場参加登録 ↗',
     cta_how_to: '参加手順を見る',
     cta_archive_2025: '2025 アーカイブ (15本)',
     hero_schedule:
@@ -248,7 +253,7 @@ const TRANSLATIONS = {
     status_initializing: '> SantaCode 2026 募集中 (12/24 23:59 締切) · PR 通過でツリーの下にギフトが並びます',
     status_open: (n) => `> ツリーの下に ${n} 個のギフトが集まりました (12/24 23:59 締切)`,
     status_open_zero: '> ツリーの下で最初の開発者ギフトを待っています (12/24 23:59 締切)',
-    status_exchanged: (n) => `> 2026 交換完了 · ツリーの下で ${n} 枚の 1024×768 カードを生成しました`,
+    status_exchanged: (n) => `> 2026 交換完了 · ツリーの下で ${n} 枚の PNG カードを生成しました`,
     counter_badge: (n) => `${n} 件受付`,
     counter_exchanged: (n) => `${n} 枚生成`,
     gift_placeholder_label: '@あなたのID · 最初の PR 枠',
@@ -256,7 +261,7 @@ const TRANSLATIONS = {
     gift_title_exchanged: (sender, receiver) => `@${sender} から @${receiver} へのクリスマスカード`,
     gallery_demo_title: 'コードから生成されるカード',
     gallery_demo_desc:
-      '交換時にクラウドで全員の <code>card.js</code> を実行し、受取人 ID 入りの 1024×768 PNG 画像を生成します。12/25 19:00 の公開後はみんなのギャラリーに切り替わります。',
+      '交換時にクラウドで全員の <code>card.js</code> を実行し、出力サイズに合わせて自動で PNG 画像を生成します。12/25 19:00 の公開後はみんなのギャラリーに切り替わります。',
     gallery_live_title: 'SantaCode 2026 交換カードギャラリー',
     gallery_live_desc: '2026 年の交換が完了しました。カードを選ぶと拡大画像とソースコードを確認できます。',
     tab_live: 'ライブ試作：ID を入力して card.js を体験',
@@ -266,13 +271,13 @@ const TRANSLATIONS = {
     workbench_handle_label: '受取人 ID プレビュー',
     workbench_theme_legend: 'カードテーマを選択',
     workbench_caption:
-      'Deno サンドボックスで <code>example-santa/card.js</code> を実行した場合の 1024×768 リアルタイムプレビュー',
+      'Deno サンドボックスで <code>example-santa/card.js</code> を実行した場合の自動サイズプレビュー',
     howto_title: '4 ステップで簡単参加',
     howto_desc:
       '今年は JS / TS に統一し、クラウドの安全なサンドボックスで自動レンダリングします。12/24 23:59 までにコードを提出するだけで参加できます。',
     step1_title: 'クリスマスカードを出力する <code>card.js</code> / <code>card.ts</code> を作成',
     step1_desc:
-      '手書きでも AI 補助でも OK です。80×32 以内の半角 ASCII アートを標準出力に書き出し、引数から受取人 ID を受け取ることもできます。',
+      '手書きでも AI 補助でも OK です。幅・行数の制限なく半角 ASCII アートを標準出力に書き出し、引数から受取人 ID を受け取ることもできます。',
     step2_title: '12/24 23:59 までに Pull Request を提出',
     step2_desc:
       '<a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">gdg-kh/SantaCode</a> を Fork し、<code>2026/submissions/あなたのID/card.js</code>（または <code>card.ts</code>）のみを追加してください。テスト通過で自動マージされ、ツリーの下にギフトが並びます。',
@@ -281,24 +286,25 @@ const TRANSLATIONS = {
       'リポジトリ右上の Watch → Custom → Issues を有効にすると、12/25 の公開時に交換結果をすぐ受け取れます。',
     step4_title: '12/25 (金) 19:00 会場で交換と作品紹介',
     step4_desc:
-      '会場で主催者がシャッフルを実行し、1024×768 PNG カードを GitHub Issues と本ページで公開して作品を紹介し合います。',
+      '事前に <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung イベントページで参加登録</a>してください。会場で主催者がシャッフルを実行し、出力に合わせて自動生成した PNG カードを GitHub Issues と本ページで公開して作品を紹介し合います。',
     starter_caption: '最小構成テンプレート：<code>card.js</code>',
     btn_copy_starter: 'コピー',
     copied_ok: 'card.js テンプレートをクリップボードにコピーしました',
     copied_fail: '自動コピーに失敗しました。手動で選択してコピーしてください',
     faq_heading: '仕様クイックリファレンス',
-    faq1_q: '出力サイズと ANSI カラー対応',
+    faq1_q: '出力仕様と ANSI カラー対応',
     faq1_a:
-      '1 行あたり最大 80 文字の半角 ASCII（0x20〜0x7E）、最大 32 行まで対応します。16 色・256 色・24-bit TrueColor の ANSI エスケープシーケンスは桁数に含まれません。',
+      '文字数・行数の上限はなく、出力サイズに合わせてキャンバスを自動調整して PNG 画像に変換します。半角 ASCII（0x20〜0x7E）および 16 色・256 色・24-bit TrueColor の ANSI エスケープシーケンスに対応しています。',
     faq2_q: '受取人の GitHub ID の取得方法',
     faq2_a:
       '実行時に第 1 引数として渡されます。<code>Deno.args[0] ?? process.argv[2]</code> を使えば Deno と Node.js の両方で動作します。',
     faq3_q: 'ローカルで出力を確認するには',
     faq3_a:
-      '<code>node card.js friend</code> で出力を確認した後、ルートで <code>python3 test_local.py</code> を実行すると 80×32 検証と PNG プレビューが行えます。',
+      '<code>node card.js friend</code> で出力を確認した後、<code>python3 challenges/2026-card/validator.py &lt;フォルダ&gt; --render-check /tmp/preview</code> を実行すると検証と PNG プレビューが行えます。',
     btn_open_readme: 'GitHub README で詳細仕様を見る ↗',
     btn_fork_now: 'リポジトリを Fork ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
+    footer_link_register: '会場参加登録 ↗',
     footer_link_2025: '2025 アーカイブ',
     modal_open_png: '原寸 PNG を開く ↗',
     modal_open_code: '作者のソースコードを見る ↗',
@@ -592,7 +598,7 @@ function renderLiveCardCanvas() {
   ctx.textAlign = 'right';
   ctx.font = `600 13px ${monoFont}`;
   ctx.fillStyle = palette.muted;
-  ctx.fillText('[SANTACODE 2026 · 1024x768]', 992, 738);
+  ctx.fillText('[SANTACODE 2026 · AUTO-FIT PNG]', 992, 738);
 
   ctx.restore();
 }
@@ -777,12 +783,14 @@ function renderExchangedGallery(cards) {
     item.className = 'card-tile';
     item.id = `card-${card.receiver}`;
 
-    const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/ascii_1024x768.png`}`;
+    const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
     const codeFile = card.codeFile || 'card.js';
     const title = card.title || 'SantaCode 2026 Card';
+    const sizeAttrs =
+      card.imageWidth && card.imageHeight ? ` width="${Number(card.imageWidth)}" height="${Number(card.imageHeight)}"` : '';
 
     item.innerHTML = `
-      <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" width="1024" height="768" loading="lazy" />
+      <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}"${sizeAttrs} loading="lazy" />
       <span class="card-tile-body">
         <span class="card-tile-title">${escapeHtml(title)}</span>
         <span class="card-tile-meta">To @${escapeHtml(card.receiver)} · From @${escapeHtml(card.sender)} · ${escapeHtml(codeFile)}</span>
@@ -850,12 +858,14 @@ function openCardModal(card, triggerEl) {
   lastTriggerElement = triggerEl || document.activeElement;
   modal.removeAttribute('data-closing');
 
-  const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/ascii_1024x768.png`}`;
+  const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
   const codeFile = card.codeFile || 'card.js';
+  const sizeLabel =
+    card.imageWidth && card.imageHeight ? `${card.imageWidth}×${card.imageHeight} PNG` : 'PNG';
   titleEl.textContent = card.title || 'SantaCode 2026 Card';
-  metaEl.textContent = `To @${card.receiver} · From @${card.sender} · ${codeFile} · 1024×768 PNG`;
+  metaEl.textContent = `To @${card.receiver} · From @${card.sender} · ${codeFile} · ${sizeLabel}`;
   imgEl.src = imgSrc;
-  imgEl.alt = card.title || 'SantaCode 2026 1024×768 Card';
+  imgEl.alt = card.title || 'SantaCode 2026 Card';
   msgEl.textContent = card.toMessage || '';
   imgLink.href = imgSrc;
   if (codeLink) {
