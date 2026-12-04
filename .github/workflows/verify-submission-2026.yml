@@ -13,7 +13,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -27,7 +27,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          CHANGED_ALL=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          CHANGED_ALL=$(git -c core.quotePath=false diff --name-only "$BASE_SHA"..."$HEAD_SHA")
           echo "All changed files:"
           echo "$CHANGED_ALL"
 
@@ -59,7 +59,7 @@ jobs:
             exit 1
           fi
 
-          ACTIVE_SUBMISSIONS=$(git diff --name-only --diff-filter=d "$BASE_SHA" "$HEAD_SHA" | grep '^2026/submissions/' | grep -v '^2026/submissions/example-santa/' || true)
+          ACTIVE_SUBMISSIONS=$(git -c core.quotePath=false diff --name-only --diff-filter=d "$BASE_SHA"..."$HEAD_SHA" | grep '^2026/submissions/' | grep -v '^2026/submissions/example-santa/' || true)
 
           if [ -z "$ACTIVE_SUBMISSIONS" ]; then
             echo "❌ ERROR: No card.js or card.ts found under 2026/submissions/<YOUR_GITHUB_ID>/."
@@ -107,8 +107,8 @@ jobs:
         if: steps.files.outputs.has_files == 'true'
         env:
           PR_USER: ${{ github.event.pull_request.user.login }}
+          FILES: ${{ steps.files.outputs.files }}
         run: |
-          FILES="${{ steps.files.outputs.files }}"
           COUNT=0
           TARGET_DIR=""
 
@@ -146,7 +146,7 @@ jobs:
 
       - name: Set up Python, Pillow & Fonts
         if: steps.files.outputs.has_files == 'true' || steps.files.outputs.run_unit_tests == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 

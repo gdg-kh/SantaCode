@@ -26,10 +26,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 
@@ -63,7 +63,7 @@ jobs:
 
       - name: Upload Dry-Run Preview Artifact
         if: github.event.inputs.confirm_exchange == 'DRY RUN'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: santacode-2026-dry-run-preview
           path: 2026/_dry_run/
