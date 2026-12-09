@@ -174,7 +174,12 @@ def run_exchange(
             img_width, img_height = rendered_img.size
         shutil.copy2(ascii_png_repo, docs_card_dir / "card.png")
 
-        # Preserve both rendered ASCII output and sender's JS/TS source code for inspection
+        # Write ANSI-stripped plain ASCII canvas for direct text-to-image prompting
+        plain_ascii_text = "\n".join("".join(cell.ch for cell in row) for row in grid)
+        (receiver_gift_dir / "card.txt").write_text(plain_ascii_text + "\n", encoding="utf-8")
+        (docs_card_dir / "card.txt").write_text(plain_ascii_text + "\n", encoding="utf-8")
+
+        # Preserve rendered ASCII output, plain ASCII text, and sender's JS/TS source code for inspection
         (receiver_gift_dir / f"from_{sender_id}_output.txt").write_text(ascii_raw_text, encoding="utf-8")
         copied_code_name = f"from_{sender_id}_{code_file.name}"
         shutil.copy2(code_file, receiver_gift_dir / copied_code_name)
@@ -197,7 +202,7 @@ def run_exchange(
 
 ![ASCII Christmas Card](./card.png)
 
-*(Source code saved as `{copied_code_name}` · Raw stdout saved as `from_{sender_id}_output.txt`)*
+*(Source code saved as `{copied_code_name}` · Plain ASCII for Nano Banana 3 text-to-image saved as `card.txt` · Raw stdout saved as `from_{sender_id}_output.txt`)*
 """
         (receiver_gift_dir / f"gift_from_{sender_id}.md").write_text(md_content, encoding="utf-8")
 
@@ -225,6 +230,7 @@ def run_exchange(
                 "toMessage": meta.to_message,
                 "status": status,
                 "asciiImagePath": f"cards/{receiver_id}/card.png",
+                "asciiTextPath": f"cards/{receiver_id}/card.txt",
                 "imageWidth": img_width,
                 "imageHeight": img_height,
                 "repoUrl": repo_gift_url,
@@ -263,11 +269,12 @@ def run_exchange(
                 f"| @{row['receiver']} | @{row['sender']} | {safe_title} | `{row['code_file']}` | {status_emoji} | {links} |\n"
             )
         f.write("\n---\n")
-        f.write("## 🎨 現場工作坊：用 Vertex AI Studio（Nano Banana 3）美化賀卡\n\n")
+        f.write("## 🎨 現場工作坊：用 Gemini Platform Studio（Nano Banana 3）文轉圖美化賀卡\n\n")
         f.write(
             f"領取現場 **$5 美元 GCP 限時抵免額**後，可依 **[SantaCode 2026 工作坊手冊]({pages_2026_url}workshop.html)** "
-            "全程在瀏覽器開啟 **[Vertex AI Studio](https://console.cloud.google.com/vertex-ai/studio/multimodal)**，"
-            "選擇 Region `global` 與模型 `gemini-nano-banana-3`，將抽到的文字／ASCII 賀卡美化成圖片賀卡。\n\n"
+            "全程在瀏覽器開啟 **[Gemini Platform → Studio（Nano Banana 3）](https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&region=global)**。"
+            "**免下載、免上傳任何圖片，只要從 2026 賀卡畫廊點開卡片按「複製 Nano Banana 3 文轉圖提示詞」（或複製禮物資料夾內的純文字 `card.txt`）**，"
+            "貼上送出即可體驗 `Nano Banana 3` 直接讀懂純文字 ASCII 與祝福語並文轉圖的威力。\n\n"
         )
         f.write(
             "成品完全由你自由決定保存或分享方式（不強制貼回本 Issue）；"

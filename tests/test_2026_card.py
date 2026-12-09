@@ -265,6 +265,14 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
                 self.assertTrue(png_path.exists())
                 with Image.open(png_path) as img:
                     self.assertEqual(img.size, (c["imageWidth"], c["imageHeight"]))
+                txt_path = docs_cards / c["receiver"] / "card.txt"
+                gift_txt_path = gifts / c["receiver"] / "card.txt"
+                self.assertTrue(txt_path.exists())
+                self.assertTrue(gift_txt_path.exists())
+                self.assertEqual(c["asciiTextPath"], f"cards/{c['receiver']}/card.txt")
+                plain_txt = txt_path.read_text(encoding="utf-8")
+                self.assertNotIn("\x1b", plain_txt)
+                self.assertGreater(len(plain_txt.strip()), 0)
                 self.assertIn(c["codeFile"], c["sourceCodeUrl"])
 
             self.assertEqual(by_sender["alice"]["status"], "Success")
@@ -280,6 +288,7 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             self.assertIn("workshop.html", issue_text)
             self.assertIn("Nano Banana 3", issue_text)
             self.assertIn("不強制", issue_text)
+            self.assertIn("文轉圖", issue_text)
 
     def test_2026_workshop_pages_and_links_exist(self) -> None:
         workshop_html = (REPO_ROOT / "docs" / "2026" / "workshop.html").read_text(encoding="utf-8")
@@ -288,12 +297,17 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
         script_js = (REPO_ROOT / "docs" / "2026" / "script.js").read_text(encoding="utf-8")
 
         for content in (workshop_html, workshop_js, index_html):
-            self.assertIn("vertex-ai/studio", content)
+            self.assertIn("agent-platform/studio", content)
         for content in (workshop_html, workshop_js):
             self.assertIn("gemini-nano-banana-3", content)
+        self.assertIn("ws-ascii", workshop_html)
+        self.assertIn("card.txt", workshop_js)
+        self.assertIn("文轉圖", workshop_js)
         self.assertIn("workshop.html", index_html)
         self.assertIn("workshop.html", script_js)
-        self.assertIn("Vertex AI Studio", script_js)
+        self.assertIn("Gemini Platform Studio", script_js)
+        self.assertIn("card.txt", script_js)
+        self.assertIn("文轉圖", script_js)
 
 
 if __name__ == "__main__":
