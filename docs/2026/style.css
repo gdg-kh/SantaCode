@@ -2057,13 +2057,29 @@
   }
 
   @media (max-width: 640px) {
+    body.has-parallax-stage .parallax-scene[data-scene='1'] {
+      transform: translateX(8%);
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='2'] {
+      transform: translateX(22%);
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='3'] {
+      transform: translateX(-20%);
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='4'] {
+      transform: translateX(-10%);
+    }
+
     body.has-parallax-stage .hero {
-      padding: 0 1rem 3rem;
+      padding: 0 1rem 3.5rem;
     }
 
     body.has-parallax-stage .hero-cover {
-      min-height: 76dvh;
-      padding-top: 7.25rem;
+      min-height: 78dvh;
+      padding-top: 6.5rem;
     }
 
     body.has-parallax-stage .hero-cover-copy {
@@ -2071,28 +2087,31 @@
     }
 
     body.has-parallax-stage .hero-cover-copy::before {
-      inset: -1rem -1rem -1.75rem;
+      inset: -0.75rem -0.75rem -1.25rem;
     }
 
     body.has-parallax-stage .section-band,
-    body.has-parallax-stage .section-band-surface,
+    body.has-parallax-stage .section-band-surface {
+      padding: 20dvh 1rem 8dvh;
+    }
+
     body.has-parallax-stage #live-agenda {
-      padding: 3rem 1rem 4rem;
+      padding: 18dvh 1rem 22dvh;
     }
 
     body.has-parallax-stage .tree-stage,
     body.has-parallax-stage .section-band .section-inner {
-      background-color: rgba(7, 22, 18, 0.74);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background-color: rgba(7, 22, 18, 0.58);
+      backdrop-filter: blur(7px) saturate(1.14);
+      -webkit-backdrop-filter: blur(7px) saturate(1.14);
     }
 
     body.has-parallax-stage .section-band-surface .section-inner {
-      background-color: rgba(11, 27, 22, 0.74);
+      background-color: rgba(11, 27, 22, 0.58);
     }
 
     body.has-parallax-stage .layer-near {
-      opacity: 0.72;
+      opacity: 0.78;
     }
   }
 
