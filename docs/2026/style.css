@@ -940,18 +940,18 @@
     align-items: start;
   }
 
-  .steps-list li {
+  .steps-list > li {
     display: grid;
     grid-template-columns: 2.1rem minmax(0, 1fr);
     gap: 0.9rem;
     padding-block: 1.15rem;
   }
 
-  .steps-list li:first-child {
+  .steps-list > li:first-child {
     padding-top: 0;
   }
 
-  .steps-list li:not(:last-child) {
+  .steps-list > li:not(:last-child) {
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -976,6 +976,23 @@
     font-size: var(--text-body);
     color: var(--text-muted);
     max-width: 58ch;
+  }
+
+  .step-bullets {
+    margin-top: 0.45rem;
+    padding-left: 1.15rem;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.55;
+    max-width: 56ch;
+  }
+
+  .step-bullets li::marker {
+    color: var(--gold);
   }
 
   .starter-panel {
@@ -1397,7 +1414,8 @@
   }
 
   .form-field input,
-  .form-field select {
+  .form-field select,
+  .form-field textarea {
     width: 100%;
     min-block-size: 40px;
     padding: 0.45rem 0.75rem;
@@ -1412,8 +1430,19 @@
     font-family: var(--font-mono);
   }
 
+  .form-field textarea {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    min-block-size: 168px;
+    resize: vertical;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
   .form-field input:hover,
-  .form-field select:hover {
+  .form-field select:hover,
+  .form-field textarea:hover {
     border-color: var(--text-muted);
   }
 

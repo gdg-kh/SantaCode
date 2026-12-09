@@ -164,7 +164,7 @@ const TRANSLATIONS = {
     btn_fork_now: '直接 Fork 專案 ↗',
     agenda_title: '12/25 現場活動流程與 Nano Banana 3 工作坊',
     agenda_desc:
-      '當天除了交換與分享彼此的 JS/TS 賀卡程式，也會發放每人 $5 美元 GCP 限時抵免額，帶大家在瀏覽器透過 Vertex AI Studio（<code>gemini-nano-banana-3</code>）把收到的文字賀卡美化成圖片賀卡；成品完全由你自由保存或分享，不強制回貼開獎 Issue。',
+      '當天除了交換與分享彼此的 JS/TS 賀卡程式，也會發放每人 $5 美元 GCP 限時抵免額，帶大家免下載、免上傳圖片，只需複製純文字直接貼進 Gemini Platform → Studio（<code>gemini-nano-banana-3</code>）體驗文轉圖的威力；成品完全由你自由保存或分享，不強制回貼開獎 Issue。',
     agenda_s1_num: '階段 1',
     agenda_s1_title: '交換程式碼',
     agenda_s1_desc: '雲端沙盒自動配對執行，約 30 秒完成開獎並產生 ASCII PNG 與文字輸出。',
@@ -176,24 +176,24 @@ const TRANSLATIONS = {
     agenda_s3_desc: '無痕視窗登入個人 Gmail 領取限時抵免額，建立專案並啟用 Vertex AI API。',
     agenda_s4_num: '階段 4',
     agenda_s4_title: 'Nano Banana 3 工作坊',
-    agenda_s4_desc: '純瀏覽器操作 Vertex AI Studio，把收到的文字／ASCII 賀卡轉繪為視覺賀卡。',
+    agenda_s4_desc: '免上傳圖片！在瀏覽器複製抽到的純文字 ASCII 與祝福語貼進 Studio，直接文轉圖體驗 <code>Nano Banana 3</code> 威力。',
     agenda_s5_num: '階段 5',
     agenda_s5_title: '活動結束',
     agenda_s5_desc: '自由交流、大合照。美化圖片可自行珍藏、公開分享，或自由決定是否貼回開獎 Issue。',
     agenda_cta_workshop: '開啟 Nano Banana 3 工作坊手冊 →',
-    agenda_cta_studio: '前往 Vertex AI Studio ↗',
+    agenda_cta_studio: '前往 Gemini Platform Studio ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
     footer_link_register: '現場活動報名 ↗',
     footer_link_2025: '2025 交換回顧',
     footer_link_workshop: 'Nano Banana 3 工作坊',
     modal_open_png: '開啟原尺寸 PNG ↗',
     modal_download_png: '下載賀卡 PNG',
-    modal_copy_prompt: '複製 Nano Banana 3 提示詞',
+    modal_copy_prompt: '複製 Nano Banana 3 文轉圖提示詞',
     modal_open_workshop: '前往工作坊美化 ↗',
     modal_open_code: '查看原作者程式碼 ↗',
     modal_open_repo: '禮物資料夾 ↗',
     modal_close_label: '關閉視窗',
-    modal_prompt_copied: '已複製 Nano Banana 3 提示詞，可貼進 Vertex AI Studio 使用',
+    modal_prompt_copied: '已複製純文字文轉圖提示詞（含 ASCII 賀卡），免上傳圖片可直接貼進 Studio 使用',
     modal_prompt_copy_fail: '無法自動複製提示詞，請點擊「前往工作坊美化」複製範本',
   },
   en: {
@@ -262,7 +262,7 @@ const TRANSLATIONS = {
     btn_fork_now: 'Fork repository ↗',
     agenda_title: 'Dec 25 Live Agenda & Nano Banana 3 Workshop',
     agenda_desc:
-      'After exchanging cards and sharing JS/TS code on stage, each attendee receives a $5 USD limited-time GCP credit to transform their ASCII text card into illustrated artwork via Vertex AI Studio (<code>gemini-nano-banana-3</code>) in the browser. Sharing results back to the reveal Issue is strictly optional.',
+      'After exchanging cards and sharing JS/TS code on stage, each attendee receives a $5 USD limited-time GCP credit. Simply copy your plain-text ASCII card—no image upload needed—and let Nano Banana 3 (<code>gemini-nano-banana-3</code>) in Gemini Platform Studio turn text directly into holiday artwork. Sharing results back to the reveal Issue is strictly optional.',
     agenda_s1_num: 'Stage 1',
     agenda_s1_title: 'Code Exchange',
     agenda_s1_desc: 'Cloud sandbox runs every script and renders personalized ASCII PNG cards in ~30 seconds.',
@@ -274,24 +274,24 @@ const TRANSLATIONS = {
     agenda_s3_desc: 'Claim the event voucher in an Incognito personal Gmail window and enable Vertex AI API.',
     agenda_s4_num: 'Stage 4',
     agenda_s4_title: 'Nano Banana 3 Workshop',
-    agenda_s4_desc: 'Browser-only Vertex AI Studio workflow to beautify your exchanged ASCII text card.',
+    agenda_s4_desc: 'No image upload needed—copy plain ASCII & greetings into Studio for direct text-to-image generation.',
     agenda_s5_num: 'Stage 5',
     agenda_s5_title: 'Event Wrap-up',
     agenda_s5_desc: 'Networking and group photo. Keep your artwork privately or share it wherever you prefer.',
     agenda_cta_workshop: 'Open Nano Banana 3 Workshop Guide →',
-    agenda_cta_studio: 'Open Vertex AI Studio ↗',
+    agenda_cta_studio: 'Open Gemini Platform Studio ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
     footer_link_register: 'RSVP for Live Event ↗',
     footer_link_2025: '2025 Archive',
     footer_link_workshop: 'Nano Banana 3 Workshop',
     modal_open_png: 'Open full-size PNG ↗',
     modal_download_png: 'Download PNG',
-    modal_copy_prompt: 'Copy Nano Banana 3 Prompt',
+    modal_copy_prompt: 'Copy Text-to-Image Prompt',
     modal_open_workshop: 'Open Workshop ↗',
     modal_open_code: 'View author source code ↗',
     modal_open_repo: 'Gift folder ↗',
     modal_close_label: 'Close dialog',
-    modal_prompt_copied: 'Nano Banana 3 prompt copied—paste it into Vertex AI Studio.',
+    modal_prompt_copied: 'Text-to-image prompt (with ASCII card) copied—paste directly into Studio without uploading an image.',
     modal_prompt_copy_fail: 'Unable to copy automatically; click Open Workshop instead.',
   },
   ja: {
@@ -360,7 +360,7 @@ const TRANSLATIONS = {
     btn_fork_now: 'リポジトリを Fork ↗',
     agenda_title: '12/25 当日進行 & Nano Banana 3 ワークショップ',
     agenda_desc:
-      'コード交換と作品紹介の後、$5 USD の期間限定 GCP クレジットを配布し、ブラウザ上の Vertex AI Studio（<code>gemini-nano-banana-3</code>）で受け取った ASCII カードをイラスト化します。完成画像の Issue 投稿は任意です。',
+      'コード交換と作品紹介の後、$5 USD の期間限定 GCP クレジットを配布します。画像のアップロードは不要で、ASCII カードのテキストをコピーしてブラウザ上の Gemini Platform Studio（<code>gemini-nano-banana-3</code>）に貼り付けるだけで text-to-image の威力を体験できます。完成画像の Issue 投稿は任意です。',
     agenda_s1_num: 'Stage 1',
     agenda_s1_title: 'コード交換',
     agenda_s1_desc: 'クラウドサンドボックスが全員のコードを実行し、約 30 秒で PNG カードを生成します。',
@@ -372,24 +372,24 @@ const TRANSLATIONS = {
     agenda_s3_desc: 'シークレットウィンドウの個人 Gmail でクレジットを取得し、Vertex AI API を有効化します。',
     agenda_s4_num: 'Stage 4',
     agenda_s4_title: 'Nano Banana 3 ワークショップ',
-    agenda_s4_desc: 'ブラウザのみで Vertex AI Studio を操作し、テキストカードを画像化します。',
+    agenda_s4_desc: '画像アップロード不要！受け取った ASCII テキストをコピーして Studio に貼り付けるだけで直接画像化します。',
     agenda_s5_num: 'Stage 5',
     agenda_s5_title: '閉会・交流',
     agenda_s5_desc: '自由交流と集合写真。生成画像の保存・共有方法は参加者の自由です。',
     agenda_cta_workshop: 'Nano Banana 3 ワークショップ手順へ →',
-    agenda_cta_studio: 'Vertex AI Studio を開く ↗',
+    agenda_cta_studio: 'Gemini Platform Studio を開く ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
     footer_link_register: '会場参加登録 ↗',
     footer_link_2025: '2025 アーカイブ',
     footer_link_workshop: 'Nano Banana 3 ワークショップ',
     modal_open_png: '原寸 PNG を開く ↗',
     modal_download_png: 'PNG をダウンロード',
-    modal_copy_prompt: 'Nano Banana 3 プロンプトをコピー',
+    modal_copy_prompt: 'テキスト画像化プロンプトをコピー',
     modal_open_workshop: 'ワークショップで美化 ↗',
     modal_open_code: '作者のソースコードを見る ↗',
     modal_open_repo: 'ギフトフォルダ ↗',
     modal_close_label: 'ダイアログを閉じる',
-    modal_prompt_copied: 'プロンプトをコピーしました。Vertex AI Studio に貼り付けて使えます。',
+    modal_prompt_copied: 'ASCII カード付きテキスト画像化プロンプトをコピーしました。画像アップロード不要で Studio に貼り付けて使えます。',
     modal_prompt_copy_fail: 'コピーに失敗しました。「ワークショップで美化」からコピーしてください。',
   },
 };
@@ -925,37 +925,91 @@ async function closeTopLayer(modal) {
 
 let lastTriggerElement = null;
 let activeModalCard = null;
+let activeModalAsciiText = '';
+let activeModalAsciiPromise = null;
+const asciiTextCache = new Map();
 
-function buildCardNanoBananaPrompt(card, lang) {
+function trimAsciiForPrompt(text, maxChars = 24000) {
+  const normalized = String(text || '').replace(/\r\n/g, '\n').replace(/\n+$/g, '');
+  if (!normalized) return '';
+  if (normalized.length <= maxChars) return normalized;
+  return `${normalized.slice(0, maxChars)}\n... [ASCII canvas truncated for prompt length]`;
+}
+
+async function fetchCardPlainAscii(card) {
+  if (!card) return '';
+  const path = card.asciiTextPath || (card.receiver ? `cards/${card.receiver}/card.txt` : '');
+  if (!path) return '';
+  const cacheKey = `${card.receiver || ''}:${path}`;
+  if (asciiTextCache.has(cacheKey)) {
+    return asciiTextCache.get(cacheKey) || '';
+  }
+  try {
+    const res = await fetch(`./${path}`, { cache: 'no-store' });
+    if (!res.ok) return '';
+    const raw = await res.text();
+    const cleaned = trimAsciiForPrompt(raw);
+    if (cleaned) {
+      asciiTextCache.set(cacheKey, cleaned);
+    }
+    return cleaned;
+  } catch {
+    return '';
+  }
+}
+
+function buildCardNanoBananaPrompt(card, asciiText, lang) {
   const title = card.title || 'SantaCode 2026 Card';
   const msg = card.toMessage || `Merry Christmas @${card.receiver}!`;
+  const theme = card.theme || 'midnight';
+  const plainAscii = trimAsciiForPrompt(asciiText);
+
   if (lang === 'en') {
-    return [
-      `Use the uploaded SantaCode ASCII card PNG as the composition, subject, and color reference, and redraw it as a refined 3D paper-cut storybook holiday illustration card.`,
+    const lines = [
+      `Create a refined 3D paper-cut storybook holiday illustration card directly from this plain-text developer Christmas card (text-to-image, no reference image needed).`,
       `Requirements:`,
-      `1. Preserve the main visual elements and color mood from the reference image.`,
+      `1. Interpret the ASCII scene structure, motifs, and overall ${theme}-toned festive atmosphere directly from the text below into rich depth and warm layered lighting.`,
       `2. Render crisp, legible typography in clean margin space: title "${title}" and greeting "${msg}".`,
       `3. Add a subtle metallic-gold corner signature: "SantaCode 2026 · From @${card.sender} to @${card.receiver}".`,
-      `4. Keep lighting warm and layered, with zero text overlap.`,
-    ].join('\n');
+      `4. Keep typography well-spaced with zero text overlap or clipping.`,
+    ];
+    if (plainAscii) {
+      lines.push('', '[Plain-Text ASCII Art Card]:', plainAscii);
+    } else {
+      lines.push('', `[Optional]: Paste card.txt from @${card.sender}'s gift folder here if you want ASCII motifs matched closely.`);
+    }
+    return lines.join('\n');
   }
   if (lang === 'ja') {
-    return [
-      `アップロードした SantaCode の ASCII クリスマスカードを構図・モチーフ・配色の基準として参照し、立体切り絵絵本スタイルの精緻なクリスマスカードイラストへリメイクしてください。`,
+    const lines = [
+      `以下の開発者クリスマスカードのテキスト情報（ASCII アートおよびメッセージ）だけを読み取り、立体切り絵絵本スタイルの高精細なクリスマスカードイラストをテキストから直接生成してください（画像アップロード不要）。`,
       `要件：`,
-      `1. 元画像の中心モチーフと色彩バランスを忠実に保つこと。`,
+      `1. 下の ASCII アートが表現する情景・モチーフと「${theme}」基調の夜空・温かな光影を立体感豊かに描くこと。`,
       `2. 余白部分に読みやすく崩れのない文字で、タイトル「${title}」とメッセージ「${msg}」を描画すること。`,
       `3. 隅に金箔風の小さな署名「SantaCode 2026 · From @${card.sender} to @${card.receiver}」を入れること。`,
-    ].join('\n');
+    ];
+    if (plainAscii) {
+      lines.push('', '【ASCII テキストカード原文】：', plainAscii);
+    } else {
+      lines.push('', `【任意】：ギフトフォルダ内の card.txt をここに貼り付けると図柄をより忠実に再現できます。`);
+    }
+    return lines.join('\n');
   }
-  return [
-    `請參考我上傳的這張 SantaCode ASCII 聖誕賀卡的構圖、主題物件與色彩氛圍，將它重新繪製成一張精緻的「立體紙雕繪本風格」聖誕節插畫賀卡。`,
+
+  const lines = [
+    `請直接解讀以下這位工程師寫程式產出的純文字聖誕賀卡內容（文轉圖，免上傳任何圖片），將其中的畫面意象與祝福文字轉繪成一張精緻的「立體紙雕繪本風格」高畫質聖誕節插畫賀卡。`,
     `要求：`,
-    `1. 保留原圖的核心視覺元素與整體配色基調。`,
+    `1. 根據下方 ASCII 字元畫描繪的構圖與物件，搭配「${theme}」節慶夜色氛圍，呈現豐富層次與溫暖光影。`,
     `2. 在賀卡適當留白處，使用筆畫正確且清晰的繁體中文印上標題「${title}」與祝福文字「${msg}」。`,
     `3. 角落以質感燙金小字標註「SantaCode 2026 · From @${card.sender} to @${card.receiver}」。`,
-    `4. 整體光影溫暖、細節清晰，文字不可重疊或被圖案遮擋。`,
-  ].join('\n');
+    `4. 文字排版乾淨、清晰可讀，不可重疊或被圖案遮擋。`,
+  ];
+  if (plainAscii) {
+    lines.push('', '【純文字 ASCII 賀卡原文】：', plainAscii);
+  } else {
+    lines.push('', `（選填補充：若要讓畫面貼近原始字元畫，可再從禮物資料夾複製 card.txt 貼在此處）`);
+  }
+  return lines.join('\n');
 }
 
 function openCardModal(card, triggerEl) {
@@ -974,6 +1028,13 @@ function openCardModal(card, triggerEl) {
 
   lastTriggerElement = triggerEl || document.activeElement;
   activeModalCard = card;
+  activeModalAsciiText = '';
+  activeModalAsciiPromise = fetchCardPlainAscii(card).then((txt) => {
+    if (activeModalCard === card) {
+      activeModalAsciiText = txt;
+    }
+    return txt;
+  });
   modal.removeAttribute('data-closing');
 
   const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
@@ -1120,7 +1181,8 @@ function initDialogControls() {
     copyPromptBtn.addEventListener('click', async () => {
       if (!activeModalCard) return;
       const t = TRANSLATIONS[currentLang];
-      const prompt = buildCardNanoBananaPrompt(activeModalCard, currentLang);
+      const asciiText = activeModalAsciiPromise ? await activeModalAsciiPromise : activeModalAsciiText;
+      const prompt = buildCardNanoBananaPrompt(activeModalCard, asciiText, currentLang);
       try {
         await navigator.clipboard.writeText(prompt);
         copyStatusEl.textContent = t.modal_prompt_copied;

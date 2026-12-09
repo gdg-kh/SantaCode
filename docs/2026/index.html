@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="GDG Kaohsiung SantaCode 2026：寫一支 JavaScript / TypeScript 程式 (card.js) 印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25 (五) 19:00 現場開獎交換、分享程式碼，並以 $5 美元 GCP 限時抵免額於 Vertex AI Studio（Nano Banana 3）美化文字賀卡。"
+      content="GDG Kaohsiung SantaCode 2026：寫一支 JavaScript / TypeScript 程式 (card.js) 印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25 (五) 19:00 現場開獎交換、分享程式碼，並以 $5 美元 GCP 限時抵免額於 Gemini Platform Studio（Nano Banana 3）免傳圖直接文轉圖美化文字賀卡。"
     />
     <meta name="author" content="GDG Kaohsiung" />
 
@@ -383,7 +383,7 @@ console.log(`To @${to}`);</code></pre>
         <div class="section-inner">
           <h2 data-i18n="agenda_title">12/25 現場活動流程與 Nano Banana 3 工作坊</h2>
           <p class="section-lead" data-i18n="agenda_desc">
-            當天除了交換與分享彼此的 JS/TS 賀卡程式，也會發放每人 $5 美元 GCP 限時抵免額，帶大家在瀏覽器透過 Vertex AI Studio（<code>gemini-nano-banana-3</code>）把收到的文字賀卡美化成圖片賀卡；成品完全由你自由保存或分享，不強制回貼開獎 Issue。
+            當天除了交換與分享彼此的 JS/TS 賀卡程式，也會發放每人 $5 美元 GCP 限時抵免額，帶大家免下載、免上傳圖片，只需複製純文字直接貼進 Gemini Platform → Studio（<code>gemini-nano-banana-3</code>）體驗文轉圖的威力；成品完全由你自由保存或分享，不強制回貼開獎 Issue。
           </p>
 
           <ol class="rundown-grid" role="list">
@@ -405,7 +405,7 @@ console.log(`To @${to}`);</code></pre>
             <li class="rundown-card">
               <span class="rundown-step-num" data-i18n="agenda_s4_num">階段 4</span>
               <h3 data-i18n="agenda_s4_title">Nano Banana 3 工作坊</h3>
-              <p data-i18n="agenda_s4_desc">純瀏覽器操作 Vertex AI Studio，把收到的文字／ASCII 賀卡轉繪為視覺賀卡。</p>
+              <p data-i18n="agenda_s4_desc">免上傳圖片！在瀏覽器複製抽到的純文字 ASCII 與祝福語貼進 Studio，直接文轉圖體驗 <code>Nano Banana 3</code> 威力。</p>
             </li>
             <li class="rundown-card">
               <span class="rundown-step-num" data-i18n="agenda_s5_num">階段 5</span>
@@ -420,12 +420,12 @@ console.log(`To @${to}`);</code></pre>
             </a>
             <a
               class="btn-secondary"
-              href="https://console.cloud.google.com/vertex-ai/studio/multimodal"
+              href="https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&amp;region=global"
               target="_blank"
               rel="noopener"
               data-i18n="agenda_cta_studio"
             >
-              前往 Vertex AI Studio ↗
+              前往 Gemini Platform Studio ↗
             </a>
           </div>
         </div>
@@ -477,7 +477,7 @@ console.log(`To @${to}`);</code></pre>
               下載賀卡 PNG
             </a>
             <button id="modal-copy-prompt-btn" class="btn-secondary" type="button" data-i18n="modal_copy_prompt">
-              複製 Nano Banana 3 提示詞
+              複製 Nano Banana 3 文轉圖提示詞
             </button>
             <a id="modal-workshop-link" href="./workshop.html" data-i18n="modal_open_workshop">
               前往工作坊美化 ↗

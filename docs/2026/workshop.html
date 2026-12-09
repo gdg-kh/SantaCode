@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="GDG Kaohsiung SantaCode 2026 現場工作坊手冊：領取 $5 美元 GCP 限時抵免額，全程在瀏覽器開啟 Vertex AI Studio 使用 Nano Banana 3 將抽到的文字／ASCII 聖誕賀卡美化成圖片賀卡。"
+      content="GDG Kaohsiung SantaCode 2026 現場工作坊手冊：領取 $5 美元 GCP 限時抵免額，免下載與免上傳圖片，只需複製抽到的純文字賀卡貼進 Gemini Platform Studio（Nano Banana 3）即可直接文轉圖。"
     />
     <meta name="author" content="GDG Kaohsiung" />
 
@@ -29,34 +29,26 @@
         <a class="workshop-back-link" href="./index.html" data-i18n="ws_back_home">← 返回 SantaCode 2026 首頁與畫廊</a>
         <h1>Nano Banana 3 <span class="year-accent" data-i18n="ws_hero_accent">賀卡美化工作坊</span></h1>
         <p class="hero-subtitle" data-i18n="ws_hero_subtitle">
-          領取現場 $5 美元 Google Cloud 限時抵免額，全程於瀏覽器透過 Vertex AI Studio（<code>gemini-nano-banana-3</code>）將交換得到的 ASCII 文字賀卡重繪為高畫質圖片賀卡，成品完全由你自由保存或分享。
+          領取現場 $5 美元 Google Cloud 限時抵免額，免下載、免上傳任何圖片，只要複製交換得到的純文字 ASCII 與祝福語，就能直接在瀏覽器透過 Gemini Platform Studio（<code>gemini-nano-banana-3</code>）文轉圖生成高畫質聖誕賀卡，親自體驗它的威力！
         </p>
 
         <div class="hero-cta-row">
           <a
             class="btn-primary"
-            href="https://console.cloud.google.com/vertex-ai/studio/multimodal"
+            href="https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&amp;region=global"
             target="_blank"
             rel="noopener"
             data-i18n="ws_cta_studio"
           >
-            開啟 Vertex AI Studio (Multimodal) ↗
+            開啟 Gemini Platform Studio (Nano Banana 3) ↗
           </a>
           <a class="btn-secondary" href="./index.html#card-gallery" data-i18n="ws_cta_gallery">
             返回 2026 賀卡畫廊
           </a>
-          <a
-            href="https://console.cloud.google.com/vertex-ai/studio/media"
-            target="_blank"
-            rel="noopener"
-            data-i18n="ws_cta_media"
-          >
-            Media Studio 入口 ↗
-          </a>
         </div>
 
         <p class="hero-meta-line" data-i18n="ws_hero_meta">
-          100% 瀏覽器操作（免安裝程式與指令列工具） · 1K 約 $0.0336 美元／張 · 2K 約 $0.0504 美元／張
+          100% 瀏覽器操作（免安裝、免上傳圖片） · 複製文字直接文轉圖 · 1K 約 $0.0336 美元／張 · 2K 約 $0.0504 美元／張
         </p>
       </div>
     </header>
@@ -67,7 +59,7 @@
         <div class="section-inner">
           <h2 data-i18n="ws_rundown_title">12/25 現場五階段流程</h2>
           <p class="section-lead" data-i18n="ws_rundown_desc">
-            從開獎交換程式碼開始，到使用 $5 美元雲端抵免額把文字賀卡轉繪成專屬視覺賀卡；所有成品均由會眾自由保存或分享，不強制貼回開獎 Issue。
+            從開獎交換程式碼開始，到使用 $5 美元雲端抵免額複製文字直接文轉圖成專屬視覺賀卡；所有成品均由會眾自由保存或分享，不強制貼回開獎 Issue。
           </p>
 
           <ol class="rundown-grid" role="list">
@@ -89,7 +81,7 @@
             <li class="rundown-card">
               <span class="rundown-step-num" data-i18n="ws_stage4_num">階段 4</span>
               <h3 data-i18n="ws_stage4_title">Nano Banana 3 工作坊</h3>
-              <p data-i18n="ws_stage4_desc">在瀏覽器開啟 Vertex AI Studio，利用 <code>gemini-nano-banana-3</code> 把拿到的文字賀卡美化成圖片賀卡。</p>
+              <p data-i18n="ws_stage4_desc">免上傳圖片！在瀏覽器開啟 Gemini Platform Studio，只需複製抽到的文字賀卡貼給 <code>gemini-nano-banana-3</code> 直接文轉圖。</p>
             </li>
             <li class="rundown-card">
               <span class="rundown-step-num" data-i18n="ws_stage5_num">階段 5</span>
@@ -105,7 +97,7 @@
         <div class="section-inner">
           <h2 data-i18n="ws_steps_title">瀏覽器實作四步驟</h2>
           <p class="section-lead" data-i18n="ws_steps_desc">
-            依照下列四個步驟操作即可在 20 至 30 分鐘內完成開通、生圖與局部微調；下方附有 Vertex AI Studio 右側參數對照表。
+            照下方 4 步驟即可完成開通並體驗純文字文轉圖；右側為 Studio 設定速查表。
           </p>
 
           <div class="howto-grid">
@@ -113,37 +105,45 @@
               <li>
                 <div class="step-index">1</div>
                 <div class="step-content">
-                  <h3 data-i18n="ws_s1_title">領取 $5 美元 GCP 限時抵免額、建立專案並啟用 API</h3>
-                  <p data-i18n="ws_s1_desc">
-                    開啟瀏覽器無痕視窗（Incognito Window）並登入個人 Gmail，開啟現場活動專屬領取連結（請勿點選需綁定信用卡的 $300 免費試用）。首次進入主控台若出現條款視窗請點 <strong>Agree and Continue</strong>；接著點左上角專案下拉選單 → <strong>New Project</strong>，建立名為 <code>santacode-2026</code> 的新專案並在 <strong>Billing account</strong> 欄位選取剛領取的 $5 試用帳單（建議老手也新建專案，避免誤扣個人信用卡帳單）。切換至該專案後至 <strong>Billing → Credits</strong> 確認額度，再搜尋 <strong>Vertex AI</strong> 點擊 <strong>Enable All Recommended APIs</strong>。
-                  </p>
+                  <h3 data-i18n="ws_s1_title">領 $5 抵免額、建專案並啟用 API</h3>
+                  <ul class="step-bullets" data-i18n="ws_s1_desc">
+                    <li>開瀏覽器<strong>無痕視窗</strong>登入個人 Gmail，開啟活動領券連結（<strong>勿點</strong>須綁卡的 $300 免費試用）。</li>
+                    <li>首次進主控台點 <strong>Agree and Continue</strong>；開 <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">新增專案 ↗</a> 建立 <code>santacode-2026</code>（父項資源維持 <code>無組織</code>；老手亦建議新建隔離帳務）。</li>
+                    <li>切至新專案，到左側<strong>帳單 → 抵免額</strong>確認已綁定 $5 試用帳單。</li>
+                    <li>搜尋 <code>aiplatform.googleapis.com</code> 啟用 <strong>Agent Platform API</strong>（或進 Studio 直接按<strong>啟用 API</strong>）。</li>
+                  </ul>
                 </div>
               </li>
               <li>
                 <div class="step-index">2</div>
                 <div class="step-content">
-                  <h3 data-i18n="ws_s2_title">取得你抽到的文字／ASCII 賀卡素材</h3>
-                  <p data-i18n="ws_s2_desc">
-                    回到 <a href="./index.html#card-gallery">2026 賀卡畫廊</a> 或開獎 Issue 點開你抽到的禮物：點選「下載賀卡 PNG」保存 <code>card.png</code> 作為構圖參考圖，或點「禮物資料夾」開啟 <code>from_&lt;原作者&gt;_output.txt</code> 複製純文字賀卡內容。
-                  </p>
+                  <h3 data-i18n="ws_s2_title">複製抽到的純文字賀卡（免傳圖）</h3>
+                  <ul class="step-bullets" data-i18n="ws_s2_desc">
+                    <li>至 <a href="./index.html#card-gallery">2026 賀卡畫廊</a> 點開你的卡片，直接按「<strong>複製 Nano Banana 3 文轉圖提示詞</strong>」（自動含 <code>card.txt</code> 與祝福語）。</li>
+                    <li>想換畫風可點「<strong>前往工作坊美化</strong>」自動帶入下方產生器，或開禮物資料夾複製 <code>card.txt</code>。</li>
+                  </ul>
                 </div>
               </li>
               <li>
                 <div class="step-index">3</div>
                 <div class="step-content">
-                  <h3 data-i18n="ws_s3_title">開啟 Vertex AI Studio 並對齊參數</h3>
-                  <p data-i18n="ws_s3_desc">
-                    前往 <a href="https://console.cloud.google.com/vertex-ai/studio/multimodal" target="_blank" rel="noopener">Vertex AI Studio (Multimodal) ↗</a> 點選 <strong>Create prompt / Freeform</strong>（若介面將生圖分類於 Media Studio，亦可改用 <a href="https://console.cloud.google.com/vertex-ai/studio/media" target="_blank" rel="noopener">Media Studio ↗</a>）。依照右側對照表設定模型與輸出模態後，即可點輸入框 <code>+</code> 上傳圖片並貼上提示詞。
-                  </p>
+                  <h3 data-i18n="ws_s3_title">進 Gemini Platform Studio 貼上文字</h3>
+                  <ul class="step-bullets" data-i18n="ws_s3_desc">
+                    <li>開啟 <a href="https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&amp;region=global" target="_blank" rel="noopener">Gemini Platform → Studio ↗</a>（舊版 Vertex AI / Media Studio 網址會自動導向）。</li>
+                    <li>依右側對照表確認：<code>Nano Banana 3</code>、<code>圖像和文字</code>、<code>4:3</code>、<code>1K</code>、<code>PNG</code>。</li>
+                    <li><strong>不用點左下 <code>+</code> 上傳圖片</strong>，直接把提示詞貼進「請描述您想要的圖像...」。</li>
+                  </ul>
                 </div>
               </li>
               <li>
                 <div class="step-index">4</div>
                 <div class="step-content">
-                  <h3 data-i18n="ws_s4_title">多輪微調與自由保存成果</h3>
-                  <p data-i18n="ws_s4_desc">
-                    點 <strong>Submit / Run (▶)</strong> 生成第一版後，可在同一對話串接續輸入文字微調顏色、字體或新增元素，最後切換為 <code>2K</code> 下載 PNG 成品。成品完全由你自由決定如何保存或分享（不強制貼回開獎 Issue）。
-                  </p>
+                  <h3 data-i18n="ws_s4_title">文轉圖生成、微調與自由保存</h3>
+                  <ul class="step-bullets" data-i18n="ws_s4_desc">
+                    <li>點右下 <strong><code>↑</code>（提交）</strong>生成 <code>1K</code> 初稿，直接體驗純文字文轉圖效果。</li>
+                    <li>留在同一對話串追問改色、加元素，或將右側<strong>背景</strong>切為 <code>透明</code> 製作貼圖。</li>
+                    <li>滿意後改選 <code>2K</code> 下載 PNG（右上 <code>&lt;&gt;</code> 可看程式碼）；成品自由保存或分享（不強制貼回 Issue）。</li>
+                  </ul>
                 </div>
               </li>
             </ol>
@@ -151,7 +151,7 @@
             <div class="starter-panel">
               <div class="param-table-wrap">
                 <table class="param-table">
-                  <caption data-i18n="ws_param_caption">Vertex AI Studio 關鍵設定對照表</caption>
+                  <caption data-i18n="ws_param_caption">Gemini Platform → Studio 右側「設定」對照表</caption>
                   <thead>
                     <tr>
                       <th scope="col" data-i18n="ws_param_col_item">設定項目</th>
@@ -160,28 +160,28 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td data-i18n="ws_p1_k">工作區入口</td>
-                      <td data-i18n="ws_p1_v"><code>console.cloud.google.com/vertex-ai/studio/multimodal</code>（Create prompt / Freeform；或 <code>/media</code>）</td>
+                      <td data-i18n="ws_p1_k">統一工作區入口</td>
+                      <td data-i18n="ws_p1_v"><code>console.cloud.google.com/agent-platform/studio/multimodal</code>（<code>建構 → 模型</code>；舊 <code>vertex-ai/studio/multimodal</code> 會自動導向此頁）</td>
                     </tr>
                     <tr>
-                      <td data-i18n="ws_p2_k">Region（區域）</td>
-                      <td data-i18n="ws_p2_v"><strong><code>global</code></strong>（預設區域可能未顯示最新模型，務必切為 global）</td>
+                      <td data-i18n="ws_p2_k">模型（Model）</td>
+                      <td data-i18n="ws_p2_v">於<code>圖像</code>分類選 <strong><code>Nano Banana 3</code></strong>（<code>gemini-nano-banana-3</code>；備援：<code>Nano Banana 2.1</code>）</td>
                     </tr>
                     <tr>
-                      <td data-i18n="ws_p3_k">Model（模型）</td>
-                      <td data-i18n="ws_p3_v"><code>gemini-nano-banana-3</code>（備援：<code>gemini-nano-banana-2.1</code> 或 <code>gemini-3-pro-image</code>）</td>
+                      <td data-i18n="ws_p3_k">進階 → 區域</td>
+                      <td data-i18n="ws_p3_v">選取 Nano Banana 3 後自動鎖定為 <strong><code>global (全球)</code></strong>（無須手動切換）</td>
                     </tr>
                     <tr>
-                      <td data-i18n="ws_p4_k">Response Modalities</td>
-                      <td data-i18n="ws_p4_v">必選 <strong><code>Image</code></strong>（或 <code>Text &amp; Image</code>），未勾選將只輸出文字</td>
+                      <td data-i18n="ws_p4_k">輸出設定 → 輸出</td>
+                      <td data-i18n="ws_p4_v">預設即為 <strong><code>圖像和文字</code></strong>（亦可改選純 <code>圖像</code>）</td>
                     </tr>
                     <tr>
-                      <td data-i18n="ws_p5_k">Aspect Ratio</td>
-                      <td data-i18n="ws_p5_v"><code>4:3</code>（對齊 SantaCode 賀卡比例，也可選 <code>16:9</code> 或 <code>1:1</code>）</td>
+                      <td data-i18n="ws_p5_k">顯示比例 / 輸出解析度</td>
+                      <td data-i18n="ws_p5_v">比例選 <code>4:3</code>（或<code>自動</code>）；試作先選 <code>1K</code>（約 $0.0336 美元／張），定稿改 <code>2K</code>（約 $0.0504 美元／張）</td>
                     </tr>
                     <tr>
-                      <td data-i18n="ws_p6_k">Image Size（解析度）</td>
-                      <td data-i18n="ws_p6_v">試作先選 <code>1K</code>（約 $0.0336 美元／張），定稿改 <code>2K</code>（約 $0.0504 美元／張）</td>
+                      <td data-i18n="ws_p6_k">輸出格式 / 背景</td>
+                      <td data-i18n="ws_p6_v">格式選 <code>PNG</code>（或<code>自動</code>）；製作去背貼圖可直接把<strong>背景</strong>切為 <code>透明</code></td>
                     </tr>
                   </tbody>
                 </table>
@@ -241,7 +241,7 @@
         <div class="section-inner">
           <h2 data-i18n="ws_prompts_title">Nano Banana 3 提示詞產生器</h2>
           <p class="section-lead" data-i18n="ws_prompts_desc">
-            在下方填入你抽到的賀卡資訊（或從畫廊卡片彈窗點「前往工作坊美化」自動帶入），系統會即時更新下方三組可一鍵複製的提示詞。
+            在下方填入你抽到的賀卡資訊與 ASCII 純文字（從畫廊點「前往工作坊美化」會自動載入你的 <code>card.txt</code>），即可免上傳圖片直接一鍵複製貼給 Nano Banana 3 文轉圖。
           </p>
 
           <div class="personalizer-card">
@@ -277,6 +277,10 @@
                   maxlength="160"
                 />
               </div>
+              <div class="form-field form-field-wide">
+                <label for="ws-ascii" data-i18n="ws_lbl_ascii">純文字 ASCII 賀卡內容（預設帶入官方範例，從畫廊進入會自動載入你的 card.txt）</label>
+                <textarea id="ws-ascii" rows="10" spellcheck="false"></textarea>
+              </div>
             </div>
           </div>
 
@@ -284,9 +288,9 @@
             <article class="prompt-card">
               <div class="code-figure-head">
                 <div>
-                  <h3 data-i18n="ws_tpl_a_title">範本 A（推薦）：上傳 card.png 重繪為美化賀卡</h3>
+                  <h3 data-i18n="ws_tpl_a_title">範本 A（主線推薦）：複製 ASCII 純文字直接文轉圖（免上傳圖片）</h3>
                   <p class="prompt-card-hint" data-i18n="ws_tpl_a_hint">
-                    先點 Vertex AI Studio 輸入框的 <code>+</code> 上傳抽到的 <code>card.png</code>，再貼上這段提示詞。
+                    免傳圖！已直接內嵌下方純文字 ASCII 與祝福語，複製後直接貼進 Gemini Platform Studio 送出即可文轉圖。
                   </p>
                 </div>
                 <button class="btn-secondary" id="copy-prompt-a" type="button" data-i18n="ws_btn_copy">複製提示詞</button>
@@ -298,9 +302,9 @@
             <article class="prompt-card">
               <div class="code-figure-head">
                 <div>
-                  <h3 data-i18n="ws_tpl_b_title">範本 B：純文字轉圖片（不傳圖，貼入 ASCII 輸出）</h3>
+                  <h3 data-i18n="ws_tpl_b_title">範本 B（純祝福語極簡文轉圖）：不貼 ASCII，由模型自由發想構圖</h3>
                   <p class="prompt-card-hint" data-i18n="ws_tpl_b_hint">
-                    複製禮物資料夾中 <code>from_&lt;原作者&gt;_output.txt</code> 的全文，替換下方標記區塊即可直接轉圖。
+                    若只想測試純文字意境與字體排版威力，直接貼上這段標題與祝福語讓 <code>Nano Banana 3</code> 自由創作。
                   </p>
                 </div>
                 <button class="btn-secondary" id="copy-prompt-b" type="button" data-i18n="ws_btn_copy">複製提示詞</button>
