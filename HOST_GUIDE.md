@@ -1,7 +1,7 @@
 # 🧑‍🏫 SantaCode 2026 主持人實戰手冊（Host Guide）
 
 > 本手冊專為 **GDG Kaohsiung** 活動主持人與維運團隊設計。
-> 涵蓋：**賽前設定（零 API Key、零 GCP 維運）、12/24 23:59 自動截稿、12/25 19:00 現場一鍵開獎流程、故障備案、選配現場 \$5 GCP 彩蛋玩法**，以及 **2027+ 年度網站擴充 SOP**。
+> 涵蓋：**賽前設定（零 API Key、零 GCP 維運）、12/24 23:59 自動截稿、12/25 19:00 五階段現場流程（交換程式碼 → 上台分享 → 發放 \$5 美元 GCP 抵免額 → Vertex AI Studio × Nano Banana 3 純瀏覽器工作坊 → 活動結束）、故障備案**，以及 **2027+ 年度網站擴充 SOP**。
 
 ---
 
@@ -62,15 +62,15 @@
 
 ## 3️⃣ 12/25（五）19:00 現場流程與開獎 SOP
 
-### 建議現場時間表（約 2 小時）
+### 建議現場時間表（五階段流程，19:00–21:30 共 150 分鐘）
 
-| 時間 | 環節 | 主持人重點 |
-| :--- | :--- | :--- |
-| **18:45–19:00** | 報到與暖場 | 投影開好 `https://gdg-kh.github.io/SantaCode/2026/` 與 GitHub Actions 頁面，提醒大家確認已 Watch Issues |
-| **19:00–19:10** | 🎄 **現場按鈕開獎！** | 投影大螢幕倒數 3-2-1，按下 `Gift Exchange 2026` 交換按鈕（約 **30 秒**全數雲端執行並開獎完成！） |
-| **19:10–19:20** | 🎁 開箱時刻 | 打開自動發佈的 **GitHub 開獎 Issue** 與重新整理 **2026 官網畫廊**，大家現場欣賞自己抽到的 PNG 聖誕卡（還能看到卡片上動態印著自己的名字！） |
-| **19:20–20:30** | 💻 **JS/TS 程式與卡牌分享** | 現場參與者輪流上台／投影（每人約 3–5 分鐘），點開畫廊裡的「💻 查看原作者程式碼」，介紹自己怎麼寫（或跟 AI 協作）做出這張 ASCII 賀卡！ |
-| **20:30–21:00** | ☕ 交流 / 合照 / 選配彩蛋 | 自由交流、大合照（若當天有發放 \$5 GCP Credit，可進行下方「附錄 A」選配彩蛋） |
+| 階段 | 時段 | 環節 | 主持人重點 |
+| :--- | :--- | :--- | :--- |
+| **階段 1** | **19:00–19:20** | 🎄 **交換程式碼與開箱** | 投影 `https://gdg-kh.github.io/SantaCode/2026/` 與 GitHub Actions，倒數按下 `Gift Exchange 2026`（約 30 秒完成開獎），打開開獎 Issue 與 2026 官網畫廊開箱收到的 ASCII PNG 賀卡與原始碼。 |
+| **階段 2** | **19:20–20:10** | 💻 **大家上台分享程式碼** | 現場參與者輪流上台／投影（依人數每組約 2–4 分鐘），點開畫廊裡的「查看原作者程式碼」，介紹演算法、ANSI 色彩或 AI 協作心得。 |
+| **階段 3** | **20:10–20:25** | 🎟️ **發放 \$5 美元 GCP 限時抵免額** | 投影活動專屬領券 QR Code／連結，引導會眾用無痕視窗登入個人 Gmail 領取、建立專案確認帳單連結並啟用 Vertex AI API。 |
+| **階段 4** | **20:25–21:10** | 🎨 **Nano Banana 3 工作坊** | 100% 純瀏覽器開啟 [Vertex AI Studio](https://console.cloud.google.com/vertex-ai/studio/multimodal) 與[會眾工作坊手冊](https://gdg-kh.github.io/SantaCode/2026/workshop.html)，使用 `gemini-nano-banana-3` 將拿到的文字／ASCII 賀卡美化成圖片賀卡（成品自由保存或分享，不強制回貼 Issue）。 |
+| **階段 5** | **21:10–21:30** | 📸 **自由交流與活動結束** | 自由交流、提醒限時抵免額使用注意事項、拍攝大合照並結束活動。 |
 
 ### 現場按鈕開獎操作步驟（19:00 倒數用！）
 
@@ -98,18 +98,48 @@
 
 ---
 
-## 5️⃣ 附錄 A（選配現場彩蛋）：若當天發放 6 小時 \$5 GCP Credit
+## 5️⃣ 現場工作坊實戰手冊：\$5 美元 GCP 抵免額 × Vertex AI Studio Nano Banana 3
 
-> 本環節為**完全選配的現場加碼互動**，不影響原本的 `card.js` 投稿與 19:00 開獎主線（就算部分會眾沒帶筆電或帳號卡關也不影響活動進行）。
+> 本工作坊採 **100% 純瀏覽器操作**（免安裝本機軟體開發套件或指令列工具），會眾手冊已內建於 `https://gdg-kh.github.io/SantaCode/2026/workshop.html`，主持人現場投影可用離線單檔教材 [workshop-guide/nanobanana3-tutorial.html](./workshop-guide/nanobanana3-tutorial.html)。
+> **不強制回貼原則**：美化後的賀卡完全由會眾自由保存或分享（可自行珍藏、發社群，或自願貼回開獎 Issue `@原作者` 致謝），不強制貼回開獎 Issue。
 
-若 GDG Kaohsiung 現場有發放每人 **6 小時效期的 \$5 USD GCP 帳單 Credit**，可以在大家 20:30 分享完程式碼後，帶大家玩 20 分鐘「**把抽到的 ASCII 賀卡實體化成 AI 聖誕插畫**」：
+### 5.1 活動前 3–5 天主持人必做驗證清單
+1. 使用**全新個人測試 Google 帳號**實測該批 \$5 美元活動抵免額連結，確認是否免綁信用卡即可建立試用帳單帳戶、有效期限（例如 6 小時／7 天／30 天）及適用範圍涵蓋 Vertex AI。
+2. 實測該 \$5 試用帳單專案在 Vertex AI Studio（`global` 區域）可直接選取並呼叫 **`gemini-nano-banana-3`**。
 
-1. **領取 Credit**：請會眾在自己的 Google 帳號領取 6 小時 \$5 GCP Promo Credit，並綁定到一個 GCP Project。
-2. **純瀏覽器生圖（免寫程式、免裝 CLI）**：
-   - 開啟 Google Cloud Console → **Vertex AI → Vertex AI Studio**（啟用 Vertex AI API）。
-   - 選擇圖片生成（Imagen / Gemini Image），上傳剛剛在 SantaCode 抽到的 **ASCII PNG 卡片**（或直接把對方卡片的主題與祝福寫成 Prompt），生成一張高畫質 AI 聖誕插畫並下載！
-3. **貼回開獎 Issue 蓋大樓**：
-   - 打開剛剛 19:00 產生的 **SantaCode 2026 開獎 Issue**，把 AI 生出來的聖誕圖拖進留言區並 `@原作者` 致謝！
+### 5.2 階段 3：現場帶領領取 \$5 美元抵免額與建立專案（15 分鐘）
+1. 請會眾開啟瀏覽器**無痕視窗（Incognito Window）**並登入**個人 Gmail**（避免公司 Google Workspace 組織原則封鎖或瀏覽器多帳號衝突）。
+2. 掃描活動專屬領取連結（例如 `trygcp.dev/...`），勾選條款點擊領取；**口頭提醒切勿點擊「免費試用 \$300（需填信用卡）」按鈕**。首次進入 Google Cloud 控制台若跳出條款視窗，勾選同意並按 **Agree and Continue**。
+3. **統一建立新專案（新手與老手皆適用）**：新手必須有專案容器才能啟用 API；老手則避免誤扣原有綁信用卡的帳單帳戶。
+   - 點擊左上角專案下拉選單 → **New Project**，名稱填 `santacode-2026`，**Billing account** 務必選取剛領取的 **\$5 活動試用帳單帳戶** → **Create**。
+   - 建立完成後點通知內的 **Select Project** 切換過去，開啟左側 **Billing → Credits** 確認顯示 \$5 額度。
+4. 頂部搜尋列輸入 `Vertex AI`（或 `Gemini Platform`），進入儀表板點擊 **Enable All Recommended APIs**（啟用 `aiplatform.googleapis.com`）。
+5. **開發者選配快車道（`gcloud` CLI ＋ AI 代建專案提示詞）**：電腦已安裝 AI 開發助理（Antigravity、Gemini CLI、Claude Code、Cursor 等）的會眾，可選擇安裝 `gcloud` CLI 後，直接從 [workshop-guide/nanobanana3-tutorial.html](./workshop-guide/nanobanana3-tutorial.html)（Step 2B）或 `https://gdg-kh.github.io/SantaCode/2026/workshop.html#gcloud-setup` 一鍵複製建立專案提示詞，讓 AI 自動產生不撞名的 `santacode-2026-<隨機4碼>`、向會眾確認後綁定 \$5 試用帳單並啟用 `aiplatform.googleapis.com`。
+
+### 5.3 階段 4：純瀏覽器 Vertex AI Studio × Nano Banana 3 操作步驟（45 分鐘）
+1. **取得素材**：請會眾於 2026 官網畫廊點開自己抽到的賀卡彈窗：
+   - 點「**下載賀卡 PNG**」儲存 `card.png`（構圖參考圖）；
+   - 點「**複製 Nano Banana 3 提示詞**」或「**前往工作坊美化**」取得已帶入標題、祝福語與風格的完整提示詞。
+   - 若要體驗純文字轉圖，可從禮物資料夾複製 `from_<原作者>_output.txt` 原文。
+2. **開啟控制台與設定參數**：
+   - 主線入口：`https://console.cloud.google.com/vertex-ai/studio/multimodal` → **Create prompt / Freeform**（備用入口：`https://console.cloud.google.com/vertex-ai/studio/media`）。
+   - **Region**：務必切為 **`global`**。
+   - **Model**：選取 **`gemini-nano-banana-3`**（備援模型：`gemini-nano-banana-2.1` 或 `gemini-3-pro-image`）。
+   - **Response Modalities**：必勾選 **`Image`**（或 `Text & Image`）。
+   - **Aspect Ratio / Image Size**：比例建議 `4:3`；試作先用 **`1K`**（約 `\$0.0336` 美元／張），定稿改 **`2K`**（約 `\$0.0504` 美元／張）。
+3. **生成與多輪局部微調**：
+   - 點輸入框 `+` 上傳 `card.png`，貼上提示詞點擊 **Submit / Run (▶)**。
+   - 生成第一版後，同一對話串可接續微調顏色（如 `#FFE066`）、增減角色，或挑戰透明背景貼圖（transparent RGBA background），最後下載 PNG 成品自由保存。
+
+### 5.4 工作坊現場故障排除速查
+
+| 現場狀況 | 排除方式 |
+| :--- | :--- |
+| **模型清單找不到 `gemini-nano-banana-3`** | 檢查右側 Region 是否已切為 **`global`**，以及專案是否已啟用 `aiplatform.googleapis.com` 與連結帳單；若仍未顯示，改選同介面備援模型 **`gemini-nano-banana-2.1`** 或 **`gemini-3-pro-image`**（提示詞完全相容）。 |
+| **出現 `429 RESOURCE_EXHAUSTED`** | 等候 10–20 秒重送，將解析度保持在 `1K`，或切換至備援模型 `gemini-nano-banana-2.1`。 |
+| **被導向要求填信用卡的 \$300 免費試用頁** | 關閉該分頁，改以全新無痕視窗重新開啟活動專屬領取連結並只登入單一 Gmail 帳號。 |
+| **誤開 `aistudio.google.com` 免費層失敗** | Nano Banana 3 沒有免費層，請回到 `console.cloud.google.com/vertex-ai/studio/multimodal` 才會扣除 \$5 GCP 抵免額。 |
+| **未帶筆電或帳號異常無法領券** | 引導兩人一組共用操作，或使用手機／網頁版 Gemini App 體驗生圖，不影響交流與合照。 |
 
 ---
 

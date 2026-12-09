@@ -1,6 +1,6 @@
 # 🎄 SantaCode — GDG Kaohsiung 程式碼聖誕賀卡交換禮物
 
-> **[🌐 2026 活動官網（怎麼玩）](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎁 2025 交換禮物回顧（15 棵樹）](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 主持人手冊 (HOST_GUIDE.md)](./HOST_GUIDE.md)**
+> **[🌐 2026 活動官網（怎麼玩）](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎨 Nano Banana 3 工作坊手冊](https://gdg-kh.github.io/SantaCode/2026/workshop.html)** ｜ **[🎁 2025 交換禮物回顧（15 棵樹）](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 主持人手冊 (HOST_GUIDE.md)](./HOST_GUIDE.md)**
 >
 > *English version below / [Jump to English README](#-english-version)*
 
@@ -13,7 +13,12 @@
 ## 📅 2026 重要時程
 
 - **投稿截止**：**2026/12/24（四）23:59（UTC+8）**（過時後 GitHub Actions 會自動停止收件）
-- **現場開獎與作品分享**：**2026/12/25（五）19:00**（GDG Kaohsiung 獨立舉辦）
+- **現場開獎與工作坊**：**2026/12/25（五）19:00**（GDG Kaohsiung 獨立舉辦），現場共分 5 階段：
+  1. **交換程式碼與開獎**：雲端沙盒自動配對執行，約 30 秒產出每個人的 ASCII PNG 賀卡與文字輸出。
+  2. **上台分享程式碼**：大家輪流介紹自己的程式碼巧思與生成邏輯。
+  3. **發放 $5 美元 GCP 限時抵免額**：現場協助領取並啟用 Vertex AI API。
+  4. **GCP Gemini Platform（Vertex AI Studio × Nano Banana 3）工作坊**：100% 純瀏覽器操作 `gemini-nano-banana-3`，將抽到的文字／ASCII 賀卡美化成圖片賀卡（成品由會眾自由保存或分享，不強制回貼開獎 Issue）。
+  5. **活動結束**：自由交流與大合照。
 - **統一語言與檔名**：`2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`，二擇一）
 
 ---
@@ -151,7 +156,7 @@ python3 tools/image_to_ascii.py my_art.png \
 
 # 🎄 SantaCode — GDG Kaohsiung Secret Santa Card Exchange (English)
 
-> **[🌐 2026 Event Website (How to Play)](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎁 2025 Archive (15 Trees)](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 Host Guide (HOST_GUIDE.md)](./HOST_GUIDE.md)**
+> **[🌐 2026 Event Website (How to Play)](https://gdg-kh.github.io/SantaCode/2026/)** ｜ **[🎨 Nano Banana 3 Workshop Guide](https://gdg-kh.github.io/SantaCode/2026/workshop.html)** ｜ **[🎁 2025 Archive (15 Trees)](https://gdg-kh.github.io/SantaCode/2025/)** ｜ **[🧑‍🏫 Host Guide (HOST_GUIDE.md)](./HOST_GUIDE.md)**
 
 **SantaCode 2026** is a developer Secret Santa holiday card exchange hosted by **GDG Kaohsiung**!
 This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), executed inside a **Deno + Docker zero-permission cloud sandbox** on GitHub Actions to deterministically render every participant's ASCII output into an **auto-sized PNG card**. Submit your PR before **Dec 24, 2026 at 23:59 (UTC+8)** and join the live reveal & code show-and-tell on **Dec 25, 2026 at 19:00**!
@@ -159,7 +164,12 @@ This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), execu
 ## 📅 Schedule
 
 - **Submission Deadline**: **2026-12-24 23:59 (UTC+8)** (automatically enforced by CI)
-- **Live Reveal & Show-and-Tell**: **2026-12-25 (Fri) 19:00** (GDG Kaohsiung standalone event)
+- **Live Reveal & Workshop**: **2026-12-25 (Fri) 19:00** (GDG Kaohsiung standalone event), featuring 5 stages:
+  1. **Code Exchange**: Sandboxed reveal generating personalized ASCII PNG cards and text output.
+  2. **Code Show-and-Tell**: Attendees present their code and design choices on stage.
+  3. **$5 USD GCP Credit**: Distribute limited-time event credits and enable Vertex AI API.
+  4. **Vertex AI Studio × Nano Banana 3 Workshop**: 100% browser-based transformation of exchanged ASCII/text cards into illustrated cards via `gemini-nano-banana-3` (sharing results back to the reveal Issue is strictly optional).
+  5. **Event Wrap-up**: Networking and group photo.
 - **Unified Submission File**: `2026/submissions/<YOUR_GITHUB_ID>/card.js` (or `card.ts`)
 
 ## 🚀 How to Submit
@@ -212,7 +222,7 @@ SantaCode/
 ├── tools/image_to_ascii.py           # Optional local image -> runnable card.js converter
 ├── docs/
 │   ├── shared/                       # Multi-year event registry (events.js) & nav (nav.js)
-│   ├── 2026/                         # 2026 attendee website ("How to Play") & live gallery
+│   ├── 2026/                         # 2026 attendee website, live gallery & workshop.html (workshop.js)
 │   └── 2025/                         # Preserved 2025 interactive tree archive (15 trees)
 ├── submissions/ & received_gifts/    # Preserved 2025 historical archive (read-only)
 └── HOST_GUIDE.md                     # Organizer runbook & 2027+ expansion SOP

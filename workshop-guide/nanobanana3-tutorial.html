@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>現場投影教學手冊｜GCP Vertex AI Studio × Nano Banana 3（SantaCode 2026）</title>
+    <style>
+      :root {
+        --bg-base: #071612;
+        --bg-surface: #0d231c;
+        --bg-elevated: #122f26;
+        --bg-code: #05100d;
+        --border-subtle: rgba(218, 240, 228, 0.16);
+        --border-strong: rgba(218, 240, 228, 0.34);
+        --text-primary: #f2f7f4;
+        --text-muted: #a6c2b6;
+        --accent: #c93328;
+        --accent-hover: #dc3f33;
+        --gold: #eab949;
+        --pine: #4ad484;
+        --font-sans: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+        --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, ui-monospace, monospace;
+        --base-size: 16px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+      }
+
+      body.large-text {
+        --base-size: 20px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        color-scheme: dark;
+        font-size: var(--base-size);
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      figure {
+        margin: 0;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.35rem;
+      }
+
+      a {
+        color: #ff9c94;
+        text-underline-offset: 0.2em;
+      }
+
+      a:hover {
+        color: #ffffff;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.88em;
+        background: rgba(218, 240, 228, 0.1);
+        border: 1px solid var(--border-subtle);
+        border-radius: 5px;
+        padding: 0.08em 0.36em;
+        color: var(--gold);
+      }
+
+      pre {
+        margin: 0;
+        padding: 1rem 1.15rem;
+        background: var(--bg-code);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-break: break-word;
+        color: var(--text-primary);
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+
+      /* Sticky Presenter Toolbar */
+      .presenter-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(7, 22, 18, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border-strong);
+        padding: 0.7rem 1.25rem;
+      }
+
+      .presenter-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .toolbar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .brand-title {
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .brand-badge {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        background: rgba(234, 185, 73, 0.14);
+        border: 1px solid rgba(234, 185, 73, 0.45);
+        color: var(--gold);
+      }
+
+      .toolbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.42rem 0.85rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-elevated);
+        color: var(--text-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background: #1a4437;
+        border-color: var(--gold);
+      }
+
+      .btn.active {
+        background: var(--gold);
+        color: #071612;
+        border-color: var(--gold);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .jump-pills {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: wrap;
+      }
+
+      .jump-pill {
+        padding: 0.25rem 0.62rem;
+        border-radius: 6px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-surface);
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .jump-pill:hover,
+      .jump-pill.current {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: var(--bg-elevated);
+      }
+
+      /* Main Layout */
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 1.75rem 1.25rem 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .hero-banner {
+        background:
+          radial-gradient(ellipse 80% 70% at 15% 0%, rgba(74, 212, 132, 0.14), transparent 60%),
+          radial-gradient(ellipse 70% 60% at 90% 10%, rgba(234, 185, 73, 0.12), transparent 60%),
+          var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .hero-banner h1 {
+        font-size: 1.85rem;
+        line-height: 1.25;
+        font-weight: 900;
+      }
+
+      .hero-banner p {
+        color: var(--text-muted);
+      }
+
+      .hero-links {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 0.25rem;
+      }
+
+      /* Step Sections */
+      .step-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem 1.65rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.05rem;
+        scroll-margin-top: 110px;
+      }
+
+      body.slide-mode .step-card {
+        display: none;
+      }
+
+      body.slide-mode .step-card.slide-active {
+        display: flex;
+      }
+
+      body.slide-mode .hero-banner {
+        display: none;
+      }
+
+      .step-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .step-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .step-head h2 {
+        font-size: 1.38rem;
+        line-height: 1.3;
+        font-weight: 800;
+      }
+
+      .step-time {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        color: var(--pine);
+        border: 1px solid rgba(74, 212, 132, 0.35);
+        background: rgba(74, 212, 132, 0.08);
+        border-radius: 999px;
+        padding: 0.2rem 0.65rem;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .info-box {
+        background: var(--bg-base);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .info-box h3 {
+        font-size: 1.04rem;
+        color: var(--gold);
+      }
+
+      .callout-warn {
+        background: rgba(201, 51, 40, 0.14);
+        border: 1px solid rgba(255, 133, 122, 0.48);
+        border-radius: var(--radius-md);
+        padding: 0.9rem 1.1rem;
+      }
+
+      .callout-ok {
+        background: rgba(74, 212, 132, 0.1);
+        border: 1px solid rgba(74, 212, 132, 0.42);
+        border-radius: var(--radius-md);
+        padding: 0.9rem 1.1rem;
+      }
+
+      .action-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .action-list li {
+        padding-left: 0.25rem;
+      }
+
+      /* Interactive 4-Item Checklist */
+      .checklist {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .checklist label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.85rem 1rem;
+        background: var(--bg-base);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+      }
+
+      .checklist input[type='checkbox'] {
+        width: 1.15rem;
+        height: 1.15rem;
+        margin-top: 0.22rem;
+        accent-color: var(--pine);
+        flex-shrink: 0;
+      }
+
+      /* Demo Card & Prompt Area */
+      .demo-preview-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: center;
+      }
+
+      .demo-preview-wrap img {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background: var(--bg-code);
+      }
+
+      .prompt-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
+      .prompt-toolbar select {
+        background: var(--bg-code);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        padding: 0.4rem 0.75rem;
+      }
+
+      .copy-msg {
+        font-size: 0.84rem;
+        color: var(--pine);
+        min-height: 1.2em;
+      }
+
+      /* Auto-loading Screenshot Slots */
+      .shot-slot {
+        background: var(--bg-code);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        padding: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .shot-slot.has-image {
+        border-style: solid;
+      }
+
+      .shot-img {
+        display: none;
+        width: 100%;
+        max-height: 520px;
+        object-fit: contain;
+        border-radius: var(--radius-sm);
+        cursor: zoom-in;
+        background: #030a08;
+      }
+
+      .shot-slot.has-image .shot-img {
+        display: block;
+      }
+
+      .shot-slot.has-image .shot-placeholder {
+        display: none;
+      }
+
+      .shot-placeholder {
+        padding: 0.85rem 1rem;
+        border-radius: var(--radius-sm);
+        background: rgba(18, 47, 38, 0.45);
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .shot-placeholder strong {
+        color: var(--gold);
+        font-size: 0.92rem;
+      }
+
+      .shot-placeholder span {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .shot-caption {
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      /* Table */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.9rem;
+      }
+
+      th,
+      td {
+        padding: 0.75rem 0.95rem;
+        border-bottom: 1px solid var(--border-subtle);
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--bg-code);
+        color: var(--gold);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      details.fold-box {
+        background: var(--bg-base);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-md);
+        padding: 0.75rem 1rem;
+      }
+
+      details.fold-box summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      details.fold-box pre {
+        margin-top: 0.75rem;
+      }
+
+      /* Slide Footer Controls */
+      .slide-nav {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 0.5rem;
+      }
+
+      body.slide-mode .slide-nav {
+        display: flex;
+      }
+
+      .slide-status {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: var(--gold);
+      }
+
+      /* Zoom Lightbox */
+      dialog#zoom-dialog {
+        margin: auto;
+        padding: 0.75rem;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        max-width: 95vw;
+        max-height: 92vh;
+      }
+
+      dialog#zoom-dialog::backdrop {
+        background: rgba(3, 10, 8, 0.84);
+      }
+
+      dialog#zoom-dialog img {
+        max-width: 90vw;
+        max-height: 82vh;
+        display: block;
+        border-radius: var(--radius-sm);
+      }
+
+      .zoom-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        gap: 1rem;
+      }
+
+      @media (max-width: 820px) {
+        .two-col,
+        .checklist,
+        .demo-preview-wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="presenter-bar">
+      <div class="presenter-inner">
+        <div class="toolbar-row">
+          <div class="brand-title">
+            <span>🎄 SantaCode 2026 現場教學投影手冊</span>
+            <span class="brand-badge">GCP Vertex AI Studio × Nano Banana 3</span>
+          </div>
+          <div class="toolbar-controls">
+            <button id="toggle-mode-btn" class="btn" type="button">切換為：逐步簡報模式</button>
+            <button id="toggle-font-btn" class="btn" type="button">投影大字模式</button>
+            <a class="btn btn-primary" href="https://console.cloud.google.com/vertex-ai/studio/multimodal" target="_blank" rel="noopener">
+              開啟 Vertex AI Studio ↗
+            </a>
+          </div>
+        </div>
+        <nav class="jump-pills" aria-label="步驟快速跳轉">
+          <a class="jump-pill" href="#step-0" data-jump="0">0. 新手建專案說明</a>
+          <a class="jump-pill" href="#step-1" data-jump="1">1. 領 $5 抵免額</a>
+          <a class="jump-pill" href="#step-2" data-jump="2">2. 建專案連帳單</a>
+          <a class="jump-pill" href="#step-2b" data-jump="3">2B. gcloud CLI / AI 建專案</a>
+          <a class="jump-pill" href="#step-3" data-jump="4">3. 啟用 API</a>
+          <a class="jump-pill" href="#step-4" data-jump="5">4. 取賀卡素材</a>
+          <a class="jump-pill" href="#step-5" data-jump="6">5. Studio 4 項設定</a>
+          <a class="jump-pill" href="#step-6" data-jump="7">6. 上傳生圖</a>
+          <a class="jump-pill" href="#step-7" data-jump="8">7. 局部編修與保存</a>
+          <a class="jump-pill" href="#step-8" data-jump="9">排解表</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-banner">
+        <h1>GCP Vertex AI Studio × Nano Banana 3 實戰投影教學</h1>
+        <p>
+          本文件為離線單檔 HTML 教材（支援直接以 <code>file://</code> 開啟，不依賴外部伺服器）。活動當天請搭配現場發放的
+          <strong>$5 美元 Google Cloud 限時抵免額</strong>，帶領會眾從零完成專案建立、API 啟用與瀏覽器生圖。
+        </p>
+        <div class="hero-links">
+          <a class="btn" href="../docs/2026/workshop.html" target="_blank" rel="noopener">開啟會眾版工作坊網頁（docs/2026/workshop.html）</a>
+          <a class="btn" href="../docs/2026/index.html" target="_blank" rel="noopener">開啟 SantaCode 2026 首頁與畫廊</a>
+        </div>
+      </section>
+
+      <!-- Step 0 -->
+      <section class="step-card" id="step-0" data-step="0">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 0 · 課前觀念釐清</div>
+            <h2>會眾第一次用 GCP，需要先建立專案（Project）嗎？</h2>
+          </div>
+          <span class="step-time">現場口頭講解：1 分鐘</span>
+        </div>
+
+        <div class="callout-ok">
+          <strong>結論：要！現場建議統一帶領「新手與老手」都新建一個名為 <code>santacode-2026</code> 的專案，並手動指定連結剛領取的 $5 試用帳單帳戶。</strong>
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>第一次使用 GCP 的會眾（新手）</h3>
+            <ul>
+              <li>Google Cloud 的所有應用程式介面（Application Programming Interface，包含 Vertex AI API）與額度都必須掛在<strong>專案（Project）</strong>底下才能啟用。</li>
+              <li>領取活動 <code>$5</code> 抵免額後只會建立一個「試用帳單帳戶（Trial Billing Account）」，不會自動幫你開好可用的 Vertex AI 專案。</li>
+              <li>首次進入控制台會先跳出國家與服務條款視窗，勾選同意並按 <code>Agree and Continue</code> 後，仍需確認或建立專案並連結該帳單。</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h3>原本就有 GCP 帳號的會眾（老手）</h3>
+            <ul>
+              <li>若沿用既有的舊專案，帳務極可能扣到原本綁定的<strong>個人信用卡帳單帳戶</strong>，而非現場領到的 <code>$5</code> 活動抵免額。</li>
+              <li>新建一個乾淨的 <code>santacode-2026</code> 專案並在建立時顯式選取新的 <code>$5</code> 試用帳單帳戶，能完全隔離帳務、活動結束後也不會混淆。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout-warn">
+          <strong>全場紅線提醒：</strong>千萬不要點擊頁面橫幅上的「<strong>免費試用 $300（Free Trial）</strong>」按鈕，該方案會要求輸入個人信用卡驗證；請一律使用現場提供的活動專屬領券連結（免綁卡）。
+        </div>
+      </section>
+
+      <!-- Step 1 -->
+      <section class="step-card" id="step-1" data-step="1">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 1 · 領取活動抵免額</div>
+            <h2>用無痕視窗登入個人 Gmail 並領取 $5 美元抵免額</h2>
+          </div>
+          <span class="step-time">約 4 分鐘</span>
+        </div>
+
+        <ol class="action-list">
+          <li>開啟瀏覽器<strong>無痕視窗（Incognito Window）</strong>：Mac 按 <code>Cmd + Shift + N</code>；Windows 按 <code>Ctrl + Shift + N</code>（避免瀏覽器同時登入多組帳號造成憑證錯亂）。</li>
+          <li>登入<strong>個人 Gmail 帳號</strong>（避免使用公司 Google Workspace 帳號，以免受組織管理員權限限制而無法建立帳單或啟用 API）。</li>
+          <li>掃描現場投影的領券 QR Code 或輸入活動專屬領取網址（例如 <code>trygcp.dev/...</code>），勾選條款點擊 <strong>Claim / Redeem</strong>，等待畫面跳轉至 Google Cloud 控制台。</li>
+          <li>若是首次進入 Google Cloud 控制台，彈出服務條款視窗時選擇地區 <strong>Taiwan</strong>、勾選同意條款並點擊 <strong>Agree and Continue</strong>。</li>
+        </ol>
+
+        <figure class="shot-slot" data-shot="step-01-claim-and-tos.png">
+          <img class="shot-img" src="./screenshots/step-01-claim-and-tos.png" alt="領取 $5 GCP 抵免額與首次進入條款畫面" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 1：<code>./screenshots/step-01-claim-and-tos.png</code></strong>
+            <span>建議擷取：無痕視窗領取抵免額確認畫面，或首次進入控制台時的服務條款（Agree and Continue）畫面。</span>
+          </div>
+          <figcaption class="shot-caption">圖 1：領取活動專屬 $5 美元抵免額與同意 Google Cloud 條款（點擊圖片可放大檢視）</figcaption>
+        </figure>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="step-card" id="step-2" data-step="2">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 2 · 新手／老手統一 4 次點擊</div>
+            <h2>建立全新專案 <code>santacode-2026</code> 並確認連結 $5 試用帳單</h2>
+          </div>
+          <span class="step-time">約 4 分鐘</span>
+        </div>
+
+        <ol class="action-list">
+          <li>點擊控制台左上角 <code>Google Cloud</code> 標誌旁邊的<strong>專案下拉選單（Select a project）</strong>，在彈出視窗右上角點擊 <strong>New Project（新增專案）</strong>。</li>
+          <li>輸入 Project name：<code>santacode-2026</code>（若被要求選擇 Location，保持預設 <code>No organization</code>）。</li>
+          <li><strong>最關鍵欄位 — Billing account（帳單帳戶）</strong>：展開確認已選中剛剛領取的 <strong>$5 活動試用帳單帳戶（Trial Billing Account）</strong>，確認無誤後點擊 <strong>Create</strong>。</li>
+          <li>等待右上角小鈴鐺通知建立完成（約 10 至 15 秒），點擊通知內的 <strong>Select Project</strong> 切換至 <code>santacode-2026</code>；接著點左上角漢堡選單 → <strong>Billing → Credits（抵免額）</strong>，確認畫面上顯示 <strong>$5</strong> 額度且已套用到本專案。</li>
+        </ol>
+
+        <figure class="shot-slot" data-shot="step-02-new-project-billing.png">
+          <img class="shot-img" src="./screenshots/step-02-new-project-billing.png" alt="建立 santacode-2026 專案與 Billing Credits 連結確認" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 2：<code>./screenshots/step-02-new-project-billing.png</code></strong>
+            <span>建議擷取：New Project 表單中 Project name 與 Billing account 選取欄位，或 Billing → Credits 確認頁面。</span>
+          </div>
+          <figcaption class="shot-caption">圖 2：建立專案 <code>santacode-2026</code> 並確認連結至 $5 美元活動帳單帳戶</figcaption>
+        </figure>
+      </section>
+
+      <!-- Step 2B (Optional CLI / AI Fast-track) -->
+      <section class="step-card" id="step-2b" data-step="2b">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 2B · 開發者快車道（選配）</div>
+            <h2>安裝 <code>gcloud</code> CLI ＋ 複製提示詞讓 AI 自動建專案</h2>
+          </div>
+          <span class="step-time">選配：約 3 分鐘</span>
+        </div>
+
+        <div class="callout-ok">
+          <strong>選配說明：</strong>若你已完成 Step 2（網頁建立專案）並準備在 Step 3 手動啟用 API，可略過本步驟。若電腦有安裝 AI 開發助理（Antigravity、Gemini CLI、Claude Code、Cursor 等），可先安裝 <code>gcloud</code> CLI，再把下方提示詞貼給 AI 一次完成建專案、綁 <code>$5</code> 試用帳單與啟用 Vertex AI API。
+        </div>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>macOS 安裝 <code>gcloud</code> CLI</h3>
+            <pre>brew install --cask gcloud-cli</pre>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              或參考 <a href="https://docs.cloud.google.com/sdk/docs/install-sdk" target="_blank" rel="noopener">Google Cloud CLI 官方安裝指南 ↗</a>（含 Linux 與手動安裝包）。
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>Windows 安裝 <code>gcloud</code> CLI</h3>
+            <pre>winget install -e --id Google.CloudSDK --accept-source-agreements --accept-package-agreements</pre>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              安裝完成後請重開終端機視窗，並執行 <code>gcloud --version</code> 確認就緒。
+            </p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div class="prompt-toolbar">
+            <strong>一鍵複製「讓 AI 幫我建立 GCP 專案並啟用 Vertex AI」提示詞：</strong>
+            <button class="btn" id="copy-gcloud-btn" type="button">複製 AI 建專案提示詞</button>
+          </div>
+          <pre id="teach-prompt-gcloud">請協助我使用 gcloud CLI 完成 SantaCode 2026 工作坊的 Google Cloud 專案設定。請嚴格依以下步驟執行並保護我的帳單安全：
+
+1. 先檢查本機是否已安裝 gcloud（執行 which gcloud 或 gcloud --version）。若尚未安裝，請先列出我的作業系統適用指令（macOS: brew install --cask gcloud-cli；Windows: winget install -e --id Google.CloudSDK --accept-source-agreements --accept-package-agreements），取得我同意後再協助安裝。
+2. 確認我已執行 gcloud auth login 登入「剛剛領取 $5 活動抵免額」的同一個個人 Gmail 帳號（若未登入請帶我登入）。
+3. 執行以下指令列出目前開放中的帳單帳戶：
+   gcloud billing accounts list --filter=open=true --limit=20 --format="table(name,displayName,open)"
+   請將帳單清單顯示給我，並暫停等待我明確指定哪一個 Billing Account ID 是「$5 活動試用帳單帳戶」；嚴禁自行猜測或自動綁定我原本的個人信用卡帳單帳戶。
+4. 幫我產生一個全網唯一的專案識別碼 santacode-2026-&lt;隨機4位數字&gt;（避免全場參加者撞名），向我確認專案 ID、帳單帳戶 ID 與即將啟用的 aiplatform.googleapis.com 後，依序執行：
+   - gcloud projects create &lt;PROJECT_ID&gt; --name="SantaCode 2026" --set-as-default --quiet
+   - gcloud billing projects link &lt;PROJECT_ID&gt; --billing-account=&lt;BILLING_ACCOUNT_ID&gt; --quiet
+   - gcloud services enable aiplatform.googleapis.com --project=&lt;PROJECT_ID&gt; --quiet
+5. 最後執行 gcloud billing projects describe &lt;PROJECT_ID&gt; --format="json(billingAccountName,billingEnabled)" 驗證設定完成，並印出可直接點擊開啟的 Vertex AI Studio 網址：
+   https://console.cloud.google.com/vertex-ai/studio/multimodal?project=&lt;PROJECT_ID&gt;</pre>
+          <div class="copy-msg" id="copy-gcloud-status" aria-live="polite"></div>
+        </div>
+
+        <details class="fold-box">
+          <summary>不想透過 AI？點此展開手動終端機指令清單（已通過 gcloud help 驗證）</summary>
+          <pre># 1. 登入領取 $5 抵免額的個人 Gmail
+gcloud auth login
+
+# 2. 列出開放中的帳單帳戶，記下 $5 活動試用帳單的 ACCOUNT_ID（格式 0X0X0X-0X0X0X-0X0X0X）
+gcloud billing accounts list --filter=open=true --limit=20 --format="table(name,displayName,open)"
+
+# 3. 建立全網唯一專案（請自行把 4821 換成任意 4 位數字）並設為預設專案
+gcloud projects create santacode-2026-4821 --name="SantaCode 2026" --set-as-default --quiet
+
+# 4. 將專案連結至 $5 試用帳單帳戶並驗證結果
+gcloud billing projects link santacode-2026-4821 --billing-account=&lt;BILLING_ACCOUNT_ID&gt; --quiet
+gcloud billing projects describe santacode-2026-4821 --format="json(billingAccountName,billingEnabled)"
+
+# 5. 啟用 Vertex AI API
+gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 --quiet</pre>
+        </details>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="step-card" id="step-3" data-step="3">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 3 · 啟用雲端生圖服務</div>
+            <h2>搜尋 Vertex AI（Gemini Platform）並啟用 API</h2>
+          </div>
+          <span class="step-time">約 2 分鐘</span>
+        </div>
+
+        <ol class="action-list">
+          <li>確認左上角目前選取的專案確實是 <code>santacode-2026</code>。</li>
+          <li>點擊控制台頂部中央搜尋列，輸入 <code>Vertex AI</code>（或 <code>Gemini Platform</code>），點選 <strong>Vertex AI</strong> 進入儀表板。</li>
+          <li>在儀表板上方或彈出提示點擊 <strong>Enable All Recommended APIs</strong>（或點選 <strong>Vertex AI API</strong> / <code>aiplatform.googleapis.com</code> 的 <strong>Enable</strong> 按鈕），等待約 15 至 30 秒啟用完成。</li>
+        </ol>
+
+        <figure class="shot-slot" data-shot="step-03-enable-vertex-api.png">
+          <img class="shot-img" src="./screenshots/step-03-enable-vertex-api.png" alt="Vertex AI 儀表板啟用建議 API 畫面" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 3：<code>./screenshots/step-03-enable-vertex-api.png</code></strong>
+            <span>建議擷取：Vertex AI Dashboard 頁面上方的 Enable All Recommended APIs 按鈕位置。</span>
+          </div>
+          <figcaption class="shot-caption">圖 3：在 Vertex AI 儀表板啟用 <code>aiplatform.googleapis.com</code></figcaption>
+        </figure>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step-card" id="step-4" data-step="4">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 4 · 準備交換賀卡素材</div>
+            <h2>從 SantaCode 2026 畫廊下載抽到的賀卡與複製提示詞</h2>
+          </div>
+          <span class="step-time">約 3 分鐘</span>
+        </div>
+
+        <div class="demo-preview-wrap">
+          <img src="../docs/2026/demo-ascii-1024x768.png" alt="SantaCode 2026 範例 ASCII 聖誕賀卡 PNG" />
+          <div class="info-box">
+            <h3>現場操作兩種素材取得方式</h3>
+            <ol class="action-list">
+              <li><strong>方式 A（推薦：圖片＋文字雙重參考）</strong>：打開 <a href="../docs/2026/index.html#card-gallery" target="_blank" rel="noopener">2026 賀卡畫廊</a> 點開自己抽到的卡片彈窗，點「<strong>下載賀卡 PNG</strong>」儲存 <code>card.png</code>，並點「<strong>複製 Nano Banana 3 提示詞</strong>」。</li>
+              <li><strong>方式 B（純文字轉圖片）</strong>：在彈窗點「<strong>禮物資料夾</strong>」開啟 <code>from_&lt;原作者&gt;_output.txt</code>，複製整段 ASCII 純文字。</li>
+            </ol>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">左側為官方範例 <code>example-santa</code> 算圖結果（主持人現場試範可直接用此圖）。</p>
+          </div>
+        </div>
+
+        <figure class="shot-slot" data-shot="step-04-santacode-card.png">
+          <img class="shot-img" src="./screenshots/step-04-santacode-card.png" alt="SantaCode 2026 卡片開箱彈窗與工作坊按鈕" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 4：<code>./screenshots/step-04-santacode-card.png</code></strong>
+            <span>建議擷取：2026 官網畫廊點開卡片後的彈窗，標註「下載賀卡 PNG」與「複製 Nano Banana 3 提示詞」按鈕。</span>
+          </div>
+          <figcaption class="shot-caption">圖 4：SantaCode 2026 畫廊開箱彈窗內的素材下載與提示詞快捷按鈕</figcaption>
+        </figure>
+      </section>
+
+      <!-- Step 5 -->
+      <section class="step-card" id="step-5" data-step="5">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 5 · 進入 Vertex AI Studio</div>
+            <h2>開啟 Multimodal 工作區並勾選檢查 4 項關鍵設定</h2>
+          </div>
+          <span class="step-time">約 5 分鐘</span>
+        </div>
+
+        <p>
+          主線入口：<a href="https://console.cloud.google.com/vertex-ai/studio/multimodal" target="_blank" rel="noopener"><code>https://console.cloud.google.com/vertex-ai/studio/multimodal</code></a>（點選 <strong>Create prompt / Freeform</strong>）；若主控台介面將生圖分類於 Media Studio，可改開
+          <a href="https://console.cloud.google.com/vertex-ai/studio/media" target="_blank" rel="noopener"><code>https://console.cloud.google.com/vertex-ai/studio/media</code></a>。請帶全場逐一核對右側面板這 4 項設定：
+        </p>
+
+        <ul class="checklist">
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span><strong>1. Region（區域）</strong>：切為 <code>global</code>（預設區域可能找不到最新模型）</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span><strong>2. Model（模型）</strong>：選擇 <code>gemini-nano-banana-3</code>（備援：<code>gemini-nano-banana-2.1</code>）</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span><strong>3. Response modalities（回應模態）</strong>：務必勾選 <code>Image</code>（或 <code>Text &amp; Image</code>）</span>
+            </label>
+          </li>
+          <li>
+            <label>
+              <input type="checkbox" />
+              <span><strong>4. Aspect Ratio &amp; Image Size</strong>：<code>4:3</code>、先選 <code>1K</code>（約 $0.0336 美元／張），定稿改 <code>2K</code></span>
+            </label>
+          </li>
+        </ul>
+
+        <figure class="shot-slot" data-shot="step-05-vertex-studio-settings.png">
+          <img class="shot-img" src="./screenshots/step-05-vertex-studio-settings.png" alt="Vertex AI Studio 右側 Region、Model 與 Response modalities 設定畫面" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 5：<code>./screenshots/step-05-vertex-studio-settings.png</code></strong>
+            <span>建議擷取：Vertex AI Studio Create prompt 畫面右側設定欄（標示 Region=global、Model=gemini-nano-banana-3、Response modalities=Image、1K）。</span>
+          </div>
+          <figcaption class="shot-caption">圖 5：Vertex AI Studio 右側面板 4 項關鍵參數設定位置</figcaption>
+        </figure>
+      </section>
+
+      <!-- Step 6 -->
+      <section class="step-card" id="step-6" data-step="6">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 6 · 生成第一版美化賀卡</div>
+            <h2>上傳 <code>card.png</code> 並貼上提示詞執行生成</h2>
+          </div>
+          <span class="step-time">約 10 分鐘</span>
+        </div>
+
+        <ol class="action-list">
+          <li>點擊輸入框左側的 <strong><code>+</code>（插入媒體／上傳檔案）</strong>，選取剛才下載的 <code>card.png</code>（若現場示範可直接上傳 <code>docs/2026/demo-ascii-1024x768.png</code>）。</li>
+          <li>從下方選擇畫風並點擊「複製提示詞」，貼進輸入框（注意中文標題與祝福語須使用引號包覆，確保繁體字筆畫正確），點擊 <strong>Submit / Run（▶）</strong>。</li>
+        </ol>
+
+        <div class="info-box">
+          <div class="prompt-toolbar">
+            <div>
+              <label for="teach-style"><strong>範本 A（上傳圖檔重繪）畫風選擇：</strong></label>
+              <select id="teach-style">
+                <option value="立體紙雕繪本風格（Paper-cut 3D Storybook）">立體紙雕繪本風格</option>
+                <option value="溫馨手繪水彩插畫風格（Warm Watercolor Illustration）">溫馨手繪水彩插畫</option>
+                <option value="3D 黏土微縮公仔風格（3D Clay Miniature Diorama）">3D 黏土微縮公仔風格</option>
+                <option value="賽博龐克霓虹全息風格（Cyberpunk Neon Holographic）">賽博龐克霓虹全息風格</option>
+                <option value="北歐冬季燙金版畫風格（Nordic Winter Gold-Foil Print）">北歐冬季燙金版畫風格</option>
+              </select>
+            </div>
+            <button class="btn" id="copy-a-btn" type="button">複製範本 A 提示詞</button>
+          </div>
+          <pre id="teach-prompt-a"></pre>
+          <div class="copy-msg" id="copy-a-status" aria-live="polite"></div>
+        </div>
+
+        <div class="info-box">
+          <div class="prompt-toolbar">
+            <strong>範本 B（不傳圖，貼上純文字 <code>from_&lt;原作者&gt;_output.txt</code> 直接轉圖）：</strong>
+            <button class="btn" id="copy-b-btn" type="button">複製範本 B 提示詞</button>
+          </div>
+          <pre id="teach-prompt-b"></pre>
+          <div class="copy-msg" id="copy-b-status" aria-live="polite"></div>
+        </div>
+
+        <figure class="shot-slot" data-shot="step-06-upload-and-generate.png">
+          <img class="shot-img" src="./screenshots/step-06-upload-and-generate.png" alt="在 Vertex AI Studio 上傳範例圖並生成第一張美化賀卡" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 6：<code>./screenshots/step-06-upload-and-generate.png</code></strong>
+            <span>建議擷取：已上傳 demo-ascii-1024x768.png、貼上提示詞並成功生出第一版聖誕賀卡的對話畫面。</span>
+          </div>
+          <figcaption class="shot-caption">圖 6：上傳 ASCII PNG 參考圖並於對話視窗生成第一張美化聖誕賀卡</figcaption>
+        </figure>
+      </section>
+
+      <!-- Step 7 -->
+      <section class="step-card" id="step-7" data-step="7">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">STEP 7 · Nano Banana 3 進階體驗與自由保存</div>
+            <h2>多輪局部編修、透明背景貼圖與自由決定保存分享</h2>
+          </div>
+          <span class="step-time">約 12 分鐘</span>
+        </div>
+
+        <p>第一張圖產出後，<strong>不要開新對話</strong>，直接在同一個對話串接續輸入指令測試 Nano Banana 3 的區域控制能力：</p>
+
+        <div class="two-col">
+          <div class="info-box">
+            <div class="prompt-toolbar">
+              <strong>進階 1：指定十六進位色碼（Hexadecimal Color Code）＋ 局部新增物件</strong>
+              <button class="btn" id="copy-c1-btn" type="button">複製追問</button>
+            </div>
+            <pre id="teach-prompt-c1">保持現有構圖、背景與光影不變，只將下方祝福文字顏色改成 #FFE066，在聖誕樹頂端加上發光的星芒效果，並在左下角禮物盒旁邊新增一隻戴著聖誕帽的小黑貓。</pre>
+            <div class="copy-msg" id="copy-c1-status" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <div class="prompt-toolbar">
+              <strong>進階 2：原生透明背景貼圖（RGBA Alpha Channel）</strong>
+              <button class="btn" id="copy-c2-btn" type="button">複製貼圖指令</button>
+            </div>
+            <pre id="teach-prompt-c2">將這張賀卡的主角聖誕樹單獨提取出來，做成 Q 版貼紙風格，輸出在純透明背景（transparent RGBA background）上。</pre>
+            <div class="copy-msg" id="copy-c2-status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="callout-ok">
+          <strong>定稿下載與自由分享原則：</strong>確認滿意後將右側 <code>Image Size</code> 調為 <code>2K</code> 再生成最終版，移至圖片上方點擊下載儲存 PNG（亦可點右上角 <code>&lt;/&gt; Get Code</code> 查看 Python／JavaScript 程式呼叫寫法）。<strong>成品完全由會眾自由保存或分享，不強制貼回開獎 Issue。</strong>
+        </div>
+
+        <figure class="shot-slot" data-shot="step-07-multiturn-and-download.png">
+          <img class="shot-img" src="./screenshots/step-07-multiturn-and-download.png" alt="多輪局部微調、下載鈕與 Get Code 按鈕位置" />
+          <div class="shot-placeholder">
+            <strong>截圖槽位 7：<code>./screenshots/step-07-multiturn-and-download.png</code></strong>
+            <span>建議擷取：同一對話串第二輪加上小黑貓／#FFE066 文字後的成品畫面，以及圖片下載與 &lt;/&gt; Get Code 按鈕位置。</span>
+          </div>
+          <figcaption class="shot-caption">圖 7：同一對話串進行局部精準編修並下載 2K PNG 成品</figcaption>
+        </figure>
+      </section>
+
+      <!-- Appendix: Troubleshooting -->
+      <section class="step-card" id="step-8" data-step="8">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">APPENDIX · 現場救火手冊</div>
+            <h2>常見 5 大現場異常排除對照表</h2>
+          </div>
+          <span class="step-time">隨時查閱</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>現場狀況</th>
+                <th>原因</th>
+                <th>立刻解法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>模型選單找不到 <code>gemini-nano-banana-3</code></strong></td>
+                <td>Region 停在單一區域（如 <code>us-central1</code>）或帳單未連結</td>
+                <td>右側 Region 改選 <code>global</code>；確認左上專案為 <code>santacode-2026</code> 且已連結 $5 帳單；備援改選 <code>gemini-nano-banana-2.1</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>跳出 <code>429 RESOURCE_EXHAUSTED</code></strong></td>
+                <td>同時間全場密集送出請求達每分鐘速率上限</td>
+                <td>等候 10 至 20 秒重送，將 Image Size 保持 <code>1K</code>，或改用 <code>gemini-nano-banana-2.1</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>誤開 <code>aistudio.google.com</code> 無法生圖</strong></td>
+                <td>Nano Banana 3 沒有免費層，Google AI Studio 未扣到 GCP 抵免額</td>
+                <td>請切換網址至 <code>console.cloud.google.com/vertex-ai/studio/multimodal</code>。</td>
+              </tr>
+              <tr>
+                <td><strong>畫面要求輸入信用卡（$300 試用頁）</strong></td>
+                <td>點到一般免費試用而非活動專屬領券連結</td>
+                <td>關閉分頁，改開全新無痕視窗重新開啟活動專屬領券網址並僅登入單一 Gmail。</td>
+              </tr>
+              <tr>
+                <td><strong>只有輸出文字、沒有輸出圖片</strong></td>
+                <td>右側 <code>Response modalities</code> 漏勾 <code>Image</code></td>
+                <td>於右側面板勾選 <code>Image</code>（或 <code>Text &amp; Image</code>）後再送出一次。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="slide-nav" aria-label="簡報切換控制">
+        <button id="prev-slide-btn" class="btn" type="button">← 上一步</button>
+        <span class="slide-status" id="slide-status">步驟 0 / 8</span>
+        <button id="next-slide-btn" class="btn btn-primary" type="button">下一步 →</button>
+      </div>
+    </main>
+
+    <dialog id="zoom-dialog">
+      <div class="zoom-head">
+        <strong id="zoom-title">截圖預覽</strong>
+        <button id="zoom-close-btn" class="btn" type="button">關閉 ✕</button>
+      </div>
+      <img id="zoom-img" src="" alt="放大截圖" />
+    </dialog>
+
+    <script>
+      (function () {
+        const stepCards = Array.from(document.querySelectorAll('.step-card'));
+        const TOTAL_STEPS = stepCards.length;
+        let slideMode = false;
+        let currentSlide = 0;
+
+        const body = document.body;
+        const toggleModeBtn = document.getElementById('toggle-mode-btn');
+        const toggleFontBtn = document.getElementById('toggle-font-btn');
+        const prevBtn = document.getElementById('prev-slide-btn');
+        const nextBtn = document.getElementById('next-slide-btn');
+        const slideStatus = document.getElementById('slide-status');
+        const jumpPills = Array.from(document.querySelectorAll('.jump-pill'));
+
+        function setSlide(idx) {
+          currentSlide = Math.max(0, Math.min(TOTAL_STEPS - 1, idx));
+          stepCards.forEach((card, i) => {
+            card.classList.toggle('slide-active', i === currentSlide);
+          });
+          jumpPills.forEach((pill, i) => {
+            pill.classList.toggle('current', i === currentSlide);
+          });
+          if (slideStatus) {
+            const activeCard = stepCards[currentSlide];
+            const kickerEl = activeCard ? activeCard.querySelector('.step-kicker') : null;
+            const label = kickerEl ? kickerEl.textContent.split('·')[0].trim() : `STEP ${currentSlide}`;
+            slideStatus.textContent = `${label}（${currentSlide + 1} / ${TOTAL_STEPS}）`;
+          }
+          if (prevBtn) prevBtn.disabled = currentSlide === 0;
+          if (nextBtn) nextBtn.disabled = currentSlide === TOTAL_STEPS - 1;
+        }
+
+        if (toggleModeBtn) {
+          toggleModeBtn.addEventListener('click', () => {
+            slideMode = !slideMode;
+            body.classList.toggle('slide-mode', slideMode);
+            toggleModeBtn.classList.toggle('active', slideMode);
+            toggleModeBtn.textContent = slideMode ? '切換為：全頁捲動模式' : '切換為：逐步簡報模式';
+            if (slideMode) {
+              setSlide(currentSlide);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+
+        if (toggleFontBtn) {
+          toggleFontBtn.addEventListener('click', () => {
+            const nextLarge = !body.classList.contains('large-text');
+            body.classList.toggle('large-text', nextLarge);
+            toggleFontBtn.classList.toggle('active', nextLarge);
+            toggleFontBtn.textContent = nextLarge ? '恢復一般字級' : '投影大字模式';
+          });
+        }
+
+        jumpPills.forEach((pill) => {
+          pill.addEventListener('click', (e) => {
+            const idx = Number(pill.dataset.jump || 0);
+            if (slideMode) {
+              e.preventDefault();
+              setSlide(idx);
+            }
+          });
+        });
+
+        if (prevBtn) prevBtn.addEventListener('click', () => setSlide(currentSlide - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => setSlide(currentSlide + 1));
+
+        document.addEventListener('keydown', (e) => {
+          if (!slideMode) return;
+          if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+          if (e.key === 'ArrowRight') setSlide(currentSlide + 1);
+          else if (e.key === 'ArrowLeft') setSlide(currentSlide - 1);
+        });
+
+        // Prompts
+        const styleSelect = document.getElementById('teach-style');
+        const promptAEl = document.getElementById('teach-prompt-a');
+        const promptBEl = document.getElementById('teach-prompt-b');
+
+        function renderTeachPrompts() {
+          const style = (styleSelect && styleSelect.value) || '立體紙雕繪本風格（Paper-cut 3D Storybook）';
+          if (promptAEl) {
+            promptAEl.textContent = [
+              `請參考我上傳的這張 SantaCode ASCII 聖誕賀卡的構圖、主題物件與色彩氛圍，將它重新繪製成一張精緻的「${style}」聖誕節插畫賀卡。`,
+              `要求：`,
+              `1. 保留原圖的核心視覺元素（發光聖誕樹、右上角彎月、港灣波浪倒影與樹下禮物盒）與整體夜色配色基調。`,
+              `2. 在賀卡適當留白處，使用筆畫正確且清晰的繁體中文印上標題「高雄港星夜聖誕樹」與祝福文字「嗨 @gdg-friend！祝你 2027 零 Bug、PR 秒過、部署順利！」。`,
+              `3. 角落以質感燙金小字標註「SantaCode 2026 · From @example-santa to @gdg-friend」。`,
+              `4. 整體光影溫暖、細節清晰，文字不可重疊或被圖案遮擋。`,
+            ].join('\n');
+          }
+          if (promptBEl) {
+            promptBEl.textContent = [
+              `以下是一位工程師寫程式產出的純文字 ASCII 聖誕賀卡內容。請解讀其中的畫面意象與祝福文字，將這張文字賀卡轉化為一張「${style}」的高畫質視覺聖誕賀卡。`,
+              `請在畫面留白處以筆畫正確的繁體中文完整呈現標題「高雄港星夜聖誕樹」與祝福語「嗨 @gdg-friend！祝你 2027 零 Bug、PR 秒過、部署順利！」，並加上「GDG Kaohsiung · SantaCode 2026」落款。`,
+              ``,
+              `【文字賀卡原文】：`,
+              `<請貼上禮物資料夾內 from_<原作者>_output.txt 的內容>`,
+            ].join('\n');
+          }
+        }
+
+        if (styleSelect) {
+          styleSelect.addEventListener('change', renderTeachPrompts);
+        }
+        renderTeachPrompts();
+
+        async function copyTextSafe(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              // fallback below for local file:// restrictions
+            }
+          }
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch {
+            ok = false;
+          }
+          ta.remove();
+          return ok;
+        }
+
+        [
+          ['copy-gcloud-btn', 'teach-prompt-gcloud', 'copy-gcloud-status'],
+          ['copy-a-btn', 'teach-prompt-a', 'copy-a-status'],
+          ['copy-b-btn', 'teach-prompt-b', 'copy-b-status'],
+          ['copy-c1-btn', 'teach-prompt-c1', 'copy-c1-status'],
+          ['copy-c2-btn', 'teach-prompt-c2', 'copy-c2-status'],
+        ].forEach(([btnId, preId, statusId]) => {
+          const btn = document.getElementById(btnId);
+          const pre = document.getElementById(preId);
+          const status = document.getElementById(statusId);
+          if (!btn || !pre || !status) return;
+          btn.addEventListener('click', async () => {
+            const ok = await copyTextSafe(pre.textContent || '');
+            status.textContent = ok ? '已複製到剪貼簿，可直接貼進 Vertex AI Studio' : '無法自動複製，請手動選取上方文字複製';
+          });
+        });
+
+        // Auto-detect screenshots + click-to-zoom dialog
+        const zoomDialog = document.getElementById('zoom-dialog');
+        const zoomImg = document.getElementById('zoom-img');
+        const zoomTitle = document.getElementById('zoom-title');
+        const zoomClose = document.getElementById('zoom-close-btn');
+
+        document.querySelectorAll('.shot-slot').forEach((slot) => {
+          const img = slot.querySelector('.shot-img');
+          if (!img) return;
+          const markLoaded = () => {
+            if (img.naturalWidth > 0) slot.classList.add('has-image');
+          };
+          const markMissing = () => {
+            slot.classList.remove('has-image');
+          };
+          img.addEventListener('load', markLoaded);
+          img.addEventListener('error', markMissing);
+          if (img.complete) {
+            if (img.naturalWidth > 0) markLoaded();
+            else markMissing();
+          }
+          img.addEventListener('click', () => {
+            if (!zoomDialog || !zoomImg) return;
+            zoomImg.src = img.src;
+            zoomImg.alt = img.alt;
+            if (zoomTitle) zoomTitle.textContent = img.alt;
+            zoomDialog.showModal();
+          });
+        });
+
+        if (zoomClose && zoomDialog) {
+          zoomClose.addEventListener('click', () => zoomDialog.close());
+          zoomDialog.addEventListener('click', (e) => {
+            if (e.target === zoomDialog) zoomDialog.close();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
