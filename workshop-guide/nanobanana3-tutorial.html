@@ -604,8 +604,8 @@
           <div class="toolbar-controls">
             <button id="toggle-mode-btn" class="btn" type="button">切換為：逐步簡報模式</button>
             <button id="toggle-font-btn" class="btn" type="button">投影大字模式</button>
-            <a class="btn btn-primary" href="https://console.cloud.google.com/vertex-ai/studio/multimodal" target="_blank" rel="noopener">
-              開啟 Vertex AI Studio ↗
+            <a class="btn btn-primary" href="https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&amp;region=global" target="_blank" rel="noopener">
+              開啟 Gemini Platform Studio ↗
             </a>
           </div>
         </div>
@@ -615,9 +615,9 @@
           <a class="jump-pill" href="#step-2" data-jump="2">2. 建專案連帳單</a>
           <a class="jump-pill" href="#step-2b" data-jump="3">2B. gcloud CLI / AI 建專案</a>
           <a class="jump-pill" href="#step-3" data-jump="4">3. 啟用 API</a>
-          <a class="jump-pill" href="#step-4" data-jump="5">4. 取賀卡素材</a>
+          <a class="jump-pill" href="#step-4" data-jump="5">4. 複製文字賀卡</a>
           <a class="jump-pill" href="#step-5" data-jump="6">5. Studio 4 項設定</a>
-          <a class="jump-pill" href="#step-6" data-jump="7">6. 上傳生圖</a>
+          <a class="jump-pill" href="#step-6" data-jump="7">6. 貼上文字文轉圖</a>
           <a class="jump-pill" href="#step-7" data-jump="8">7. 局部編修與保存</a>
           <a class="jump-pill" href="#step-8" data-jump="9">排解表</a>
         </nav>
@@ -629,7 +629,7 @@
         <h1>GCP Vertex AI Studio × Nano Banana 3 實戰投影教學</h1>
         <p>
           本文件為離線單檔 HTML 教材（支援直接以 <code>file://</code> 開啟，不依賴外部伺服器）。活動當天請搭配現場發放的
-          <strong>$5 美元 Google Cloud 限時抵免額</strong>，帶領會眾從零完成專案建立、API 啟用與瀏覽器生圖。
+          <strong>$5 美元 Google Cloud 限時抵免額</strong>，帶領會眾免下載圖片、免上傳檔案，只要複製純文字就能讓 Nano Banana 3 現場展現文轉圖威力。
         </p>
         <div class="hero-links">
           <a class="btn" href="../docs/2026/workshop.html" target="_blank" rel="noopener">開啟會眾版工作坊網頁（docs/2026/workshop.html）</a>
@@ -655,7 +655,7 @@
           <div class="info-box">
             <h3>第一次使用 GCP 的會眾（新手）</h3>
             <ul>
-              <li>Google Cloud 的所有應用程式介面（Application Programming Interface，包含 Vertex AI API）與額度都必須掛在<strong>專案（Project）</strong>底下才能啟用。</li>
+              <li>Google Cloud 的所有應用程式介面（Application Programming Interface，含 <strong>Agent Platform API</strong> / <code>aiplatform.googleapis.com</code>）與額度都必須掛在<strong>專案（Project）</strong>底下才能啟用。</li>
               <li>領取活動 <code>$5</code> 抵免額後只會建立一個「試用帳單帳戶（Trial Billing Account）」，不會自動幫你開好可用的 Vertex AI 專案。</li>
               <li>首次進入控制台會先跳出國家與服務條款視窗，勾選同意並按 <code>Agree and Continue</code> 後，仍需確認或建立專案並連結該帳單。</li>
             </ul>
@@ -712,19 +712,19 @@
         </div>
 
         <ol class="action-list">
-          <li>點擊控制台左上角 <code>Google Cloud</code> 標誌旁邊的<strong>專案下拉選單（Select a project）</strong>，在彈出視窗右上角點擊 <strong>New Project（新增專案）</strong>。</li>
-          <li>輸入 Project name：<code>santacode-2026</code>（若被要求選擇 Location，保持預設 <code>No organization</code>）。</li>
-          <li><strong>最關鍵欄位 — Billing account（帳單帳戶）</strong>：展開確認已選中剛剛領取的 <strong>$5 活動試用帳單帳戶（Trial Billing Account）</strong>，確認無誤後點擊 <strong>Create</strong>。</li>
-          <li>等待右上角小鈴鐺通知建立完成（約 10 至 15 秒），點擊通知內的 <strong>Select Project</strong> 切換至 <code>santacode-2026</code>；接著點左上角漢堡選單 → <strong>Billing → Credits（抵免額）</strong>，確認畫面上顯示 <strong>$5</strong> 額度且已套用到本專案。</li>
+          <li>點擊控制台左上角 <code>Google Cloud</code> 標誌旁邊的<strong>專案下拉選單</strong>，在彈出視窗右上角點擊<strong>新增專案（New Project）</strong>（直達網址：<code>console.cloud.google.com/projectcreate</code>）。</li>
+          <li><strong>專案名稱 *</strong>：填入 <code>santacode-2026</code>（右側可點<strong>編輯</strong>確認專案 ID）；<strong>父項資源 *</strong>保持預設<strong><code>無組織</code></strong>。</li>
+          <li>點擊<strong>建立</strong>（註：個人無組織帳號在只有一組預設帳單時，建立頁不會顯示帳單下拉選單；若你的帳號同時有信用卡帳單與活動試用帳單，頁面出現欄位時請選 <code>$5</code> 試用帳單）。</li>
+          <li>等待約 10 至 15 秒建立完成並切換至新專案後，點左上角漢堡選單 → <strong>帳單（Billing）→ 帳戶管理 / 抵免額</strong>，確認該專案連結的是 <strong>$5 活動試用帳單帳戶</strong>。</li>
         </ol>
 
         <figure class="shot-slot" data-shot="step-02-new-project-billing.png">
-          <img class="shot-img" src="./screenshots/step-02-new-project-billing.png" alt="建立 santacode-2026 專案與 Billing Credits 連結確認" />
+          <img class="shot-img" src="./screenshots/step-02-new-project-billing.png" alt="Google Cloud 新增專案（santacode-2026 與父項資源無組織）實機畫面" />
           <div class="shot-placeholder">
             <strong>截圖槽位 2：<code>./screenshots/step-02-new-project-billing.png</code></strong>
-            <span>建議擷取：New Project 表單中 Project name 與 Billing account 選取欄位，或 Billing → Credits 確認頁面。</span>
+            <span>建議擷取：新增專案（New Project）表單實機畫面。</span>
           </div>
-          <figcaption class="shot-caption">圖 2：建立專案 <code>santacode-2026</code> 並確認連結至 $5 美元活動帳單帳戶</figcaption>
+          <figcaption class="shot-caption">圖 2：Google Cloud 控制台「新增專案」畫面（填寫專案名稱、維持父項資源「無組織」並點擊「建立」）</figcaption>
         </figure>
       </section>
 
@@ -775,8 +775,8 @@
    - gcloud projects create &lt;PROJECT_ID&gt; --name="SantaCode 2026" --set-as-default --quiet
    - gcloud billing projects link &lt;PROJECT_ID&gt; --billing-account=&lt;BILLING_ACCOUNT_ID&gt; --quiet
    - gcloud services enable aiplatform.googleapis.com --project=&lt;PROJECT_ID&gt; --quiet
-5. 最後執行 gcloud billing projects describe &lt;PROJECT_ID&gt; --format="json(billingAccountName,billingEnabled)" 驗證設定完成，並印出可直接點擊開啟的 Vertex AI Studio 網址：
-   https://console.cloud.google.com/vertex-ai/studio/multimodal?project=&lt;PROJECT_ID&gt;</pre>
+5. 最後執行 gcloud billing projects describe &lt;PROJECT_ID&gt; --format="json(billingAccountName,billingEnabled)" 驗證設定完成，並印出可直接點擊開啟的 Gemini Platform Studio（Nano Banana 3）網址：
+   https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?project=&lt;PROJECT_ID&gt;&amp;model=gemini-nano-banana-3&amp;region=global</pre>
           <div class="copy-msg" id="copy-gcloud-status" aria-live="polite"></div>
         </div>
 
@@ -805,24 +805,24 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         <div class="step-head">
           <div>
             <div class="step-kicker">STEP 3 · 啟用雲端生圖服務</div>
-            <h2>搜尋 Vertex AI（Gemini Platform）並啟用 API</h2>
+            <h2>啟用 Agent Platform API（<code>aiplatform.googleapis.com</code>）</h2>
           </div>
           <span class="step-time">約 2 分鐘</span>
         </div>
 
         <ol class="action-list">
-          <li>確認左上角目前選取的專案確實是 <code>santacode-2026</code>。</li>
-          <li>點擊控制台頂部中央搜尋列，輸入 <code>Vertex AI</code>（或 <code>Gemini Platform</code>），點選 <strong>Vertex AI</strong> 進入儀表板。</li>
-          <li>在儀表板上方或彈出提示點擊 <strong>Enable All Recommended APIs</strong>（或點選 <strong>Vertex AI API</strong> / <code>aiplatform.googleapis.com</code> 的 <strong>Enable</strong> 按鈕），等待約 15 至 30 秒啟用完成。</li>
+          <li>確認左上角目前選取的專案確實是剛建立的新專案。</li>
+          <li>Google Cloud 已將原本的 Vertex AI API 顯示名稱整合為 <strong>Agent Platform API</strong>（底層服務名稱仍為 <code>aiplatform.googleapis.com</code>）。</li>
+          <li><strong>兩種啟用方式（擇一即可）</strong>：進入 <strong>Gemini Platform → Studio</strong> 時，若頁面頂部出現「<strong>啟用 API，即可完整使用平台功能。</strong>」提示列，直接點擊右側藍色 <strong>啟用 API</strong> 按鈕；或在頂部搜尋列輸入 <code>aiplatform.googleapis.com</code> 開啟 <strong>Agent Platform API</strong> 頁面點擊<strong>啟用</strong>（已啟用會顯示綠色「API 已啟用」與「管理」按鈕）。</li>
         </ol>
 
         <figure class="shot-slot" data-shot="step-03-enable-vertex-api.png">
-          <img class="shot-img" src="./screenshots/step-03-enable-vertex-api.png" alt="Vertex AI 儀表板啟用建議 API 畫面" />
+          <img class="shot-img" src="./screenshots/step-03-enable-vertex-api.png" alt="Agent Platform API（aiplatform.googleapis.com）啟用狀態畫面" />
           <div class="shot-placeholder">
             <strong>截圖槽位 3：<code>./screenshots/step-03-enable-vertex-api.png</code></strong>
-            <span>建議擷取：Vertex AI Dashboard 頁面上方的 Enable All Recommended APIs 按鈕位置。</span>
+            <span>建議擷取：Agent Platform API（服務名稱 aiplatform.googleapis.com）頁面。</span>
           </div>
-          <figcaption class="shot-caption">圖 3：在 Vertex AI 儀表板啟用 <code>aiplatform.googleapis.com</code></figcaption>
+          <figcaption class="shot-caption">圖 3：控制台內更名為 <code>Agent Platform API</code>（底層服務名稱仍為 <code>aiplatform.googleapis.com</code>）</figcaption>
         </figure>
       </section>
 
@@ -830,31 +830,31 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
       <section class="step-card" id="step-4" data-step="4">
         <div class="step-head">
           <div>
-            <div class="step-kicker">STEP 4 · 準備交換賀卡素材</div>
-            <h2>從 SantaCode 2026 畫廊下載抽到的賀卡與複製提示詞</h2>
+            <div class="step-kicker">STEP 4 · 準備純文字賀卡素材</div>
+            <h2>從 SantaCode 2026 畫廊一鍵複製純文字賀卡與提示詞</h2>
           </div>
           <span class="step-time">約 3 分鐘</span>
         </div>
 
         <div class="demo-preview-wrap">
-          <img src="../docs/2026/demo-ascii-1024x768.png" alt="SantaCode 2026 範例 ASCII 聖誕賀卡 PNG" />
+          <img src="../docs/2026/demo-ascii-1024x768.png" alt="SantaCode 2026 範例 ASCII 聖誕賀卡視覺預覽" />
           <div class="info-box">
-            <h3>現場操作兩種素材取得方式</h3>
+            <h3>現場操作兩種複製文字方式（免下載與免上傳圖片）</h3>
             <ol class="action-list">
-              <li><strong>方式 A（推薦：圖片＋文字雙重參考）</strong>：打開 <a href="../docs/2026/index.html#card-gallery" target="_blank" rel="noopener">2026 賀卡畫廊</a> 點開自己抽到的卡片彈窗，點「<strong>下載賀卡 PNG</strong>」儲存 <code>card.png</code>，並點「<strong>複製 Nano Banana 3 提示詞</strong>」。</li>
-              <li><strong>方式 B（純文字轉圖片）</strong>：在彈窗點「<strong>禮物資料夾</strong>」開啟 <code>from_&lt;原作者&gt;_output.txt</code>，複製整段 ASCII 純文字。</li>
+              <li><strong>方式 A（推薦：一鍵帶入 ASCII ＋ 祝福語）</strong>：打開 <a href="../docs/2026/index.html#card-gallery" target="_blank" rel="noopener">2026 賀卡畫廊</a> 點開自己抽到的卡片彈窗，直接點擊「<strong>複製 Nano Banana 3 文轉圖提示詞</strong>」（系統已自動將 <code>card.txt</code> 與標題／祝福語打包完成）。</li>
+              <li><strong>方式 B（自選畫風或純複製原文）</strong>：在彈窗點「<strong>前往工作坊美化</strong>」可切換不同繪畫風格並自動載入 <code>card.txt</code>，或點「<strong>禮物資料夾</strong>」複製 <code>card.txt</code> 純文字。</li>
             </ol>
-            <p style="color: var(--text-muted); font-size: 0.9rem;">左側為官方範例 <code>example-santa</code> 算圖結果（主持人現場試範可直接用此圖）。</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">左側為官方範例 <code>example-santa</code> 原本的終端機算圖預覽（僅供視覺對照，現場教學請直接複製純文字體驗文轉圖，不須上傳這張圖片）。</p>
           </div>
         </div>
 
         <figure class="shot-slot" data-shot="step-04-santacode-card.png">
-          <img class="shot-img" src="./screenshots/step-04-santacode-card.png" alt="SantaCode 2026 卡片開箱彈窗與工作坊按鈕" />
+          <img class="shot-img" src="./screenshots/step-04-santacode-card.png" alt="SantaCode 2026 卡片開箱彈窗與複製文轉圖提示詞按鈕" />
           <div class="shot-placeholder">
             <strong>截圖槽位 4：<code>./screenshots/step-04-santacode-card.png</code></strong>
-            <span>建議擷取：2026 官網畫廊點開卡片後的彈窗，標註「下載賀卡 PNG」與「複製 Nano Banana 3 提示詞」按鈕。</span>
+            <span>建議擷取：2026 官網畫廊點開卡片後的彈窗，標註「複製 Nano Banana 3 文轉圖提示詞」與「前往工作坊美化」按鈕。</span>
           </div>
-          <figcaption class="shot-caption">圖 4：SantaCode 2026 畫廊開箱彈窗內的素材下載與提示詞快捷按鈕</figcaption>
+          <figcaption class="shot-caption">圖 4：SantaCode 2026 畫廊開箱彈窗內的純文字複製與工作坊快捷按鈕</figcaption>
         </figure>
       </section>
 
@@ -862,51 +862,51 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
       <section class="step-card" id="step-5" data-step="5">
         <div class="step-head">
           <div>
-            <div class="step-kicker">STEP 5 · 進入 Vertex AI Studio</div>
-            <h2>開啟 Multimodal 工作區並勾選檢查 4 項關鍵設定</h2>
+            <div class="step-kicker">STEP 5 · 進入 Gemini Platform → Studio</div>
+            <h2>開啟統一模型測試區並確認右側「設定」4 個項目</h2>
           </div>
-          <span class="step-time">約 5 分鐘</span>
+          <span class="step-time">約 4 分鐘</span>
         </div>
 
         <p>
-          主線入口：<a href="https://console.cloud.google.com/vertex-ai/studio/multimodal" target="_blank" rel="noopener"><code>https://console.cloud.google.com/vertex-ai/studio/multimodal</code></a>（點選 <strong>Create prompt / Freeform</strong>）；若主控台介面將生圖分類於 Media Studio，可改開
-          <a href="https://console.cloud.google.com/vertex-ai/studio/media" target="_blank" rel="noopener"><code>https://console.cloud.google.com/vertex-ai/studio/media</code></a>。請帶全場逐一核對右側面板這 4 項設定：
+          目前原本的 Vertex AI Studio 與 Media Studio 已整併為單一頁面（<strong>Gemini Platform → Studio → 建構 → 模型</strong>，舊網址 <code>console.cloud.google.com/vertex-ai/studio/multimodal</code> 也會自動導向這裡）。直接點擊直達連結進入 Nano Banana 3：
+          <a href="https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&amp;region=global" target="_blank" rel="noopener"><code>https://console.cloud.google.com/agent-platform/studio/multimodal;mode=prompt?model=gemini-nano-banana-3&amp;region=global</code></a>，並帶全場逐一核對右側<strong>設定</strong>面板這 4 項：
         </p>
 
         <ul class="checklist">
           <li>
             <label>
               <input type="checkbox" />
-              <span><strong>1. Region（區域）</strong>：切為 <code>global</code>（預設區域可能找不到最新模型）</span>
+              <span><strong>1. 模型</strong>：顯示 <code>🍌 Nano Banana 3</code>（選取後下方<code>進階 → 區域</code>會自動鎖定為 <code>global (全球)</code>，無須手動切換）</span>
             </label>
           </li>
           <li>
             <label>
               <input type="checkbox" />
-              <span><strong>2. Model（模型）</strong>：選擇 <code>gemini-nano-banana-3</code>（備援：<code>gemini-nano-banana-2.1</code>）</span>
+              <span><strong>2. 輸出設定 → 輸出</strong>：預設即為 <code>圖像和文字</code>（亦可改選純 <code>圖像</code>）</span>
             </label>
           </li>
           <li>
             <label>
               <input type="checkbox" />
-              <span><strong>3. Response modalities（回應模態）</strong>：務必勾選 <code>Image</code>（或 <code>Text &amp; Image</code>）</span>
+              <span><strong>3. 輸出設定 → 顯示比例 &amp; 輸出解析度</strong>：比例建議選 <code>4:3</code>（或維持<code>自動</code>）；解析度試作選 <code>1K</code>（約 $0.0336 美元／張），定稿再切 <code>2K</code></span>
             </label>
           </li>
           <li>
             <label>
               <input type="checkbox" />
-              <span><strong>4. Aspect Ratio &amp; Image Size</strong>：<code>4:3</code>、先選 <code>1K</code>（約 $0.0336 美元／張），定稿改 <code>2K</code></span>
+              <span><strong>4. 輸出設定 → 輸出格式 &amp; 背景</strong>：格式選 <code>PNG</code>（或<code>自動</code>）；做貼圖時可直接把<strong>背景</strong>改為 <code>透明</code></span>
             </label>
           </li>
         </ul>
 
         <figure class="shot-slot" data-shot="step-05-vertex-studio-settings.png">
-          <img class="shot-img" src="./screenshots/step-05-vertex-studio-settings.png" alt="Vertex AI Studio 右側 Region、Model 與 Response modalities 設定畫面" />
+          <img class="shot-img" src="./screenshots/step-05-vertex-studio-settings.png" alt="Gemini Platform Studio 模型測試區與右側輸出設定實機畫面" />
           <div class="shot-placeholder">
             <strong>截圖槽位 5：<code>./screenshots/step-05-vertex-studio-settings.png</code></strong>
-            <span>建議擷取：Vertex AI Studio Create prompt 畫面右側設定欄（標示 Region=global、Model=gemini-nano-banana-3、Response modalities=Image、1K）。</span>
+            <span>建議擷取：Gemini Platform → Studio（模型測試區）與右側輸出設定面板。</span>
           </div>
-          <figcaption class="shot-caption">圖 5：Vertex AI Studio 右側面板 4 項關鍵參數設定位置</figcaption>
+          <figcaption class="shot-caption">圖 5：Gemini Platform → Studio（<code>模型測試區</code>）與右側 <code>設定 → 輸出設定</code> 面板實拍</figcaption>
         </figure>
       </section>
 
@@ -914,21 +914,21 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
       <section class="step-card" id="step-6" data-step="6">
         <div class="step-head">
           <div>
-            <div class="step-kicker">STEP 6 · 生成第一版美化賀卡</div>
-            <h2>上傳 <code>card.png</code> 並貼上提示詞執行生成</h2>
+            <div class="step-kicker">STEP 6 · 純文字直出第一版美化賀卡（文轉圖）</div>
+            <h2>免上傳圖片！直接貼上文字讓 Nano Banana 3 文轉圖</h2>
           </div>
           <span class="step-time">約 10 分鐘</span>
         </div>
 
         <ol class="action-list">
-          <li>點擊輸入框左側的 <strong><code>+</code>（插入媒體／上傳檔案）</strong>，選取剛才下載的 <code>card.png</code>（若現場示範可直接上傳 <code>docs/2026/demo-ascii-1024x768.png</code>）。</li>
-          <li>從下方選擇畫風並點擊「複製提示詞」，貼進輸入框（注意中文標題與祝福語須使用引號包覆，確保繁體字筆畫正確），點擊 <strong>Submit / Run（▶）</strong>。</li>
+          <li>確認游標點在「請描述您想要的圖像...」輸入框中；<strong>全程不須點擊左下角 <code>+</code> 上傳任何圖片</strong>，直接體驗純文字轉圖片的威力。</li>
+          <li>點選下方「複製範本 A 提示詞」（已完整包含官方範例 <code>example-santa</code> 的 78×28 純文字 ASCII 畫作與祝福語），貼進輸入框後點擊右下角圓形 <strong><code>↑</code>（提交）</strong>。</li>
         </ol>
 
         <div class="info-box">
           <div class="prompt-toolbar">
             <div>
-              <label for="teach-style"><strong>範本 A（上傳圖檔重繪）畫風選擇：</strong></label>
+              <label for="teach-style"><strong>範本 A（純文字 ASCII 直接文轉圖）畫風選擇：</strong></label>
               <select id="teach-style">
                 <option value="立體紙雕繪本風格（Paper-cut 3D Storybook）">立體紙雕繪本風格</option>
                 <option value="溫馨手繪水彩插畫風格（Warm Watercolor Illustration）">溫馨手繪水彩插畫</option>
@@ -945,7 +945,7 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
 
         <div class="info-box">
           <div class="prompt-toolbar">
-            <strong>範本 B（不傳圖，貼上純文字 <code>from_&lt;原作者&gt;_output.txt</code> 直接轉圖）：</strong>
+            <strong>範本 B（純祝福語極簡文轉圖：不貼 ASCII，由模型自由發揮構圖）：</strong>
             <button class="btn" id="copy-b-btn" type="button">複製範本 B 提示詞</button>
           </div>
           <pre id="teach-prompt-b"></pre>
@@ -953,12 +953,12 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         </div>
 
         <figure class="shot-slot" data-shot="step-06-upload-and-generate.png">
-          <img class="shot-img" src="./screenshots/step-06-upload-and-generate.png" alt="在 Vertex AI Studio 上傳範例圖並生成第一張美化賀卡" />
+          <img class="shot-img" src="./screenshots/step-06-upload-and-generate.png" alt="Gemini Platform Studio 生成第一版美化賀卡參考成品示意" />
           <div class="shot-placeholder">
             <strong>截圖槽位 6：<code>./screenshots/step-06-upload-and-generate.png</code></strong>
-            <span>建議擷取：已上傳 demo-ascii-1024x768.png、貼上提示詞並成功生出第一版聖誕賀卡的對話畫面。</span>
+            <span>參考畫面：純文字提示詞生成之第一版聖誕賀卡成果與右側 1K 輸出設定（目前實拍為先前附圖重繪版本，實作純文轉圖時略過左上縮圖即可）。</span>
           </div>
-          <figcaption class="shot-caption">圖 6：上傳 ASCII PNG 參考圖並於對話視窗生成第一張美化聖誕賀卡</figcaption>
+          <figcaption class="shot-caption">圖 6：參考成品示意（目前實拍為先前附圖重繪版本，改採純文字文轉圖流程時無須上傳圖片縮圖即可產出同等級美化賀卡）</figcaption>
         </figure>
       </section>
 
@@ -995,7 +995,7 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         </div>
 
         <div class="callout-ok">
-          <strong>定稿下載與自由分享原則：</strong>確認滿意後將右側 <code>Image Size</code> 調為 <code>2K</code> 再生成最終版，移至圖片上方點擊下載儲存 PNG（亦可點右上角 <code>&lt;/&gt; Get Code</code> 查看 Python／JavaScript 程式呼叫寫法）。<strong>成品完全由會眾自由保存或分享，不強制貼回開獎 Issue。</strong>
+          <strong>定稿下載、透明背景與自由分享原則：</strong>若要快速製作去背貼圖，也可直接在右側<strong><code>輸出設定 → 背景</code></strong>下拉選單切換為<strong><code>透明</code></strong>。確認滿意後將<strong><code>輸出解析度</code></strong>調為 <code>2K</code> 再生成最終版，下載儲存 PNG（亦可點右側設定標題列的 <strong><code>&lt;&gt;</code>（查看程式碼）</strong>取得 Python／JavaScript 程式呼叫寫法）。<strong>成品完全由會眾自由保存或分享，不強制貼回開獎 Issue。</strong>
         </div>
 
         <figure class="shot-slot" data-shot="step-07-multiturn-and-download.png">
@@ -1029,19 +1029,19 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
             </thead>
             <tbody>
               <tr>
-                <td><strong>模型選單找不到 <code>gemini-nano-banana-3</code></strong></td>
-                <td>Region 停在單一區域（如 <code>us-central1</code>）或帳單未連結</td>
-                <td>右側 Region 改選 <code>global</code>；確認左上專案為 <code>santacode-2026</code> 且已連結 $5 帳單；備援改選 <code>gemini-nano-banana-2.1</code>。</td>
+                <td><strong>模型選單找不到 <code>Nano Banana 3</code></strong></td>
+                <td>未開啟圖像模型篩選或專案未連結帳單</td>
+                <td>點右側<strong>模型</strong>抽屜切換到<strong><code>圖像</code></strong>分類標籤，即會看到 <code>🍌 Nano Banana 3</code>（選取後會自動鎖定區域 <code>global</code>）；備援可選同分類的 <code>Nano Banana 2.1</code>。</td>
               </tr>
               <tr>
                 <td><strong>跳出 <code>429 RESOURCE_EXHAUSTED</code></strong></td>
                 <td>同時間全場密集送出請求達每分鐘速率上限</td>
-                <td>等候 10 至 20 秒重送，將 Image Size 保持 <code>1K</code>，或改用 <code>gemini-nano-banana-2.1</code>。</td>
+                <td>等候 10 至 20 秒重送，將<code>輸出解析度</code>保持 <code>1K</code>，或改用 <code>Nano Banana 2.1</code>（<code>gemini-nano-banana-2.1</code>）。</td>
               </tr>
               <tr>
                 <td><strong>誤開 <code>aistudio.google.com</code> 無法生圖</strong></td>
                 <td>Nano Banana 3 沒有免費層，Google AI Studio 未扣到 GCP 抵免額</td>
-                <td>請切換網址至 <code>console.cloud.google.com/vertex-ai/studio/multimodal</code>。</td>
+                <td>請改開 <code>console.cloud.google.com/agent-platform/studio/multimodal</code> 才會扣除現場 $5 抵免額。</td>
               </tr>
               <tr>
                 <td><strong>畫面要求輸入信用卡（$300 試用頁）</strong></td>
@@ -1049,9 +1049,9 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
                 <td>關閉分頁，改開全新無痕視窗重新開啟活動專屬領券網址並僅登入單一 Gmail。</td>
               </tr>
               <tr>
-                <td><strong>只有輸出文字、沒有輸出圖片</strong></td>
-                <td>右側 <code>Response modalities</code> 漏勾 <code>Image</code></td>
-                <td>於右側面板勾選 <code>Image</code>（或 <code>Text &amp; Image</code>）後再送出一次。</td>
+                <td><strong>只有輸出文字、沒有輸出圖片，或找不到金額</strong></td>
+                <td>右側<code>輸出</code>設定為純文字，或誤看 Studio 左側「用量」頁</td>
+                <td>在右側<strong><code>輸出設定 → 輸出</code></strong>確認為<strong><code>圖像和文字</code></strong>（或<code>圖像</code>）；左側「管理 → 用量」只統計詞元數，查詢實際費用與 $5 額度須至<strong><code>帳單 → 報表 / 抵免額</code></strong>。</td>
               </tr>
             </tbody>
           </table>
@@ -1153,25 +1153,100 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         const promptAEl = document.getElementById('teach-prompt-a');
         const promptBEl = document.getElementById('teach-prompt-b');
 
+        function buildDemoPlainAscii() {
+          const receiver = 'gdg-friend';
+          const W = 78;
+          const H = 28;
+          const grid = Array.from({ length: H }, () => Array.from({ length: W }, () => ' '));
+          let seed = 20261225;
+          for (const ch of receiver) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+          const rand = () => {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 0x100000000;
+          };
+          const put = (x, y, ch) => {
+            if (x >= 0 && x < W && y >= 0 && y < H) grid[y][x] = ch;
+          };
+          for (let y = 1; y < H - 7; y++) {
+            for (let x = 2; x < W - 2; x++) {
+              const p = rand();
+              if (p > 0.986) put(x, y, '*');
+              else if (p > 0.968) put(x, y, '.');
+            }
+          }
+          const moon = ['  .--.', ' /   /', '(   ( ', ' \\   \\', "  '--'"];
+          moon.forEach((row, dy) => {
+            [...row].forEach((ch, dx) => {
+              if (ch !== ' ') put(63 + dx, 2 + dy, ch);
+            });
+          });
+          const cx = 38;
+          put(cx, 2, '*');
+          put(cx - 1, 3, '\\');
+          put(cx, 3, '|');
+          put(cx + 1, 3, '/');
+          for (let row = 0; row < 15; row++) {
+            const y = 4 + row;
+            const half = Math.floor(row * 1.15) + 1;
+            for (let dx = -half; dx <= half; dx++) {
+              const x = cx + dx;
+              if (dx === -half) put(x, y, '/');
+              else if (dx === half) put(x, y, '\\');
+              else if ((row + Math.abs(dx) * 3) % 7 === 0 && row > 1) put(x, y, 'o');
+              else if ((row * 5 + dx) % 5 === 0) put(x, y, '+');
+              else put(x, y, '*');
+            }
+          }
+          for (let dx = -17; dx <= 17; dx++) put(cx + dx, 19, '=');
+          for (let dy = 0; dy < 2; dy++) {
+            for (let dx = -2; dx <= 2; dx++) put(cx + dx, 20 + dy, '#');
+          }
+          [...'[===]'].forEach((ch, i) => put(cx - 10 + i, 21, ch));
+          [...'[+++]'].forEach((ch, i) => put(cx + 6 + i, 21, ch));
+          for (let x = 2; x < W - 2; x++) put(x, 23, Math.sin(x * 0.35) > 0 ? '~' : '-');
+          const banner = `*** MERRY CHRISTMAS 2026, @${receiver}! ***`;
+          const bx = Math.max(2, Math.floor((W - banner.length) / 2));
+          [...banner].forEach((ch, i) => put(bx + i, 25, ch));
+          const sub = 'GDG Kaohsiung  |  Generated Live in Deno Sandbox  |  Dec 25, 2026';
+          const sx = Math.max(2, Math.floor((W - sub.length) / 2));
+          [...sub].forEach((ch, i) => put(sx + i, 26, ch));
+          for (let x = 1; x < W - 1; x++) {
+            put(x, 0, '=');
+            put(x, H - 1, '=');
+          }
+          for (let y = 1; y < H - 1; y++) {
+            put(0, y, '|');
+            put(W - 1, y, '|');
+          }
+          put(0, 0, '+');
+          put(W - 1, 0, '+');
+          put(0, H - 1, '+');
+          put(W - 1, H - 1, '+');
+          return grid.map((row) => row.join('')).join('\n');
+        }
+
+        const DEMO_PLAIN_ASCII = buildDemoPlainAscii();
+
         function renderTeachPrompts() {
           const style = (styleSelect && styleSelect.value) || '立體紙雕繪本風格（Paper-cut 3D Storybook）';
           if (promptAEl) {
             promptAEl.textContent = [
-              `請參考我上傳的這張 SantaCode ASCII 聖誕賀卡的構圖、主題物件與色彩氛圍，將它重新繪製成一張精緻的「${style}」聖誕節插畫賀卡。`,
+              `以下是一位工程師寫程式產出的純文字 ASCII 聖誕賀卡（文轉圖，免上傳任何圖片）。請直接解讀其中的畫面構圖、主題意象與祝福文字，將它轉化為一張精緻的「${style}」高畫質聖誕節插畫賀卡。`,
               `要求：`,
-              `1. 保留原圖的核心視覺元素（發光聖誕樹、右上角彎月、港灣波浪倒影與樹下禮物盒）與整體夜色配色基調。`,
+              `1. 根據下方 ASCII 字元畫的構圖與物件（發光聖誕樹、右上角彎月、港灣波浪倒影與樹下禮物盒），轉繪出立體層次、豐富細節與溫暖夜色光影。`,
               `2. 在賀卡適當留白處，使用筆畫正確且清晰的繁體中文印上標題「高雄港星夜聖誕樹」與祝福文字「嗨 @gdg-friend！祝你 2027 零 Bug、PR 秒過、部署順利！」。`,
               `3. 角落以質感燙金小字標註「SantaCode 2026 · From @example-santa to @gdg-friend」。`,
-              `4. 整體光影溫暖、細節清晰，文字不可重疊或被圖案遮擋。`,
+              `4. 文字排版乾淨、清晰可讀，不可重疊或被圖案遮擋。`,
+              ``,
+              `【純文字 ASCII 賀卡原文】：`,
+              DEMO_PLAIN_ASCII,
             ].join('\n');
           }
           if (promptBEl) {
             promptBEl.textContent = [
-              `以下是一位工程師寫程式產出的純文字 ASCII 聖誕賀卡內容。請解讀其中的畫面意象與祝福文字，將這張文字賀卡轉化為一張「${style}」的高畫質視覺聖誕賀卡。`,
-              `請在畫面留白處以筆畫正確的繁體中文完整呈現標題「高雄港星夜聖誕樹」與祝福語「嗨 @gdg-friend！祝你 2027 零 Bug、PR 秒過、部署順利！」，並加上「GDG Kaohsiung · SantaCode 2026」落款。`,
-              ``,
-              `【文字賀卡原文】：`,
-              `<請貼上禮物資料夾內 from_<原作者>_output.txt 的內容>`,
+              `請直接依據以下標題與祝福文字，以「${style}」自由發想構圖並繪製一張高畫質聖誕節插畫賀卡（純文字文轉圖）。`,
+              `請在畫面留白處以筆畫正確且清晰的繁體中文完整呈現標題「高雄港星夜聖誕樹」與祝福文字「嗨 @gdg-friend！祝你 2027 零 Bug、PR 秒過、部署順利！」，並在角落加上燙金小字「SantaCode 2026 · From @example-santa to @gdg-friend」。`,
+              `氛圍提示：溫暖的冬季港灣夜色光影、節慶感滿滿，文字不可與主體重疊。`,
             ].join('\n');
           }
         }
@@ -1219,7 +1294,7 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
           if (!btn || !pre || !status) return;
           btn.addEventListener('click', async () => {
             const ok = await copyTextSafe(pre.textContent || '');
-            status.textContent = ok ? '已複製到剪貼簿，可直接貼進 Vertex AI Studio' : '無法自動複製，請手動選取上方文字複製';
+            status.textContent = ok ? '已複製到剪貼簿，免上傳圖片直接貼進 Gemini Platform Studio 即可文轉圖' : '無法自動複製，請手動選取上方文字複製';
           });
         });
 

@@ -17,7 +17,7 @@
   1. **交換程式碼與開獎**：雲端沙盒自動配對執行，約 30 秒產出每個人的 ASCII PNG 賀卡與文字輸出。
   2. **上台分享程式碼**：大家輪流介紹自己的程式碼巧思與生成邏輯。
   3. **發放 $5 美元 GCP 限時抵免額**：現場協助領取並啟用 Vertex AI API。
-  4. **GCP Gemini Platform（Vertex AI Studio × Nano Banana 3）工作坊**：100% 純瀏覽器操作 `gemini-nano-banana-3`，將抽到的文字／ASCII 賀卡美化成圖片賀卡（成品由會眾自由保存或分享，不強制回貼開獎 Issue）。
+  4. **GCP Gemini Platform（Vertex AI Studio × Nano Banana 3）工作坊**：100% 純瀏覽器操作 `gemini-nano-banana-3`，**免上傳圖片、只要複製文字即可直接文轉圖（Text-to-Image）**，體驗模型把純文字 ASCII 與祝福語化為插畫賀卡的威力（成品由會眾自由保存或分享，不強制回貼開獎 Issue）。
   5. **活動結束**：自由交流與大合照。
 - **統一語言與檔名**：`2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`，二擇一）
 
@@ -168,7 +168,7 @@ This year unifies on **JavaScript / TypeScript** (`card.js` or `card.ts`), execu
   1. **Code Exchange**: Sandboxed reveal generating personalized ASCII PNG cards and text output.
   2. **Code Show-and-Tell**: Attendees present their code and design choices on stage.
   3. **$5 USD GCP Credit**: Distribute limited-time event credits and enable Vertex AI API.
-  4. **Vertex AI Studio × Nano Banana 3 Workshop**: 100% browser-based transformation of exchanged ASCII/text cards into illustrated cards via `gemini-nano-banana-3` (sharing results back to the reveal Issue is strictly optional).
+  4. **Gemini Platform Studio × Nano Banana 3 Workshop**: 100% browser-based, **text-to-image only (no image upload required)**—simply copy your exchanged plain-text ASCII card into `gemini-nano-banana-3` to experience direct text-to-image card generation (sharing results back to the reveal Issue is strictly optional).
   5. **Event Wrap-up**: Networking and group photo.
 - **Unified Submission File**: `2026/submissions/<YOUR_GITHUB_ID>/card.js` (or `card.ts`)
 
