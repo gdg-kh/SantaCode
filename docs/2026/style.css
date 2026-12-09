@@ -81,7 +81,8 @@
   }
 
   button,
-  input {
+  input,
+  select {
     font: inherit;
     color: inherit;
   }
@@ -113,7 +114,7 @@
     color: var(--text-primary);
   }
 
-  :where(a:any-link, button, input, summary, [tabindex='0']):focus-visible {
+  :where(a:any-link, button, input, select, summary, [tabindex='0']):focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 3px;
   }
@@ -1245,6 +1246,289 @@
     font-size: var(--text-sm);
   }
 
+  .modal-copy-status {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  /* 5-Stage Rundown & Workshop Page Components */
+  .workshop-hero h1 {
+    font-size: clamp(2rem, 6vw, 4.25rem);
+    line-height: 1.08;
+  }
+
+  .workshop-back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 1.15rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .workshop-back-link:hover {
+    text-decoration: underline;
+  }
+
+  .rundown-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rundown-card {
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .section-band:not(.section-band-surface) .rundown-card {
+    background-color: var(--bg-surface);
+  }
+
+  .rundown-step-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .rundown-card h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+
+  .rundown-card p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .param-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .param-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: var(--text-sm);
+  }
+
+  .param-table caption {
+    padding: 0.9rem 1.05rem 0.6rem;
+    text-align: left;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .param-table th,
+  .param-table td {
+    padding: 0.72rem 1.05rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .param-table th {
+    color: var(--gold);
+    font-weight: 700;
+    background-color: rgba(5, 16, 13, 0.45);
+    white-space: nowrap;
+  }
+
+  .param-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .param-table td:last-child {
+    color: var(--text-muted);
+  }
+
+  .param-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .personalizer-card {
+    margin-top: 1.75rem;
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .form-field-wide {
+    grid-column: span 3;
+  }
+
+  .form-field label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .form-field input,
+  .form-field select {
+    width: 100%;
+    min-block-size: 40px;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-code);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+  }
+
+  .form-field input {
+    font-family: var(--font-mono);
+  }
+
+  .form-field input:hover,
+  .form-field select:hover {
+    border-color: var(--text-muted);
+  }
+
+  .prompt-stack {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .prompt-card {
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    min-width: 0;
+  }
+
+  .prompt-card h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .prompt-card-hint {
+    margin-top: 0.25rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .prompt-card pre {
+    margin-top: 0.75rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .ws-faq-list {
+    margin-top: 1.5rem;
+    padding-top: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .gcloud-shortcut-card {
+    margin-top: 2rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .gcloud-shortcut-card h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .gcloud-install-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .gcloud-install-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .gcloud-install-item strong {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .gcloud-prompt-box h4 {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .gcloud-prompt-box pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .gcloud-manual-details {
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: none;
+    padding-top: 0.35rem;
+  }
+
+  .gcloud-manual-details pre {
+    margin-top: 0.65rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  @media (max-width: 1024px) {
+    .rundown-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-field-wide {
+      grid-column: span 2;
+    }
+  }
+
   @media (max-width: 860px) {
     .howto-grid {
       grid-template-columns: minmax(0, 1fr);
@@ -1330,6 +1614,16 @@
       flex: 1 1 100%;
       text-align: left;
       white-space: normal;
+    }
+
+    .rundown-grid,
+    .form-grid,
+    .gcloud-install-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-field-wide {
+      grid-column: span 1;
     }
   }
 

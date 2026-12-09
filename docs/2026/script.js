@@ -105,6 +105,7 @@ const TRANSLATIONS = {
       '寫一支 <code>card.js</code> 印出聖誕卡，12/24 23:59 前發 PR，讓你的禮物與 ID 放上聖誕樹下，12/25 19:00 現場開獎交換。',
     cta_register: '報名 12/25 現場活動 ↗',
     cta_how_to: '看四步驟玩法',
+    cta_workshop: 'Nano Banana 3 工作坊',
     cta_archive_2025: '瀏覽 2025 交換回顧 (15 棵樹)',
     hero_schedule:
       'GDG Kaohsiung · JS / TS (Deno) · 投稿截止 2026/12/24 23:59 · 現場開獎 2026/12/25 19:00',
@@ -142,9 +143,9 @@ const TRANSLATIONS = {
     step3_title: '開啟 GitHub Issues 通知',
     step3_desc:
       '在專案右上角點選 Watch → Custom → 勾選 Issues，12/25 開獎時就能第一時間收到屬於你的交換結果。',
-    step4_title: '12/25 (五) 19:00 現場開獎與秀作品',
+    step4_title: '12/25 (五) 19:00 現場開獎、分享與 Nano Banana 3 工作坊',
     step4_desc:
-      '請先至 <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung 活動頁報名</a>。活動現場由主持人觸發雲端交換，所有賀卡會依輸出自動轉成 PNG 圖檔並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。',
+      '請先至 <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung 活動頁報名</a>。現場依序進行開獎交換、上台分享程式碼、領取 $5 美元 GCP 限時抵免額，以及純瀏覽器 <a href="./workshop.html">Vertex AI Studio × Nano Banana 3 賀卡美化工作坊</a>。',
     starter_caption: '最小可執行範本：<code>card.js</code>',
     btn_copy_starter: '複製範本',
     copied_ok: '已複製 card.js 範本到剪貼簿',
@@ -161,13 +162,39 @@ const TRANSLATIONS = {
       '先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 challenges/2026-card/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。',
     btn_open_readme: '前往 GitHub README 看完整規格 ↗',
     btn_fork_now: '直接 Fork 專案 ↗',
+    agenda_title: '12/25 現場活動流程與 Nano Banana 3 工作坊',
+    agenda_desc:
+      '當天除了交換與分享彼此的 JS/TS 賀卡程式，也會發放每人 $5 美元 GCP 限時抵免額，帶大家在瀏覽器透過 Vertex AI Studio（<code>gemini-nano-banana-3</code>）把收到的文字賀卡美化成圖片賀卡；成品完全由你自由保存或分享，不強制回貼開獎 Issue。',
+    agenda_s1_num: '階段 1',
+    agenda_s1_title: '交換程式碼',
+    agenda_s1_desc: '雲端沙盒自動配對執行，約 30 秒完成開獎並產生 ASCII PNG 與文字輸出。',
+    agenda_s2_num: '階段 2',
+    agenda_s2_title: '上台分享程式碼',
+    agenda_s2_desc: '參與者輪流上台介紹抽到或撰寫的程式巧思、演算法與 AI 協作心得。',
+    agenda_s3_num: '階段 3',
+    agenda_s3_title: '發放 $5 美元 GCP 抵免額',
+    agenda_s3_desc: '無痕視窗登入個人 Gmail 領取限時抵免額，建立專案並啟用 Vertex AI API。',
+    agenda_s4_num: '階段 4',
+    agenda_s4_title: 'Nano Banana 3 工作坊',
+    agenda_s4_desc: '純瀏覽器操作 Vertex AI Studio，把收到的文字／ASCII 賀卡轉繪為視覺賀卡。',
+    agenda_s5_num: '階段 5',
+    agenda_s5_title: '活動結束',
+    agenda_s5_desc: '自由交流、大合照。美化圖片可自行珍藏、公開分享，或自由決定是否貼回開獎 Issue。',
+    agenda_cta_workshop: '開啟 Nano Banana 3 工作坊手冊 →',
+    agenda_cta_studio: '前往 Vertex AI Studio ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
     footer_link_register: '現場活動報名 ↗',
     footer_link_2025: '2025 交換回顧',
+    footer_link_workshop: 'Nano Banana 3 工作坊',
     modal_open_png: '開啟原尺寸 PNG ↗',
+    modal_download_png: '下載賀卡 PNG',
+    modal_copy_prompt: '複製 Nano Banana 3 提示詞',
+    modal_open_workshop: '前往工作坊美化 ↗',
     modal_open_code: '查看原作者程式碼 ↗',
     modal_open_repo: '禮物資料夾 ↗',
     modal_close_label: '關閉視窗',
+    modal_prompt_copied: '已複製 Nano Banana 3 提示詞，可貼進 Vertex AI Studio 使用',
+    modal_prompt_copy_fail: '無法自動複製提示詞，請點擊「前往工作坊美化」複製範本',
   },
   en: {
     html_lang: 'en',
@@ -176,6 +203,7 @@ const TRANSLATIONS = {
       'Write a <code>card.js</code> that prints a holiday card, open a PR by Dec 24 23:59 to place your gift under the tree, and reveal live on Dec 25 at 19:00.',
     cta_register: 'RSVP for Dec 25 Event ↗',
     cta_how_to: 'See how to play',
+    cta_workshop: 'Nano Banana 3 Workshop',
     cta_archive_2025: 'Browse 2025 archive (15 trees)',
     hero_schedule:
       'GDG Kaohsiung · JS / TS (Deno) · Cutoff 2026/12/24 23:59 · Live Reveal 2026/12/25 19:00',
@@ -213,9 +241,9 @@ const TRANSLATIONS = {
     step3_title: 'Enable GitHub Issues notifications',
     step3_desc:
       'Select Watch → Custom → Issues on the repository so you receive your exchange match as soon as the reveal runs.',
-    step4_title: 'Join the live reveal on Dec 25 at 19:00',
+    step4_title: 'Join the live reveal, code sharing & Nano Banana 3 workshop on Dec 25 at 19:00',
     step4_desc:
-      'Please <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">RSVP on the GDG Kaohsiung event page</a> first. The host triggers the cloud shuffle live, auto-rendering PNG cards in GitHub Issues and this gallery for on-site show-and-tell.',
+      'Please <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">RSVP on the GDG Kaohsiung event page</a> first. Live stages cover the cloud exchange, code show-and-tell, claiming the $5 USD GCP credit, and a 100% browser <a href="./workshop.html">Vertex AI Studio × Nano Banana 3 workshop</a>.',
     starter_caption: 'Minimal runnable starter: <code>card.js</code>',
     btn_copy_starter: 'Copy starter',
     copied_ok: 'Starter card.js copied to clipboard',
@@ -232,13 +260,39 @@ const TRANSLATIONS = {
       'Run <code>node card.js friend</code> to inspect stdout, then run <code>python3 challenges/2026-card/validator.py &lt;YOUR_DIR&gt; --render-check /tmp/preview</code> to validate and render an auto-sized preview PNG.',
     btn_open_readme: 'Read full spec in GitHub README ↗',
     btn_fork_now: 'Fork repository ↗',
+    agenda_title: 'Dec 25 Live Agenda & Nano Banana 3 Workshop',
+    agenda_desc:
+      'After exchanging cards and sharing JS/TS code on stage, each attendee receives a $5 USD limited-time GCP credit to transform their ASCII text card into illustrated artwork via Vertex AI Studio (<code>gemini-nano-banana-3</code>) in the browser. Sharing results back to the reveal Issue is strictly optional.',
+    agenda_s1_num: 'Stage 1',
+    agenda_s1_title: 'Code Exchange',
+    agenda_s1_desc: 'Cloud sandbox runs every script and renders personalized ASCII PNG cards in ~30 seconds.',
+    agenda_s2_num: 'Stage 2',
+    agenda_s2_title: 'Code Show-and-Tell',
+    agenda_s2_desc: 'Attendees present their algorithms, ANSI palettes, and AI-assisted coding workflows.',
+    agenda_s3_num: 'Stage 3',
+    agenda_s3_title: '$5 GCP Credit',
+    agenda_s3_desc: 'Claim the event voucher in an Incognito personal Gmail window and enable Vertex AI API.',
+    agenda_s4_num: 'Stage 4',
+    agenda_s4_title: 'Nano Banana 3 Workshop',
+    agenda_s4_desc: 'Browser-only Vertex AI Studio workflow to beautify your exchanged ASCII text card.',
+    agenda_s5_num: 'Stage 5',
+    agenda_s5_title: 'Event Wrap-up',
+    agenda_s5_desc: 'Networking and group photo. Keep your artwork privately or share it wherever you prefer.',
+    agenda_cta_workshop: 'Open Nano Banana 3 Workshop Guide →',
+    agenda_cta_studio: 'Open Vertex AI Studio ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
     footer_link_register: 'RSVP for Live Event ↗',
     footer_link_2025: '2025 Archive',
+    footer_link_workshop: 'Nano Banana 3 Workshop',
     modal_open_png: 'Open full-size PNG ↗',
+    modal_download_png: 'Download PNG',
+    modal_copy_prompt: 'Copy Nano Banana 3 Prompt',
+    modal_open_workshop: 'Open Workshop ↗',
     modal_open_code: 'View author source code ↗',
     modal_open_repo: 'Gift folder ↗',
     modal_close_label: 'Close dialog',
+    modal_prompt_copied: 'Nano Banana 3 prompt copied—paste it into Vertex AI Studio.',
+    modal_prompt_copy_fail: 'Unable to copy automatically; click Open Workshop instead.',
   },
   ja: {
     html_lang: 'ja',
@@ -247,6 +301,7 @@ const TRANSLATIONS = {
       '<code>card.js</code> を書いて 12/24 23:59 までに PR を送ると、クリスマスツリーの下にあなたのギフトと ID が並びます。12/25 19:00 に会場で公開交換します。',
     cta_register: '12/25 会場参加登録 ↗',
     cta_how_to: '参加手順を見る',
+    cta_workshop: 'Nano Banana 3 ワークショップ',
     cta_archive_2025: '2025 アーカイブ (15本)',
     hero_schedule:
       'GDG Kaohsiung · JS / TS (Deno) · 締切 2026/12/24 23:59 · 公開 2026/12/25 19:00',
@@ -284,9 +339,9 @@ const TRANSLATIONS = {
     step3_title: 'GitHub Issues の通知を有効化',
     step3_desc:
       'リポジトリ右上の Watch → Custom → Issues を有効にすると、12/25 の公開時に交換結果をすぐ受け取れます。',
-    step4_title: '12/25 (金) 19:00 会場で交換と作品紹介',
+    step4_title: '12/25 (金) 19:00 会場交換・発表 & Nano Banana 3 ワークショップ',
     step4_desc:
-      '事前に <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung イベントページで参加登録</a>してください。会場で主催者がシャッフルを実行し、出力に合わせて自動生成した PNG カードを GitHub Issues と本ページで公開して作品を紹介し合います。',
+      '事前に <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung イベントページで参加登録</a>してください。当日は抽選・コード発表に続き、$5 USD GCP クレジットを使ったブラウザ完結の <a href="./workshop.html">Vertex AI Studio × Nano Banana 3 ワークショップ</a>を実施します。',
     starter_caption: '最小構成テンプレート：<code>card.js</code>',
     btn_copy_starter: 'コピー',
     copied_ok: 'card.js テンプレートをクリップボードにコピーしました',
@@ -303,13 +358,39 @@ const TRANSLATIONS = {
       '<code>node card.js friend</code> で出力を確認した後、<code>python3 challenges/2026-card/validator.py &lt;フォルダ&gt; --render-check /tmp/preview</code> を実行すると検証と PNG プレビューが行えます。',
     btn_open_readme: 'GitHub README で詳細仕様を見る ↗',
     btn_fork_now: 'リポジトリを Fork ↗',
+    agenda_title: '12/25 当日進行 & Nano Banana 3 ワークショップ',
+    agenda_desc:
+      'コード交換と作品紹介の後、$5 USD の期間限定 GCP クレジットを配布し、ブラウザ上の Vertex AI Studio（<code>gemini-nano-banana-3</code>）で受け取った ASCII カードをイラスト化します。完成画像の Issue 投稿は任意です。',
+    agenda_s1_num: 'Stage 1',
+    agenda_s1_title: 'コード交換',
+    agenda_s1_desc: 'クラウドサンドボックスが全員のコードを実行し、約 30 秒で PNG カードを生成します。',
+    agenda_s2_num: 'Stage 2',
+    agenda_s2_title: 'コード紹介タイム',
+    agenda_s2_desc: '参加者が順番にアルゴリズムや配色、AI 協働の工夫を登壇紹介します。',
+    agenda_s3_num: 'Stage 3',
+    agenda_s3_title: '$5 GCP クレジット配布',
+    agenda_s3_desc: 'シークレットウィンドウの個人 Gmail でクレジットを取得し、Vertex AI API を有効化します。',
+    agenda_s4_num: 'Stage 4',
+    agenda_s4_title: 'Nano Banana 3 ワークショップ',
+    agenda_s4_desc: 'ブラウザのみで Vertex AI Studio を操作し、テキストカードを画像化します。',
+    agenda_s5_num: 'Stage 5',
+    agenda_s5_title: '閉会・交流',
+    agenda_s5_desc: '自由交流と集合写真。生成画像の保存・共有方法は参加者の自由です。',
+    agenda_cta_workshop: 'Nano Banana 3 ワークショップ手順へ →',
+    agenda_cta_studio: 'Vertex AI Studio を開く ↗',
     footer_org: 'SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00',
     footer_link_register: '会場参加登録 ↗',
     footer_link_2025: '2025 アーカイブ',
+    footer_link_workshop: 'Nano Banana 3 ワークショップ',
     modal_open_png: '原寸 PNG を開く ↗',
+    modal_download_png: 'PNG をダウンロード',
+    modal_copy_prompt: 'Nano Banana 3 プロンプトをコピー',
+    modal_open_workshop: 'ワークショップで美化 ↗',
     modal_open_code: '作者のソースコードを見る ↗',
     modal_open_repo: 'ギフトフォルダ ↗',
     modal_close_label: 'ダイアログを閉じる',
+    modal_prompt_copied: 'プロンプトをコピーしました。Vertex AI Studio に貼り付けて使えます。',
+    modal_prompt_copy_fail: 'コピーに失敗しました。「ワークショップで美化」からコピーしてください。',
   },
 };
 
@@ -843,6 +924,39 @@ async function closeTopLayer(modal) {
 }
 
 let lastTriggerElement = null;
+let activeModalCard = null;
+
+function buildCardNanoBananaPrompt(card, lang) {
+  const title = card.title || 'SantaCode 2026 Card';
+  const msg = card.toMessage || `Merry Christmas @${card.receiver}!`;
+  if (lang === 'en') {
+    return [
+      `Use the uploaded SantaCode ASCII card PNG as the composition, subject, and color reference, and redraw it as a refined 3D paper-cut storybook holiday illustration card.`,
+      `Requirements:`,
+      `1. Preserve the main visual elements and color mood from the reference image.`,
+      `2. Render crisp, legible typography in clean margin space: title "${title}" and greeting "${msg}".`,
+      `3. Add a subtle metallic-gold corner signature: "SantaCode 2026 · From @${card.sender} to @${card.receiver}".`,
+      `4. Keep lighting warm and layered, with zero text overlap.`,
+    ].join('\n');
+  }
+  if (lang === 'ja') {
+    return [
+      `アップロードした SantaCode の ASCII クリスマスカードを構図・モチーフ・配色の基準として参照し、立体切り絵絵本スタイルの精緻なクリスマスカードイラストへリメイクしてください。`,
+      `要件：`,
+      `1. 元画像の中心モチーフと色彩バランスを忠実に保つこと。`,
+      `2. 余白部分に読みやすく崩れのない文字で、タイトル「${title}」とメッセージ「${msg}」を描画すること。`,
+      `3. 隅に金箔風の小さな署名「SantaCode 2026 · From @${card.sender} to @${card.receiver}」を入れること。`,
+    ].join('\n');
+  }
+  return [
+    `請參考我上傳的這張 SantaCode ASCII 聖誕賀卡的構圖、主題物件與色彩氛圍，將它重新繪製成一張精緻的「立體紙雕繪本風格」聖誕節插畫賀卡。`,
+    `要求：`,
+    `1. 保留原圖的核心視覺元素與整體配色基調。`,
+    `2. 在賀卡適當留白處，使用筆畫正確且清晰的繁體中文印上標題「${title}」與祝福文字「${msg}」。`,
+    `3. 角落以質感燙金小字標註「SantaCode 2026 · From @${card.sender} to @${card.receiver}」。`,
+    `4. 整體光影溫暖、細節清晰，文字不可重疊或被圖案遮擋。`,
+  ].join('\n');
+}
 
 function openCardModal(card, triggerEl) {
   const modal = document.getElementById('card-modal');
@@ -851,11 +965,15 @@ function openCardModal(card, triggerEl) {
   const imgEl = document.getElementById('modal-card-img');
   const msgEl = document.getElementById('modal-message');
   const imgLink = document.getElementById('modal-img-link');
+  const downloadLink = document.getElementById('modal-download-link');
+  const workshopLink = document.getElementById('modal-workshop-link');
+  const copyStatusEl = document.getElementById('modal-copy-status');
   const codeLink = document.getElementById('modal-code-link');
   const repoLink = document.getElementById('modal-repo-link');
   if (!modal || !imgEl) return;
 
   lastTriggerElement = triggerEl || document.activeElement;
+  activeModalCard = card;
   modal.removeAttribute('data-closing');
 
   const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
@@ -868,6 +986,22 @@ function openCardModal(card, triggerEl) {
   imgEl.alt = card.title || 'SantaCode 2026 Card';
   msgEl.textContent = card.toMessage || '';
   imgLink.href = imgSrc;
+  if (downloadLink) {
+    downloadLink.href = imgSrc;
+    downloadLink.setAttribute('download', `santacode-2026-${card.receiver || 'card'}.png`);
+  }
+  if (workshopLink) {
+    const params = new URLSearchParams({
+      receiver: card.receiver || '',
+      sender: card.sender || '',
+      title: card.title || '',
+      msg: card.toMessage || '',
+    });
+    workshopLink.href = `./workshop.html?${params.toString()}`;
+  }
+  if (copyStatusEl) {
+    copyStatusEl.textContent = '';
+  }
   if (codeLink) {
     codeLink.href =
       card.sourceCodeUrl || `https://github.com/${REPO}/blob/master/2026/submissions/${card.sender}/${codeFile}`;
@@ -978,7 +1112,23 @@ function initShowcaseTabs() {
 function initDialogControls() {
   const modal = document.getElementById('card-modal');
   const closeBtn = document.getElementById('modal-close-btn');
+  const copyPromptBtn = document.getElementById('modal-copy-prompt-btn');
+  const copyStatusEl = document.getElementById('modal-copy-status');
   if (!modal) return;
+
+  if (copyPromptBtn && copyStatusEl) {
+    copyPromptBtn.addEventListener('click', async () => {
+      if (!activeModalCard) return;
+      const t = TRANSLATIONS[currentLang];
+      const prompt = buildCardNanoBananaPrompt(activeModalCard, currentLang);
+      try {
+        await navigator.clipboard.writeText(prompt);
+        copyStatusEl.textContent = t.modal_prompt_copied;
+      } catch {
+        copyStatusEl.textContent = t.modal_prompt_copy_fail;
+      }
+    });
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', () => closeTopLayer(modal));

@@ -7,7 +7,7 @@
 
     <meta
       name="description"
-      content="GDG Kaohsiung SantaCode 2026：寫一支 JavaScript / TypeScript 程式 (card.js) 印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25 (五) 19:00 現場開獎交換並秀出你的程式與卡牌。"
+      content="GDG Kaohsiung SantaCode 2026：寫一支 JavaScript / TypeScript 程式 (card.js) 印出你的 ASCII 聖誕賀卡，12/24 23:59 前發 PR 交件，12/25 (五) 19:00 現場開獎交換、分享程式碼，並以 $5 美元 GCP 限時抵免額於 Vertex AI Studio（Nano Banana 3）美化文字賀卡。"
     />
     <meta name="author" content="GDG Kaohsiung" />
 
@@ -16,7 +16,7 @@
     <meta property="og:title" content="SantaCode 2026 | JS/TS 程式碼聖誕賀卡交換 (12/25 19:00)" />
     <meta
       property="og:description"
-      content="12/24 23:59 前交出你的 card.js 聖誕賀卡程式，12/25 19:00 雲端自動轉成 PNG 聖誕賀卡圖片交換並現場秀作品。"
+      content="12/24 23:59 前交出 card.js 聖誕賀卡程式，12/25 19:00 雲端開獎交換、上台分享程式碼，並領取 $5 美元 GCP 抵免額體驗 Nano Banana 3 賀卡美化工作坊。"
     />
     <meta property="og:image" content="https://gdg-kh.github.io/SantaCode/2026/demo-ascii-1024x768.png" />
 
@@ -51,6 +51,7 @@
             報名 12/25 現場活動 ↗
           </a>
           <a class="btn-secondary" href="#how-to" data-i18n="cta_how_to">看四步驟玩法</a>
+          <a class="btn-secondary" href="./workshop.html" data-i18n="cta_workshop">Nano Banana 3 工作坊</a>
           <a href="../2025/index.html" data-i18n="cta_archive_2025">瀏覽 2025 交換回顧 (15 棵樹)</a>
         </div>
 
@@ -129,9 +130,9 @@
               <li>
                 <div class="step-index">4</div>
                 <div class="step-content">
-                  <h3 data-i18n="step4_title">12/25 (五) 19:00 現場開獎與秀作品</h3>
+                  <h3 data-i18n="step4_title">12/25 (五) 19:00 現場開獎、分享與 Nano Banana 3 工作坊</h3>
                   <p data-i18n="step4_desc">
-                    請先至 <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung 活動頁報名</a>。活動現場由主持人觸發雲端交換，所有賀卡會依輸出自動轉成 PNG 圖檔並於 GitHub Issues 與本頁畫廊公開，輪流分享程式巧思。
+                    請先至 <a href="https://gdg.community.dev/e/m2m993/" target="_blank" rel="noopener">GDG Kaohsiung 活動頁報名</a>。現場依序進行開獎交換、上台分享程式碼、領取 $5 美元 GCP 限時抵免額，以及純瀏覽器 <a href="./workshop.html">Vertex AI Studio × Nano Banana 3 賀卡美化工作坊</a>。
                   </p>
                 </div>
               </li>
@@ -376,6 +377,59 @@ console.log(`To @${to}`);</code></pre>
           <div id="exchanged-gallery" class="gallery-grid" hidden></div>
         </div>
       </section>
+
+      <!-- Section 3: Dec 25 Live 5-Stage Rundown & Workshop Entry -->
+      <section class="section-band section-band-surface" id="live-agenda">
+        <div class="section-inner">
+          <h2 data-i18n="agenda_title">12/25 現場活動流程與 Nano Banana 3 工作坊</h2>
+          <p class="section-lead" data-i18n="agenda_desc">
+            當天除了交換與分享彼此的 JS/TS 賀卡程式，也會發放每人 $5 美元 GCP 限時抵免額，帶大家在瀏覽器透過 Vertex AI Studio（<code>gemini-nano-banana-3</code>）把收到的文字賀卡美化成圖片賀卡；成品完全由你自由保存或分享，不強制回貼開獎 Issue。
+          </p>
+
+          <ol class="rundown-grid" role="list">
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="agenda_s1_num">階段 1</span>
+              <h3 data-i18n="agenda_s1_title">交換程式碼</h3>
+              <p data-i18n="agenda_s1_desc">雲端沙盒自動配對執行，約 30 秒完成開獎並產生 ASCII PNG 與文字輸出。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="agenda_s2_num">階段 2</span>
+              <h3 data-i18n="agenda_s2_title">上台分享程式碼</h3>
+              <p data-i18n="agenda_s2_desc">參與者輪流上台介紹抽到或撰寫的程式巧思、演算法與 AI 協作心得。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="agenda_s3_num">階段 3</span>
+              <h3 data-i18n="agenda_s3_title">發放 $5 美元 GCP 抵免額</h3>
+              <p data-i18n="agenda_s3_desc">無痕視窗登入個人 Gmail 領取限時抵免額，建立專案並啟用 Vertex AI API。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="agenda_s4_num">階段 4</span>
+              <h3 data-i18n="agenda_s4_title">Nano Banana 3 工作坊</h3>
+              <p data-i18n="agenda_s4_desc">純瀏覽器操作 Vertex AI Studio，把收到的文字／ASCII 賀卡轉繪為視覺賀卡。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="agenda_s5_num">階段 5</span>
+              <h3 data-i18n="agenda_s5_title">活動結束</h3>
+              <p data-i18n="agenda_s5_desc">自由交流、大合照。美化圖片可自行珍藏、公開分享，或自由決定是否貼回開獎 Issue。</p>
+            </li>
+          </ol>
+
+          <div class="howto-cta-row">
+            <a class="btn-primary" href="./workshop.html" data-i18n="agenda_cta_workshop">
+              開啟 Nano Banana 3 工作坊手冊 →
+            </a>
+            <a
+              class="btn-secondary"
+              href="https://console.cloud.google.com/vertex-ai/studio/multimodal"
+              target="_blank"
+              rel="noopener"
+              data-i18n="agenda_cta_studio"
+            >
+              前往 Vertex AI Studio ↗
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -393,6 +447,7 @@ console.log(`To @${to}`);</code></pre>
             現場活動報名 ↗
           </a>
           <a href="../2025/index.html" data-i18n="footer_link_2025">2025 交換回顧</a>
+          <a href="./workshop.html" data-i18n="footer_link_workshop">Nano Banana 3 工作坊</a>
           <a href="https://github.com/gdg-kh/SantaCode#readme" target="_blank" rel="noopener">GitHub README</a>
           <a href="https://github.com/gdg-kh/SantaCode/blob/master/HOST_GUIDE.md" target="_blank" rel="noopener">Host Guide</a>
         </div>
@@ -418,6 +473,15 @@ console.log(`To @${to}`);</code></pre>
             <a id="modal-img-link" class="btn-primary" href="#" target="_blank" rel="noopener" data-i18n="modal_open_png">
               開啟原尺寸 PNG ↗
             </a>
+            <a id="modal-download-link" class="btn-secondary" href="#" download="santacode-2026-card.png" data-i18n="modal_download_png">
+              下載賀卡 PNG
+            </a>
+            <button id="modal-copy-prompt-btn" class="btn-secondary" type="button" data-i18n="modal_copy_prompt">
+              複製 Nano Banana 3 提示詞
+            </button>
+            <a id="modal-workshop-link" href="./workshop.html" data-i18n="modal_open_workshop">
+              前往工作坊美化 ↗
+            </a>
             <a id="modal-code-link" href="#" target="_blank" rel="noopener" data-i18n="modal_open_code">
               查看原作者程式碼 ↗
             </a>
@@ -425,6 +489,7 @@ console.log(`To @${to}`);</code></pre>
               禮物資料夾 ↗
             </a>
           </div>
+          <p id="modal-copy-status" class="copy-status modal-copy-status" aria-live="polite"></p>
         </div>
       </div>
     </dialog>

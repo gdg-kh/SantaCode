@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nano Banana 3 賀卡美化工作坊 | SantaCode 2026</title>
+
+    <meta
+      name="description"
+      content="GDG Kaohsiung SantaCode 2026 現場工作坊手冊：領取 $5 美元 GCP 限時抵免額，全程在瀏覽器開啟 Vertex AI Studio 使用 Nano Banana 3 將抽到的文字／ASCII 聖誕賀卡美化成圖片賀卡。"
+    />
+    <meta name="author" content="GDG Kaohsiung" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-content" data-i18n="skip_to_content">跳至主要內容</a>
+    <div id="nav-sentinel" aria-hidden="true"></div>
+    <nav class="top-nav" id="santacode-nav" aria-label="Primary"></nav>
+
+    <header class="hero workshop-hero">
+      <div class="hero-inner">
+        <a class="workshop-back-link" href="./index.html" data-i18n="ws_back_home">← 返回 SantaCode 2026 首頁與畫廊</a>
+        <h1>Nano Banana 3 <span class="year-accent" data-i18n="ws_hero_accent">賀卡美化工作坊</span></h1>
+        <p class="hero-subtitle" data-i18n="ws_hero_subtitle">
+          領取現場 $5 美元 Google Cloud 限時抵免額，全程於瀏覽器透過 Vertex AI Studio（<code>gemini-nano-banana-3</code>）將交換得到的 ASCII 文字賀卡重繪為高畫質圖片賀卡，成品完全由你自由保存或分享。
+        </p>
+
+        <div class="hero-cta-row">
+          <a
+            class="btn-primary"
+            href="https://console.cloud.google.com/vertex-ai/studio/multimodal"
+            target="_blank"
+            rel="noopener"
+            data-i18n="ws_cta_studio"
+          >
+            開啟 Vertex AI Studio (Multimodal) ↗
+          </a>
+          <a class="btn-secondary" href="./index.html#card-gallery" data-i18n="ws_cta_gallery">
+            返回 2026 賀卡畫廊
+          </a>
+          <a
+            href="https://console.cloud.google.com/vertex-ai/studio/media"
+            target="_blank"
+            rel="noopener"
+            data-i18n="ws_cta_media"
+          >
+            Media Studio 入口 ↗
+          </a>
+        </div>
+
+        <p class="hero-meta-line" data-i18n="ws_hero_meta">
+          100% 瀏覽器操作（免安裝程式與指令列工具） · 1K 約 $0.0336 美元／張 · 2K 約 $0.0504 美元／張
+        </p>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Section 1: 5-Stage Live Rundown -->
+      <section class="section-band section-band-surface" id="rundown">
+        <div class="section-inner">
+          <h2 data-i18n="ws_rundown_title">12/25 現場五階段流程</h2>
+          <p class="section-lead" data-i18n="ws_rundown_desc">
+            從開獎交換程式碼開始，到使用 $5 美元雲端抵免額把文字賀卡轉繪成專屬視覺賀卡；所有成品均由會眾自由保存或分享，不強制貼回開獎 Issue。
+          </p>
+
+          <ol class="rundown-grid" role="list">
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="ws_stage1_num">階段 1</span>
+              <h3 data-i18n="ws_stage1_title">交換程式碼</h3>
+              <p data-i18n="ws_stage1_desc">主持人執行雲端沙盒交換，約 30 秒產出每個人的專屬 ASCII PNG 賀卡與原作者程式碼。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="ws_stage2_num">階段 2</span>
+              <h3 data-i18n="ws_stage2_title">上台分享程式碼</h3>
+              <p data-i18n="ws_stage2_desc">參與者輪流上台透過畫廊「查看原作者程式碼」，分享演算法、ANSI 色彩與生成技巧。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="ws_stage3_num">階段 3</span>
+              <h3 data-i18n="ws_stage3_title">發放 $5 美元 GCP 抵免額</h3>
+              <p data-i18n="ws_stage3_desc">開啟無痕視窗以個人 Gmail 領取活動專屬限時抵免額，建立專案並啟用 Vertex AI API。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="ws_stage4_num">階段 4</span>
+              <h3 data-i18n="ws_stage4_title">Nano Banana 3 工作坊</h3>
+              <p data-i18n="ws_stage4_desc">在瀏覽器開啟 Vertex AI Studio，利用 <code>gemini-nano-banana-3</code> 把拿到的文字賀卡美化成圖片賀卡。</p>
+            </li>
+            <li class="rundown-card">
+              <span class="rundown-step-num" data-i18n="ws_stage5_num">階段 5</span>
+              <h3 data-i18n="ws_stage5_title">活動結束</h3>
+              <p data-i18n="ws_stage5_desc">自由交流與大合照。美化後的賀卡由你決定是否保存、分享社群或選填貼回開獎 Issue 致謝。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section 2: 4 Browser Walkthrough Steps + Parameter Table -->
+      <section class="section-band" id="steps">
+        <div class="section-inner">
+          <h2 data-i18n="ws_steps_title">瀏覽器實作四步驟</h2>
+          <p class="section-lead" data-i18n="ws_steps_desc">
+            依照下列四個步驟操作即可在 20 至 30 分鐘內完成開通、生圖與局部微調；下方附有 Vertex AI Studio 右側參數對照表。
+          </p>
+
+          <div class="howto-grid">
+            <ol class="steps-list" role="list">
+              <li>
+                <div class="step-index">1</div>
+                <div class="step-content">
+                  <h3 data-i18n="ws_s1_title">領取 $5 美元 GCP 限時抵免額、建立專案並啟用 API</h3>
+                  <p data-i18n="ws_s1_desc">
+                    開啟瀏覽器無痕視窗（Incognito Window）並登入個人 Gmail，開啟現場活動專屬領取連結（請勿點選需綁定信用卡的 $300 免費試用）。首次進入主控台若出現條款視窗請點 <strong>Agree and Continue</strong>；接著點左上角專案下拉選單 → <strong>New Project</strong>，建立名為 <code>santacode-2026</code> 的新專案並在 <strong>Billing account</strong> 欄位選取剛領取的 $5 試用帳單（建議老手也新建專案，避免誤扣個人信用卡帳單）。切換至該專案後至 <strong>Billing → Credits</strong> 確認額度，再搜尋 <strong>Vertex AI</strong> 點擊 <strong>Enable All Recommended APIs</strong>。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="step-index">2</div>
+                <div class="step-content">
+                  <h3 data-i18n="ws_s2_title">取得你抽到的文字／ASCII 賀卡素材</h3>
+                  <p data-i18n="ws_s2_desc">
+                    回到 <a href="./index.html#card-gallery">2026 賀卡畫廊</a> 或開獎 Issue 點開你抽到的禮物：點選「下載賀卡 PNG」保存 <code>card.png</code> 作為構圖參考圖，或點「禮物資料夾」開啟 <code>from_&lt;原作者&gt;_output.txt</code> 複製純文字賀卡內容。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="step-index">3</div>
+                <div class="step-content">
+                  <h3 data-i18n="ws_s3_title">開啟 Vertex AI Studio 並對齊參數</h3>
+                  <p data-i18n="ws_s3_desc">
+                    前往 <a href="https://console.cloud.google.com/vertex-ai/studio/multimodal" target="_blank" rel="noopener">Vertex AI Studio (Multimodal) ↗</a> 點選 <strong>Create prompt / Freeform</strong>（若介面將生圖分類於 Media Studio，亦可改用 <a href="https://console.cloud.google.com/vertex-ai/studio/media" target="_blank" rel="noopener">Media Studio ↗</a>）。依照右側對照表設定模型與輸出模態後，即可點輸入框 <code>+</code> 上傳圖片並貼上提示詞。
+                  </p>
+                </div>
+              </li>
+              <li>
+                <div class="step-index">4</div>
+                <div class="step-content">
+                  <h3 data-i18n="ws_s4_title">多輪微調與自由保存成果</h3>
+                  <p data-i18n="ws_s4_desc">
+                    點 <strong>Submit / Run (▶)</strong> 生成第一版後，可在同一對話串接續輸入文字微調顏色、字體或新增元素，最後切換為 <code>2K</code> 下載 PNG 成品。成品完全由你自由決定如何保存或分享（不強制貼回開獎 Issue）。
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="starter-panel">
+              <div class="param-table-wrap">
+                <table class="param-table">
+                  <caption data-i18n="ws_param_caption">Vertex AI Studio 關鍵設定對照表</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="ws_param_col_item">設定項目</th>
+                      <th scope="col" data-i18n="ws_param_col_val">建議值與說明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-i18n="ws_p1_k">工作區入口</td>
+                      <td data-i18n="ws_p1_v"><code>console.cloud.google.com/vertex-ai/studio/multimodal</code>（Create prompt / Freeform；或 <code>/media</code>）</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="ws_p2_k">Region（區域）</td>
+                      <td data-i18n="ws_p2_v"><strong><code>global</code></strong>（預設區域可能未顯示最新模型，務必切為 global）</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="ws_p3_k">Model（模型）</td>
+                      <td data-i18n="ws_p3_v"><code>gemini-nano-banana-3</code>（備援：<code>gemini-nano-banana-2.1</code> 或 <code>gemini-3-pro-image</code>）</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="ws_p4_k">Response Modalities</td>
+                      <td data-i18n="ws_p4_v">必選 <strong><code>Image</code></strong>（或 <code>Text &amp; Image</code>），未勾選將只輸出文字</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="ws_p5_k">Aspect Ratio</td>
+                      <td data-i18n="ws_p5_v"><code>4:3</code>（對齊 SantaCode 賀卡比例，也可選 <code>16:9</code> 或 <code>1:1</code>）</td>
+                    </tr>
+                    <tr>
+                      <td data-i18n="ws_p6_k">Image Size（解析度）</td>
+                      <td data-i18n="ws_p6_v">試作先選 <code>1K</code>（約 $0.0336 美元／張），定稿改 <code>2K</code>（約 $0.0504 美元／張）</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="gcloud-shortcut-card" id="gcloud-setup">
+            <div class="code-figure-head">
+              <div>
+                <h3 data-i18n="ws_gcloud_title">開發者快車道（選配）：安裝 gcloud CLI ＋ 複製提示詞讓 AI 一鍵建專案與啟用 API</h3>
+                <p class="prompt-card-hint" data-i18n="ws_gcloud_desc">
+                  若電腦有安裝 AI 開發助理（Antigravity、Gemini CLI、Claude Code、Cursor 等），可先安裝 <code>gcloud</code> 指令列工具，再把下方提示詞貼給 AI，安全完成建專案、綁 $5 試用帳單與啟用 Vertex AI API。
+                </p>
+              </div>
+              <a
+                class="btn-secondary"
+                href="https://docs.cloud.google.com/sdk/docs/install-sdk"
+                target="_blank"
+                rel="noopener"
+                data-i18n="ws_gcloud_install_docs"
+              >
+                官方安裝指南 ↗
+              </a>
+            </div>
+
+            <div class="gcloud-install-grid">
+              <div class="gcloud-install-item">
+                <strong data-i18n="ws_gcloud_install_mac">macOS（Homebrew 安裝）</strong>
+                <pre><code>brew install --cask gcloud-cli</code></pre>
+              </div>
+              <div class="gcloud-install-item">
+                <strong data-i18n="ws_gcloud_install_win">Windows（winget 安裝）</strong>
+                <pre><code>winget install -e --id Google.CloudSDK --accept-source-agreements --accept-package-agreements</code></pre>
+              </div>
+            </div>
+
+            <div class="gcloud-prompt-box">
+              <div class="code-figure-head">
+                <h4 data-i18n="ws_gcloud_prompt_title">給 AI 開發助理的建立專案提示詞</h4>
+                <button class="btn-secondary" id="copy-prompt-gcloud" type="button" data-i18n="ws_btn_copy">複製提示詞</button>
+              </div>
+              <pre tabindex="0"><code id="prompt-code-gcloud"></code></pre>
+              <div class="copy-status" id="copy-status-gcloud" aria-live="polite"></div>
+            </div>
+
+            <details class="faq-item gcloud-manual-details">
+              <summary data-i18n="ws_gcloud_manual_summary">不想透過 AI？展開手動終端機 gcloud 指令清單</summary>
+              <pre tabindex="0"><code id="manual-code-gcloud"></code></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Interactive Prompt Generator + 3 Copyable Templates -->
+      <section class="section-band section-band-surface" id="prompts">
+        <div class="section-inner">
+          <h2 data-i18n="ws_prompts_title">Nano Banana 3 提示詞產生器</h2>
+          <p class="section-lead" data-i18n="ws_prompts_desc">
+            在下方填入你抽到的賀卡資訊（或從畫廊卡片彈窗點「前往工作坊美化」自動帶入），系統會即時更新下方三組可一鍵複製的提示詞。
+          </p>
+
+          <div class="personalizer-card">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="ws-receiver" data-i18n="ws_lbl_receiver">收禮人 GitHub ID</label>
+                <input id="ws-receiver" type="text" value="gdg-friend" maxlength="32" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="form-field">
+                <label for="ws-sender" data-i18n="ws_lbl_sender">原作者 GitHub ID</label>
+                <input id="ws-sender" type="text" value="example-santa" maxlength="32" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="form-field">
+                <label for="ws-style" data-i18n="ws_lbl_style">期望繪畫風格</label>
+                <select id="ws-style">
+                  <option value="papercraft" data-i18n="ws_style_papercraft">立體紙雕繪本風格</option>
+                  <option value="storybook" data-i18n="ws_style_storybook">溫馨手繪水彩插畫</option>
+                  <option value="clay3d" data-i18n="ws_style_clay3d">3D 黏土微縮公仔風格</option>
+                  <option value="cyberpunk" data-i18n="ws_style_cyberpunk">賽博龐克霓虹全息風格</option>
+                  <option value="nordic" data-i18n="ws_style_nordic">北歐冬季燙金版畫風格</option>
+                </select>
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="ws-title" data-i18n="ws_lbl_title">賀卡標題（title）</label>
+                <input id="ws-title" type="text" value="高雄港星夜聖誕樹 (Generative JS)" maxlength="80" />
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="ws-message" data-i18n="ws_lbl_message">祝福文字（to_message）</label>
+                <input
+                  id="ws-message"
+                  type="text"
+                  value="嗨 @gdg-friend！祝你 2027 零 Bug、PR 秒過、部署順利！"
+                  maxlength="160"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-stack">
+            <article class="prompt-card">
+              <div class="code-figure-head">
+                <div>
+                  <h3 data-i18n="ws_tpl_a_title">範本 A（推薦）：上傳 card.png 重繪為美化賀卡</h3>
+                  <p class="prompt-card-hint" data-i18n="ws_tpl_a_hint">
+                    先點 Vertex AI Studio 輸入框的 <code>+</code> 上傳抽到的 <code>card.png</code>，再貼上這段提示詞。
+                  </p>
+                </div>
+                <button class="btn-secondary" id="copy-prompt-a" type="button" data-i18n="ws_btn_copy">複製提示詞</button>
+              </div>
+              <pre tabindex="0"><code id="prompt-code-a"></code></pre>
+              <div class="copy-status" id="copy-status-a" aria-live="polite"></div>
+            </article>
+
+            <article class="prompt-card">
+              <div class="code-figure-head">
+                <div>
+                  <h3 data-i18n="ws_tpl_b_title">範本 B：純文字轉圖片（不傳圖，貼入 ASCII 輸出）</h3>
+                  <p class="prompt-card-hint" data-i18n="ws_tpl_b_hint">
+                    複製禮物資料夾中 <code>from_&lt;原作者&gt;_output.txt</code> 的全文，替換下方標記區塊即可直接轉圖。
+                  </p>
+                </div>
+                <button class="btn-secondary" id="copy-prompt-b" type="button" data-i18n="ws_btn_copy">複製提示詞</button>
+              </div>
+              <pre tabindex="0"><code id="prompt-code-b"></code></pre>
+              <div class="copy-status" id="copy-status-b" aria-live="polite"></div>
+            </article>
+
+            <article class="prompt-card">
+              <div class="code-figure-head">
+                <div>
+                  <h3 data-i18n="ws_tpl_c_title">範本 C：Nano Banana 3 多輪局部微調與去背貼圖</h3>
+                  <p class="prompt-card-hint" data-i18n="ws_tpl_c_hint">
+                    在同一對話串產生第一張圖後，擇一貼上進行區域編修、十六進位色碼調整或透明背景貼圖輸出。
+                  </p>
+                </div>
+                <button class="btn-secondary" id="copy-prompt-c" type="button" data-i18n="ws_btn_copy">複製提示詞</button>
+              </div>
+              <pre tabindex="0"><code id="prompt-code-c"></code></pre>
+              <div class="copy-status" id="copy-status-c" aria-live="polite"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Troubleshooting Accordion -->
+      <section class="section-band" id="troubleshooting">
+        <div class="section-inner">
+          <h2 data-i18n="ws_faq_title">現場常見問題排除</h2>
+          <p class="section-lead" data-i18n="ws_faq_desc">
+            若在操作過程遇到模型找不到、配額限制或誤開免費層等狀況，可依下列項目快速排解。
+          </p>
+
+          <div class="faq-section ws-faq-list">
+            <details class="faq-item" name="ws-faq">
+              <summary data-i18n="ws_faq5_q">我是第一次用 GCP，需要先建立專案嗎？</summary>
+              <p data-i18n="ws_faq5_a">
+                要。Google Cloud 的 Vertex AI API 與額度都必須掛在專案（Project）底下才能運作；建議無論新手或已有 GCP 帳號的開發者，都在領取 $5 活動抵免額後於左上角專案選單點 <strong>New Project</strong> 建立 <code>santacode-2026</code>，並於 <strong>Billing account</strong> 指定連結該筆 $5 試用帳單，既可避免找不到專案，也能避免老手誤扣原有綁信用卡的帳單帳戶。
+              </p>
+            </details>
+            <details class="faq-item" name="ws-faq">
+              <summary data-i18n="ws_faq1_q">模型選單找不到 gemini-nano-banana-3 怎麼辦？</summary>
+              <p data-i18n="ws_faq1_a">
+                先確認右側 Region（區域）已切換為 <code>global</code>，並確認該專案已連結含 $5 美元抵免額的帳單帳戶與啟用 <code>aiplatform.googleapis.com</code>。若仍看不到，可在同一選單改選 <code>gemini-nano-banana-2.1</code> 或 <code>gemini-3-pro-image</code> 作為備援模型，提示詞完全相容。
+              </p>
+            </details>
+            <details class="faq-item" name="ws-faq">
+              <summary data-i18n="ws_faq2_q">出現 429 RESOURCE_EXHAUSTED 錯誤怎麼辦？</summary>
+              <p data-i18n="ws_faq2_a">
+                代表同一區域短時間請求較密集，等待 10 至 20 秒後重新送出即可；若連續發生，將 Image Size 維持在 <code>1K</code> 或改選備援模型 <code>gemini-nano-banana-2.1</code> 即可順利生圖。
+              </p>
+            </details>
+            <details class="faq-item" name="ws-faq">
+              <summary data-i18n="ws_faq3_q">為什麼在 aistudio.google.com 執行失敗或顯示無免費額度？</summary>
+              <p data-i18n="ws_faq3_a">
+                <code>aistudio.google.com</code> 的免費層不支援 Nano Banana 3；請確認瀏覽器網址為 <code>console.cloud.google.com/vertex-ai/studio/multimodal</code>，才能使用現場發放的 $5 美元 Google Cloud 抵免額。
+              </p>
+            </details>
+            <details class="faq-item" name="ws-faq">
+              <summary data-i18n="ws_faq4_q">限時抵免額到期後會扣我的信用卡嗎？</summary>
+              <p data-i18n="ws_faq4_a">
+                使用活動專屬連結且未綁定個人信用卡的臨時帳單帳戶，抵免額用畢或到期後專案將自動停止計費；若你使用的是已綁定個人信用卡的原有帳單帳戶，請於活動結束後至 <strong>Billing → Credits</strong> 確認剩餘額度，必要時可解除該專案的帳單連結。
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p data-i18n="footer_org">
+          SantaCode 2026 · Hosted by GDG Kaohsiung · 2026/12/25 19:00
+        </p>
+        <div class="footer-links">
+          <a href="./index.html" data-i18n="footer_link_home">2026 活動首頁與畫廊</a>
+          <a href="../2025/index.html" data-i18n="footer_link_2025">2025 交換回顧</a>
+          <a href="https://github.com/gdg-kh/SantaCode#readme" target="_blank" rel="noopener">GitHub README</a>
+          <a href="https://github.com/gdg-kh/SantaCode/blob/master/HOST_GUIDE.md" target="_blank" rel="noopener">Host Guide</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../shared/events.js"></script>
+    <script src="../shared/nav.js"></script>
+    <script src="./workshop.js"></script>
+  </body>
+</html>
