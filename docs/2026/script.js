@@ -1288,6 +1288,10 @@ function initParallaxStage() {
         sceneImg: el.querySelector('.layer-scene'),
         midImg: el.querySelector('.layer-mid'),
         nearImg: el.querySelector('.layer-near'),
+        lastVis: '',
+        lastZ: '',
+        lastClip: '',
+        layerWc: { scene: '', mid: '', near: '' },
       };
     })
     .filter(Boolean);
@@ -1300,9 +1304,11 @@ function initParallaxStage() {
   const secTree = document.querySelector('.tree-stage');
 
   const mqlPortraitMobile = window.matchMedia
-    ? window.matchMedia('(max-width: 640px) and (max-aspect-ratio: 3/4)')
+    ? window.matchMedia('(max-width: 768px) and (max-aspect-ratio: 3/4)')
     : null;
   const isPortraitMobile = () => (mqlPortraitMobile ? mqlPortraitMobile.matches : false);
+
+  const getStableViewportHeight = () => Math.max(1, stage.offsetHeight || window.innerHeight);
 
   let transitions = [
     { start: 0.2, end: 0.26 },
@@ -1318,8 +1324,8 @@ function initParallaxStage() {
   };
 
   function computeTransitions() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const vh = Math.max(1, window.innerHeight);
+    const vh = getStableViewportHeight();
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     const portraitMobile = isPortraitMobile();
     const absTop = (el) => (el ? el.getBoundingClientRect().top + window.scrollY : null);
 
@@ -1372,29 +1378,38 @@ function initParallaxStage() {
 
   computeTransitions();
 
-  function setLayerTransform(img, txPct, tyPct, scale, active) {
+  function isSceneReady(s) {
+    return [s.sceneImg, s.midImg, s.nearImg].every(
+      (img) => !img || (img.complete && img.naturalWidth > 0)
+    );
+  }
+
+  function setLayerTransform(s, layerKey, img, txPct, tyPct, scale, active) {
     if (!img) return;
-    if (!active) {
-      img.style.willChange = 'auto';
-      return;
+    const targetWc = active && !isReducedMotion ? 'transform' : 'auto';
+    if (s.layerWc[layerKey] !== targetWc) {
+      s.layerWc[layerKey] = targetWc;
+      img.style.willChange = targetWc;
     }
-    img.style.willChange = isReducedMotion ? 'auto' : 'transform';
+    if (!active) return;
     img.style.transform = `translate3d(${txPct.toFixed(3)}%, ${tyPct.toFixed(3)}%, 0) scale(${scale.toFixed(4)})`;
   }
 
-  function applySceneMotion(s, p, ptrX, ptrY) {
+  function applySceneMotion(s, p, ptrX, ptrY, portraitMobile) {
     const [startP, endP] = sceneRanges[s.id];
     const local = clamp01((p - startP) / Math.max(0.01, endP - startP));
 
     if (isReducedMotion) {
-      setLayerTransform(s.sceneImg, 0, 0, 1.03, true);
-      setLayerTransform(s.midImg, 0, 0, 1.03, true);
-      setLayerTransform(s.nearImg, 0, 0, 1.03, true);
+      setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, true);
+      setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, true);
+      setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, true);
       return;
     }
 
     // Distant plate (z-scene, 1x depth)
     setLayerTransform(
+      s,
+      'scene',
       s.sceneImg,
       -ptrX * 0.75,
       (0.5 - local) * 2.2 - ptrY * 0.55,
@@ -1404,9 +1419,11 @@ function initParallaxStage() {
 
     // Grounded midground (z-mid, ~1.5x depth, asymmetric outer-edge clamp)
     if (s.id === 1) {
-      setLayerTransform(s.midImg, ptrX * 0.85, Math.max(0, local * 4.5), 1.03, true);
+      setLayerTransform(s, 'mid', s.midImg, ptrX * 0.85, Math.max(0, local * 4.5), 1.03, true);
     } else if (s.id === 2) {
       setLayerTransform(
+        s,
+        'mid',
         s.midImg,
         -Math.max(0, local * 3.5) + Math.min(0, ptrX * 0.9),
         Math.max(0, local * 4.0) + Math.max(0, ptrY * 0.7),
@@ -1414,20 +1431,25 @@ function initParallaxStage() {
         true
       );
     } else if (s.id === 3) {
+      const midTravelX = portraitMobile ? 2.5 : 3.5;
       setLayerTransform(
+        s,
+        'mid',
         s.midImg,
-        Math.max(0, local * 3.5) + Math.max(0, ptrX * 0.9),
+        Math.max(0, local * midTravelX) + Math.max(0, ptrX * 0.9),
         Math.max(0, local * 4.0) + Math.max(0, ptrY * 0.7),
         1.03,
         true
       );
     } else {
-      setLayerTransform(s.midImg, ptrX * 0.85, Math.max(0, local * 4.2), 1.03, true);
+      setLayerTransform(s, 'mid', s.midImg, ptrX * 0.85, Math.max(0, local * 4.2), 1.03, true);
     }
 
     // Near-lens frame (z-near, ~2.5x depth, outward-only travel)
     if (s.id === 1) {
       setLayerTransform(
+        s,
+        'near',
         s.nearImg,
         ptrX * 1.5,
         -Math.max(0, local * 8.5),
@@ -1436,6 +1458,8 @@ function initParallaxStage() {
       );
     } else if (s.id === 2) {
       setLayerTransform(
+        s,
+        'near',
         s.nearImg,
         Math.max(0, local * 8.0) + Math.max(0, ptrX * 1.5),
         ptrY * 0.9,
@@ -1444,6 +1468,8 @@ function initParallaxStage() {
       );
     } else if (s.id === 3) {
       setLayerTransform(
+        s,
+        'near',
         s.nearImg,
         -Math.max(0, local * 8.0) + Math.min(0, ptrX * 1.5),
         Math.max(0, local * 7.2) + Math.max(0, ptrY * 0.9),
@@ -1452,12 +1478,29 @@ function initParallaxStage() {
       );
     } else {
       setLayerTransform(
+        s,
+        'near',
         s.nearImg,
         ptrX * 1.4,
         (0.5 - local) * 2.8 + ptrY * 0.9,
         1.04 + local * 0.09,
         true
       );
+    }
+  }
+
+  function applySceneStyle(s, vis, zIdx, clip) {
+    if (s.lastVis !== vis) {
+      s.lastVis = vis;
+      s.el.style.visibility = vis;
+    }
+    if (s.lastZ !== zIdx) {
+      s.lastZ = zIdx;
+      s.el.style.zIndex = zIdx;
+    }
+    if (s.lastClip !== clip) {
+      s.lastClip = clip;
+      s.el.style.clipPath = clip;
     }
   }
 
@@ -1468,66 +1511,129 @@ function initParallaxStage() {
     const mid1 = (t1.start + t1.end) / 2;
     const mid2 = (t2.start + t2.end) / 2;
     const mid3 = (t3.start + t3.end) / 2;
+    const m2 = (t1.end + t2.start) / 2;
+    const m3 = (t2.end + t3.start) / 2;
 
     for (const s of scenes) {
-      let visible = false;
+      let mode = 'hidden';
+      let targetZ = String(s.id);
       let clip = 'none';
 
       if (isReducedMotion) {
-        if (s.id === 1) visible = p < mid1;
-        else if (s.id === 2) visible = p >= mid1 && p < mid2;
-        else if (s.id === 3) visible = p >= mid2 && p < mid3;
-        else visible = p >= mid3;
+        if (s.id === 1 && p < mid1) mode = 'active';
+        else if (s.id === 2 && p >= mid1 && p < mid2) mode = 'active';
+        else if (s.id === 3 && p >= mid2 && p < mid3) mode = 'active';
+        else if (s.id === 4 && p >= mid3) mode = 'active';
+      } else if (isScreenshot) {
+        if (s.id === 1) {
+          if (p < t1.end) mode = 'active';
+        } else if (s.id === 2) {
+          if (p >= t1.start && p < t1.end) {
+            mode = 'wipe';
+            const t = clamp01((p - t1.start) / Math.max(0.001, t1.end - t1.start));
+            clip = portraitMobile
+              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
+              : `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
+          } else if (p >= t1.end && p < t2.end) {
+            mode = 'active';
+          }
+        } else if (s.id === 3) {
+          if (p >= t2.start && p < t2.end) {
+            mode = 'wipe';
+            const t = clamp01((p - t2.start) / Math.max(0.001, t2.end - t2.start));
+            clip = `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`;
+          } else if (p >= t2.end && p < t3.end) {
+            mode = 'active';
+          }
+        } else if (s.id === 4) {
+          if (p >= t3.start && p < t3.end) {
+            mode = 'wipe';
+            const t = clamp01((p - t3.start) / Math.max(0.001, t3.end - t3.start));
+            clip = portraitMobile
+              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
+              : `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+          } else if (p >= t3.end) {
+            mode = 'active';
+          }
+        }
       } else if (s.id === 1) {
-        visible = p < t1.end;
+        if (p < t1.end) {
+          mode = 'active';
+        } else if (p < m2) {
+          mode = 'backing';
+        }
       } else if (s.id === 2) {
-        if (p >= t1.start && p < t1.end) {
-          visible = true;
+        if (p < t1.start) {
+          if (isSceneReady(s)) {
+            mode = 'prewarm';
+            targetZ = '0';
+          }
+        } else if (p < t1.end) {
+          mode = 'wipe';
           const t = clamp01((p - t1.start) / Math.max(0.001, t1.end - t1.start));
-          clip = portraitMobile
-            ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
-            : `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
-        } else if (p >= t1.end && p < t2.end) {
-          visible = true;
+          if (t < 0.9995) {
+            clip = portraitMobile
+              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
+              : `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
+          }
+        } else if (p < t2.end) {
+          mode = 'active';
+        } else if (p < m3) {
+          mode = 'backing';
         }
       } else if (s.id === 3) {
-        if (p >= t2.start && p < t2.end) {
-          visible = true;
+        if (p >= m2 && p < t2.start) {
+          if (isSceneReady(s)) {
+            mode = 'prewarm';
+            targetZ = '0';
+          }
+        } else if (p >= t2.start && p < t2.end) {
+          mode = 'wipe';
           const t = clamp01((p - t2.start) / Math.max(0.001, t2.end - t2.start));
-          clip = `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`;
+          if (t < 0.9995) {
+            clip = `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`;
+          }
         } else if (p >= t2.end && p < t3.end) {
-          visible = true;
+          mode = 'active';
+        } else if (p >= t3.end) {
+          mode = 'backing';
         }
       } else if (s.id === 4) {
-        if (p >= t3.start && p < t3.end) {
-          visible = true;
+        if (p >= m3 && p < t3.start) {
+          if (isSceneReady(s)) {
+            mode = 'prewarm';
+            targetZ = '0';
+          }
+        } else if (p >= t3.start && p < t3.end) {
+          mode = 'wipe';
           const t = clamp01((p - t3.start) / Math.max(0.001, t3.end - t3.start));
-          clip = portraitMobile
-            ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
-            : `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+          if (t < 0.9995) {
+            clip = portraitMobile
+              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
+              : `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+          }
         } else if (p >= t3.end) {
-          visible = true;
+          mode = 'active';
         }
       }
 
-      if (!visible) {
-        s.el.style.visibility = 'hidden';
-        s.el.style.clipPath = 'none';
-        setLayerTransform(s.sceneImg, 0, 0, 1, false);
-        setLayerTransform(s.midImg, 0, 0, 1, false);
-        setLayerTransform(s.nearImg, 0, 0, 1, false);
+      if (mode === 'hidden') {
+        applySceneStyle(s, 'hidden', String(s.id), 'none');
+        setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, false);
+        setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false);
+        setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false);
         continue;
       }
 
-      s.el.style.visibility = 'visible';
-      s.el.style.clipPath = clip;
-      applySceneMotion(s, p, ptrX, ptrY);
+      applySceneStyle(s, 'visible', targetZ, clip);
+      applySceneMotion(s, p, ptrX, ptrY, portraitMobile);
     }
   }
 
   const getScrollProgress = () => {
     if (forcedP !== null) return forcedP;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const vh = getStableViewportHeight();
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     return clamp01(window.scrollY / maxScroll);
   };
 
@@ -1568,18 +1674,93 @@ function initParallaxStage() {
     }
   }
 
+  function waitImgReady(img, timeoutMs) {
+    if (!img || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        img.removeEventListener('load', finish);
+        img.removeEventListener('error', finish);
+        resolve();
+      };
+      img.addEventListener('load', finish);
+      img.addEventListener('error', finish);
+      setTimeout(finish, timeoutMs);
+    });
+  }
+
+  let warmDecodeRunId = 0;
+  async function warmDecodeScenes() {
+    const runId = ++warmDecodeRunId;
+    for (const s of scenes.slice(1)) {
+      if (runId !== warmDecodeRunId) return;
+      const imgs = [s.sceneImg, s.midImg, s.nearImg].filter(Boolean);
+      await Promise.all(
+        imgs.map(async (img) => {
+          await waitImgReady(img, 8000);
+          if (typeof img.decode === 'function') {
+            await img.decode().catch(() => {});
+          }
+        })
+      );
+      if (runId !== warmDecodeRunId) return;
+      scheduleRender();
+    }
+  }
+
   if (!isScreenshot) {
+    let lastViewportWidth = window.innerWidth;
+    let lastStageHeight = stage.offsetHeight;
+    let lastDocHeight = document.documentElement.scrollHeight;
+    let docHeightRaf = 0;
+
     window.addEventListener('scroll', scheduleRender, { passive: true });
     window.addEventListener(
       'resize',
       () => {
+        const curWidth = window.innerWidth;
+        const curStageHeight = stage.offsetHeight;
+        if (curWidth === lastViewportWidth && curStageHeight === lastStageHeight) {
+          return;
+        }
+        lastViewportWidth = curWidth;
+        lastStageHeight = curStageHeight;
+        lastDocHeight = document.documentElement.scrollHeight;
         computeTransitions();
         scheduleRender();
       },
       { passive: true }
     );
+
+    if ('ResizeObserver' in window && document.body) {
+      const bodyObserver = new ResizeObserver(() => {
+        const curDocHeight = document.documentElement.scrollHeight;
+        if (Math.abs(curDocHeight - lastDocHeight) <= 4) return;
+        if (docHeightRaf) return;
+        docHeightRaf = requestAnimationFrame(() => {
+          docHeightRaf = 0;
+          lastDocHeight = document.documentElement.scrollHeight;
+          computeTransitions();
+          scheduleRender();
+        });
+      });
+      bodyObserver.observe(document.body);
+    }
+
+    if (mqlPortraitMobile && typeof mqlPortraitMobile.addEventListener === 'function') {
+      mqlPortraitMobile.addEventListener('change', () => {
+        lastDocHeight = document.documentElement.scrollHeight;
+        computeTransitions();
+        warmDecodeScenes();
+        scheduleRender();
+      });
+    }
+
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
+        lastDocHeight = document.documentElement.scrollHeight;
         computeTransitions();
         scheduleRender();
       });
@@ -1612,43 +1793,14 @@ function initParallaxStage() {
   // Initial synchronous render
   applyParallax(getScrollProgress(), 0, 0);
 
-  // Beat-0 loader gating + background pre-decode of offscreen 4K WebPs
-  function waitImgReady(img, timeoutMs) {
-    if (!img || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
-    return new Promise((resolve) => {
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        img.removeEventListener('load', finish);
-        img.removeEventListener('error', finish);
-        resolve();
-      };
-      img.addEventListener('load', finish);
-      img.addEventListener('error', finish);
-      setTimeout(finish, timeoutMs);
-    });
-  }
-
   if (!isScreenshot) {
     const s1 = scenes[0];
     const beat0Imgs = s1 ? [s1.sceneImg, s1.midImg, s1.nearImg].filter(Boolean) : [];
     Promise.all(beat0Imgs.map((img) => waitImgReady(img, 2500))).then(() => {
       if (loader) loader.classList.add('is-hidden');
-      const warmDecode = () => {
-        scenes.slice(1).forEach((s) => {
-          [s.sceneImg, s.midImg, s.nearImg].forEach((img) => {
-            if (img && typeof img.decode === 'function') {
-              img.decode().catch(() => {});
-            }
-          });
-        });
-      };
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(warmDecode, { timeout: 1500 });
-      } else {
-        setTimeout(warmDecode, 200);
-      }
+      setTimeout(() => {
+        warmDecodeScenes();
+      }, 30);
     });
     return;
   }
@@ -1656,7 +1808,8 @@ function initParallaxStage() {
   // Deterministic ?screenshot=1 readiness sequence
   const syncScreenshotPosition = () => {
     computeTransitions();
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const vh = getStableViewportHeight();
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - vh);
     if (forcedP !== null) {
       window.scrollTo(0, Math.round(forcedP * maxScroll));
     }

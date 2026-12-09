@@ -1707,7 +1707,11 @@
 
   .parallax-stage {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
@@ -1730,6 +1734,10 @@
     inset: 0;
     visibility: hidden;
     overflow: hidden;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    contain: layout paint style;
   }
 
   .parallax-scene picture {
@@ -1759,7 +1767,10 @@
     height: 100%;
     max-width: none;
     object-fit: fill;
+    transform: translate3d(0, 0, 0) scale(1.03);
     transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     pointer-events: none;
     user-select: none;
   }
@@ -2068,21 +2079,12 @@
     }
   }
 
-  @media (max-width: 640px) and (max-aspect-ratio: 3 / 4) {
-    body.has-parallax-stage .parallax-scene[data-scene='1'] {
-      transform: translateX(8%);
-    }
-
-    body.has-parallax-stage .parallax-scene[data-scene='2'] {
-      transform: translateX(20%);
-    }
-
-    body.has-parallax-stage .parallax-scene[data-scene='3'] {
-      transform: translateX(-18%);
-    }
-
-    body.has-parallax-stage .parallax-scene[data-scene='4'] {
-      transform: translateX(-8%);
+  @media (max-width: 768px) and (max-aspect-ratio: 3 / 4) {
+    body.has-parallax-stage .parallax-viewport {
+      width: max(108vw, calc(108vh * 3 / 4));
+      width: max(108vw, calc(108lvh * 3 / 4));
+      height: max(108vh, calc(108vw * 4 / 3));
+      height: max(108lvh, calc(108vw * 4 / 3));
     }
   }
 
