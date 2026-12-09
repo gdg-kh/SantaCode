@@ -28,40 +28,177 @@
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body>
+  <body class="has-parallax-stage">
+    <div id="stage-loader" class="stage-loader" aria-hidden="true">
+      <div class="stage-loader-inner">
+        <span class="stage-loader-dot" aria-hidden="true"></span>
+        <span>SantaCode 2026</span>
+      </div>
+    </div>
+
+    <div id="parallax-stage" class="parallax-stage" aria-hidden="true">
+      <div class="parallax-viewport">
+        <div class="parallax-scene" data-scene="1">
+          <img
+            class="parallax-layer layer-scene"
+            src="./assets/layers/s1-scene-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <img
+            class="parallax-layer layer-mid"
+            src="./assets/layers/s1-mid-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <img
+            class="parallax-layer layer-near"
+            src="./assets/layers/s1-near-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="parallax-scene" data-scene="2">
+          <img
+            class="parallax-layer layer-scene"
+            src="./assets/layers/s2-scene-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+          <img
+            class="parallax-layer layer-mid"
+            src="./assets/layers/s2-mid-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+          <img
+            class="parallax-layer layer-near"
+            src="./assets/layers/s2-near-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+        </div>
+        <div class="parallax-scene" data-scene="3">
+          <img
+            class="parallax-layer layer-scene"
+            src="./assets/layers/s3-scene-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+          <img
+            class="parallax-layer layer-mid"
+            src="./assets/layers/s3-mid-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+          <img
+            class="parallax-layer layer-near"
+            src="./assets/layers/s3-near-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+        </div>
+        <div class="parallax-scene" data-scene="4">
+          <img
+            class="parallax-layer layer-scene"
+            src="./assets/layers/s4-scene-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+          <img
+            class="parallax-layer layer-mid"
+            src="./assets/layers/s4-mid-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+          <img
+            class="parallax-layer layer-near"
+            src="./assets/layers/s4-near-3840.webp"
+            width="3840"
+            height="2160"
+            alt=""
+            draggable="false"
+            loading="eager"
+          />
+        </div>
+        <div class="parallax-scrim"></div>
+      </div>
+    </div>
+
     <a class="skip-link visually-hidden" href="#main-content" data-i18n="skip_to_content">跳至主要內容</a>
     <div id="nav-sentinel" aria-hidden="true"></div>
     <nav class="top-nav" id="santacode-nav" aria-label="Primary"></nav>
 
     <header class="hero">
       <div class="hero-inner">
-        <h1>SantaCode <span class="year-accent">2026</span></h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">
-          寫一支 <code>card.js</code> 印出聖誕卡，12/24 23:59 前發 PR，讓你的禮物與 ID 放上聖誕樹下，12/25 19:00 現場開獎交換。
-        </p>
+        <div class="hero-cover">
+          <div class="hero-cover-copy">
+            <h1>SantaCode <span class="year-accent">2026</span></h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              寫一支 <code>card.js</code> 印出聖誕卡，12/24 23:59 前發 PR，讓你的禮物與 ID 放上聖誕樹下，12/25 19:00 現場開獎交換。
+            </p>
 
-        <div class="hero-cta-row">
-          <a
-            class="btn-primary"
-            href="https://gdg.community.dev/e/m2m993/"
-            target="_blank"
-            rel="noopener"
-            data-i18n="cta_register"
-          >
-            報名 12/25 現場活動 ↗
-          </a>
-          <a class="btn-secondary" href="#how-to" data-i18n="cta_how_to">看四步驟玩法</a>
-          <a class="btn-secondary" href="./workshop.html" data-i18n="cta_workshop">Nano Banana 3 工作坊</a>
-          <a href="../2025/index.html" data-i18n="cta_archive_2025">瀏覽 2025 交換回顧 (15 棵樹)</a>
+            <div class="hero-cta-row">
+              <a
+                class="btn-primary"
+                href="https://gdg.community.dev/e/m2m993/"
+                target="_blank"
+                rel="noopener"
+                data-i18n="cta_register"
+              >
+                報名 12/25 現場活動 ↗
+              </a>
+              <a class="btn-secondary" href="#how-to" data-i18n="cta_how_to">看四步驟玩法</a>
+              <a class="btn-secondary" href="./workshop.html" data-i18n="cta_workshop">Nano Banana 3 工作坊</a>
+              <a href="../2025/index.html" data-i18n="cta_archive_2025">瀏覽 2025 交換回顧 (15 棵樹)</a>
+            </div>
+
+            <p class="hero-meta-line" data-i18n="hero_schedule">
+              GDG Kaohsiung · JS / TS (Deno) · 投稿截止 2026/12/24 23:59 · 現場開獎 2026/12/25 19:00
+            </p>
+          </div>
         </div>
-
-        <p class="hero-meta-line" data-i18n="hero_schedule">
-          GDG Kaohsiung · JS / TS (Deno) · 投稿截止 2026/12/24 23:59 · 現場開獎 2026/12/25 19:00
-        </p>
 
         <!-- Glowing Christmas Tree & Under-the-Tree Live PR Gift Pile -->
         <section class="tree-stage" aria-labelledby="event-status">
-          <pre class="hero-tree" aria-hidden="true">           <span class="tree-star">*</span>
+          <div class="tree-stage-art">
+            <pre class="hero-tree" aria-hidden="true">           <span class="tree-star">*</span>
           <span class="tree-star">\|/</span>
           <span class="tree-pine">/</span><span class="tree-pine">*</span><span class="tree-pine">\</span>
          <span class="tree-pine">/</span><span class="tree-orn-red">o</span><span class="tree-pine">*</span><span class="tree-orn-gold">o</span><span class="tree-pine">\</span>
@@ -74,17 +211,20 @@
   <span class="tree-pine">/_________________\</span>
          <span class="tree-trunk">|###|</span>
          <span class="tree-trunk">|###|</span></pre>
+          </div>
 
-          <div class="tree-ground" aria-hidden="true"></div>
+          <div class="tree-stage-info">
+            <div class="tree-ground" aria-hidden="true"></div>
 
-          <p class="status-line">
-            <span id="event-status" data-i18n="status_initializing">
-              &gt; SantaCode 2026 募集中 (12/24 23:59 截止)，通過 PR 的禮物會自動排在聖誕樹下
-            </span>
-            <span id="gift-counter" class="count-highlight" style="display: none"></span>
-          </p>
+            <p class="status-line">
+              <span id="event-status" data-i18n="status_initializing">
+                &gt; SantaCode 2026 募集中 (12/24 23:59 截止)，通過 PR 的禮物會自動排在聖誕樹下
+              </span>
+              <span id="gift-counter" class="count-highlight" style="display: none"></span>
+            </p>
 
-          <ul id="submitter-list" class="gift-pile" role="list" aria-live="polite"></ul>
+            <ul id="submitter-list" class="gift-pile" role="list" aria-live="polite"></ul>
+          </div>
         </section>
       </div>
     </header>
@@ -184,7 +324,7 @@ console.log(`To @${to}`);</code></pre>
                 <details class="faq-item" name="spec-faq">
                   <summary data-i18n="faq3_q">如何在本機驗證算圖結果？</summary>
                   <p data-i18n="faq3_a">
-                    先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 challenges/2026-card/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。
+                    先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 2026/challenge/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。
                   </p>
                 </details>
               </section>

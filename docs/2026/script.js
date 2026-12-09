@@ -159,7 +159,7 @@ const TRANSLATIONS = {
       '雲端執行時會把抽到的收禮人 ID 當成第一個命令列參數傳入，使用 <code>Deno.args[0] ?? process.argv[2]</code> 即可相容 Deno 與 Node.js。',
     faq3_q: '如何在本機驗證算圖結果？',
     faq3_a:
-      '先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 challenges/2026-card/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。',
+      '先用 <code>node card.js friend</code> 確認輸出，接著執行 <code>python3 2026/challenge/validator.py &lt;你的資料夾&gt; --render-check /tmp/preview</code> 即可檢查規格並輸出自動算圖的 PNG 預覽圖。',
     btn_open_readme: '前往 GitHub README 看完整規格 ↗',
     btn_fork_now: '直接 Fork 專案 ↗',
     agenda_title: '12/25 現場活動流程與 Nano Banana 3 工作坊',
@@ -257,7 +257,7 @@ const TRANSLATIONS = {
       'The runner passes the recipient ID as the first CLI argument. Use <code>Deno.args[0] ?? process.argv[2]</code> so it works in both Deno and Node.js.',
     faq3_q: 'How do I verify my card locally?',
     faq3_a:
-      'Run <code>node card.js friend</code> to inspect stdout, then run <code>python3 challenges/2026-card/validator.py &lt;YOUR_DIR&gt; --render-check /tmp/preview</code> to validate and render an auto-sized preview PNG.',
+      'Run <code>node card.js friend</code> to inspect stdout, then run <code>python3 2026/challenge/validator.py &lt;YOUR_DIR&gt; --render-check /tmp/preview</code> to validate and render an auto-sized preview PNG.',
     btn_open_readme: 'Read full spec in GitHub README ↗',
     btn_fork_now: 'Fork repository ↗',
     agenda_title: 'Dec 25 Live Agenda & Nano Banana 3 Workshop',
@@ -355,7 +355,7 @@ const TRANSLATIONS = {
       '実行時に第 1 引数として渡されます。<code>Deno.args[0] ?? process.argv[2]</code> を使えば Deno と Node.js の両方で動作します。',
     faq3_q: 'ローカルで出力を確認するには',
     faq3_a:
-      '<code>node card.js friend</code> で出力を確認した後、<code>python3 challenges/2026-card/validator.py &lt;フォルダ&gt; --render-check /tmp/preview</code> を実行すると検証と PNG プレビューが行えます。',
+      '<code>node card.js friend</code> で出力を確認した後、<code>python3 2026/challenge/validator.py &lt;フォルダ&gt; --render-check /tmp/preview</code> を実行すると検証と PNG プレビューが行えます。',
     btn_open_readme: 'GitHub README で詳細仕様を見る ↗',
     btn_fork_now: 'リポジトリを Fork ↗',
     agenda_title: '12/25 当日進行 & Nano Banana 3 ワークショップ',
@@ -1244,6 +1244,518 @@ function initWorkbench() {
 
 window.__SantaCode2026PreviewGifts = renderGiftPile;
 
+/* ==========================================================================
+   4K Multi-Plane 2.5D Scroll Parallax Stage & QA Hooks
+   ========================================================================== */
+
+function initParallaxStage() {
+  const stage = document.getElementById('parallax-stage');
+  if (!stage) return;
+
+  const loader = document.getElementById('stage-loader');
+  const nav = document.getElementById('santacode-nav');
+  const params = new URLSearchParams(window.location.search);
+  const isScreenshot = params.get('screenshot') === '1';
+  const rawP = params.get('p');
+  const hasForcedP = rawP !== null && rawP !== '' && Number.isFinite(Number(rawP));
+  const forcedP = hasForcedP ? Math.min(1, Math.max(0, Number(rawP))) : null;
+
+  const mqlReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let isReducedMotion = params.get('reducedMotion') === '1' || Boolean(mqlReduce && mqlReduce.matches);
+  const finePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+
+  const syncReducedClass = () => {
+    document.body.classList.toggle('reduced-motion', isReducedMotion);
+  };
+  syncReducedClass();
+
+  if (isScreenshot) {
+    document.body.classList.add('qa-screenshot');
+    document.documentElement.style.scrollBehavior = 'auto';
+    if (loader) {
+      loader.style.display = 'none';
+      loader.classList.add('is-hidden');
+    }
+  }
+
+  const scenes = [1, 2, 3, 4]
+    .map((id) => {
+      const el = stage.querySelector(`.parallax-scene[data-scene="${id}"]`);
+      if (!el) return null;
+      return {
+        id,
+        el,
+        sceneImg: el.querySelector('.layer-scene'),
+        midImg: el.querySelector('.layer-mid'),
+        nearImg: el.querySelector('.layer-near'),
+      };
+    })
+    .filter(Boolean);
+
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+  const secHowTo = document.getElementById('how-to');
+  const secGallery = document.getElementById('card-gallery');
+  const secAgenda = document.getElementById('live-agenda');
+  const secTree = document.querySelector('.tree-stage');
+
+  let transitions = [
+    { start: 0.2, end: 0.26 },
+    { start: 0.48, end: 0.54 },
+    { start: 0.76, end: 0.82 },
+  ];
+
+  let sceneRanges = {
+    1: [0.0, 0.26],
+    2: [0.2, 0.54],
+    3: [0.48, 0.82],
+    4: [0.76, 1.0],
+  };
+
+  function computeTransitions() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const vh = Math.max(1, window.innerHeight);
+    const absTop = (el) => (el ? el.getBoundingClientRect().top + window.scrollY : null);
+
+    const targets = [secHowTo, secGallery, secAgenda].map((el) => (el ? el.querySelector('.section-inner') || el : null));
+    if (targets.every(Boolean)) {
+      const next = [];
+      let prevEnd = 0.08;
+      for (let i = 0; i < targets.length; i++) {
+        const cardTop = absTop(targets[i]);
+        const triggerScroll = Math.max(0, Math.min(maxScroll, cardTop - vh * 0.48));
+        const midP = clamp01(triggerScroll / maxScroll);
+        const start = Math.max(prevEnd + 0.02, Math.min(0.86 - (2 - i) * 0.08, midP - 0.03));
+        const end = Math.min(0.92 - (2 - i) * 0.08, start + 0.06);
+        next.push({
+          start: Number(start.toFixed(4)),
+          end: Number(end.toFixed(4)),
+        });
+        prevEnd = end;
+      }
+      transitions = next;
+    }
+
+    const [t1, t2, t3] = transitions;
+    sceneRanges = {
+      1: [0.0, t1.end],
+      2: [t1.start, t2.end],
+      3: [t2.start, t3.end],
+      4: [t3.start, 1.0],
+    };
+
+    const pForTop = (el, offsetPx) => {
+      const target = el ? el.querySelector('.section-inner') || el : null;
+      const top = absTop(target);
+      if (top === null) return 0;
+      return Number(clamp01((top - offsetPx) / maxScroll).toFixed(4));
+    };
+
+    window.__PARALLAX_TRANSITIONS__ = transitions;
+    window.__PARALLAX_CHAPTERS__ = [
+      0,
+      pForTop(secTree, Math.round(vh * 0.24)),
+      pForTop(secHowTo, 88),
+      pForTop(secGallery, 88),
+      pForTop(secAgenda, 88),
+    ];
+  }
+
+  computeTransitions();
+
+  function setLayerTransform(img, txPct, tyPct, scale, active) {
+    if (!img) return;
+    if (!active) {
+      img.style.willChange = 'auto';
+      return;
+    }
+    img.style.willChange = isReducedMotion ? 'auto' : 'transform';
+    img.style.transform = `translate3d(${txPct.toFixed(3)}%, ${tyPct.toFixed(3)}%, 0) scale(${scale.toFixed(4)})`;
+  }
+
+  function applySceneMotion(s, p, ptrX, ptrY) {
+    const [startP, endP] = sceneRanges[s.id];
+    const local = clamp01((p - startP) / Math.max(0.01, endP - startP));
+
+    if (isReducedMotion) {
+      setLayerTransform(s.sceneImg, 0, 0, 1.03, true);
+      setLayerTransform(s.midImg, 0, 0, 1.03, true);
+      setLayerTransform(s.nearImg, 0, 0, 1.03, true);
+      return;
+    }
+
+    // Distant plate (z-scene, 1x depth)
+    setLayerTransform(
+      s.sceneImg,
+      -ptrX * 0.75,
+      (0.5 - local) * 2.2 - ptrY * 0.55,
+      1.04 + local * 0.04,
+      true
+    );
+
+    // Grounded midground (z-mid, ~1.5x depth, asymmetric outer-edge clamp)
+    if (s.id === 1) {
+      setLayerTransform(s.midImg, ptrX * 0.85, Math.max(0, local * 4.5), 1.03, true);
+    } else if (s.id === 2) {
+      setLayerTransform(
+        s.midImg,
+        -Math.max(0, local * 3.5) + Math.min(0, ptrX * 0.9),
+        Math.max(0, local * 4.0) + Math.max(0, ptrY * 0.7),
+        1.03,
+        true
+      );
+    } else if (s.id === 3) {
+      setLayerTransform(
+        s.midImg,
+        Math.max(0, local * 3.5) + Math.max(0, ptrX * 0.9),
+        Math.max(0, local * 4.0) + Math.max(0, ptrY * 0.7),
+        1.03,
+        true
+      );
+    } else {
+      setLayerTransform(s.midImg, ptrX * 0.85, Math.max(0, local * 4.2), 1.03, true);
+    }
+
+    // Near-lens frame (z-near, ~2.5x depth, outward-only travel)
+    if (s.id === 1) {
+      setLayerTransform(
+        s.nearImg,
+        ptrX * 1.5,
+        -Math.max(0, local * 8.5),
+        1.04 + local * 0.08,
+        true
+      );
+    } else if (s.id === 2) {
+      setLayerTransform(
+        s.nearImg,
+        Math.max(0, local * 8.0) + Math.max(0, ptrX * 1.5),
+        ptrY * 0.9,
+        1.04,
+        true
+      );
+    } else if (s.id === 3) {
+      setLayerTransform(
+        s.nearImg,
+        -Math.max(0, local * 8.0) + Math.min(0, ptrX * 1.5),
+        Math.max(0, local * 7.2) + Math.max(0, ptrY * 0.9),
+        1.04 + local * 0.05,
+        true
+      );
+    } else {
+      setLayerTransform(
+        s.nearImg,
+        ptrX * 1.4,
+        (0.5 - local) * 2.8 + ptrY * 0.9,
+        1.04 + local * 0.09,
+        true
+      );
+    }
+  }
+
+  function applyParallax(pRaw, ptrX, ptrY) {
+    const p = clamp01(pRaw);
+    const [t1, t2, t3] = transitions;
+    const mid1 = (t1.start + t1.end) / 2;
+    const mid2 = (t2.start + t2.end) / 2;
+    const mid3 = (t3.start + t3.end) / 2;
+
+    for (const s of scenes) {
+      let visible = false;
+      let clip = 'none';
+
+      if (isReducedMotion) {
+        if (s.id === 1) visible = p < mid1;
+        else if (s.id === 2) visible = p >= mid1 && p < mid2;
+        else if (s.id === 3) visible = p >= mid2 && p < mid3;
+        else visible = p >= mid3;
+      } else if (s.id === 1) {
+        visible = p < t1.end;
+      } else if (s.id === 2) {
+        if (p >= t1.start && p < t1.end) {
+          visible = true;
+          const t = clamp01((p - t1.start) / Math.max(0.001, t1.end - t1.start));
+          clip = `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
+        } else if (p >= t1.end && p < t2.end) {
+          visible = true;
+        }
+      } else if (s.id === 3) {
+        if (p >= t2.start && p < t2.end) {
+          visible = true;
+          const t = clamp01((p - t2.start) / Math.max(0.001, t2.end - t2.start));
+          clip = `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`;
+        } else if (p >= t2.end && p < t3.end) {
+          visible = true;
+        }
+      } else if (s.id === 4) {
+        if (p >= t3.start && p < t3.end) {
+          visible = true;
+          const t = clamp01((p - t3.start) / Math.max(0.001, t3.end - t3.start));
+          clip = `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+        } else if (p >= t3.end) {
+          visible = true;
+        }
+      }
+
+      if (!visible) {
+        s.el.style.visibility = 'hidden';
+        s.el.style.clipPath = 'none';
+        setLayerTransform(s.sceneImg, 0, 0, 1, false);
+        setLayerTransform(s.midImg, 0, 0, 1, false);
+        setLayerTransform(s.nearImg, 0, 0, 1, false);
+        continue;
+      }
+
+      s.el.style.visibility = 'visible';
+      s.el.style.clipPath = clip;
+      applySceneMotion(s, p, ptrX, ptrY);
+    }
+  }
+
+  const getScrollProgress = () => {
+    if (forcedP !== null) return forcedP;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    return clamp01(window.scrollY / maxScroll);
+  };
+
+  let curPtrX = 0;
+  let curPtrY = 0;
+  let targetPtrX = 0;
+  let targetPtrY = 0;
+  let rafId = 0;
+
+  function renderFrame() {
+    rafId = 0;
+    const p = getScrollProgress();
+
+    if (isReducedMotion) {
+      curPtrX = 0;
+      curPtrY = 0;
+      applyParallax(p, 0, 0);
+      return;
+    }
+
+    const dx = targetPtrX - curPtrX;
+    const dy = targetPtrY - curPtrY;
+    if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002) {
+      curPtrX += dx * 0.14;
+      curPtrY += dy * 0.14;
+      applyParallax(p, curPtrX, curPtrY);
+      rafId = requestAnimationFrame(renderFrame);
+    } else {
+      curPtrX = targetPtrX;
+      curPtrY = targetPtrY;
+      applyParallax(p, curPtrX, curPtrY);
+    }
+  }
+
+  function scheduleRender() {
+    if (!rafId) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  if (!isScreenshot) {
+    window.addEventListener('scroll', scheduleRender, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        computeTransitions();
+        scheduleRender();
+      },
+      { passive: true }
+    );
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        computeTransitions();
+        scheduleRender();
+      });
+    }
+
+    if (finePointer) {
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (isReducedMotion) return;
+          const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+          const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+          targetPtrX = Math.max(-1, Math.min(1, nx));
+          targetPtrY = Math.max(-1, Math.min(1, ny));
+          scheduleRender();
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  if (mqlReduce && typeof mqlReduce.addEventListener === 'function') {
+    mqlReduce.addEventListener('change', (e) => {
+      isReducedMotion = params.get('reducedMotion') === '1' || e.matches;
+      syncReducedClass();
+      applyParallax(getScrollProgress(), 0, 0);
+    });
+  }
+
+  // Initial synchronous render
+  applyParallax(getScrollProgress(), 0, 0);
+
+  // Beat-0 loader gating + background pre-decode of offscreen 4K WebPs
+  function waitImgReady(img, timeoutMs) {
+    if (!img || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        img.removeEventListener('load', finish);
+        img.removeEventListener('error', finish);
+        resolve();
+      };
+      img.addEventListener('load', finish);
+      img.addEventListener('error', finish);
+      setTimeout(finish, timeoutMs);
+    });
+  }
+
+  if (!isScreenshot) {
+    const s1 = scenes[0];
+    const beat0Imgs = s1 ? [s1.sceneImg, s1.midImg, s1.nearImg].filter(Boolean) : [];
+    Promise.all(beat0Imgs.map((img) => waitImgReady(img, 2500))).then(() => {
+      if (loader) loader.classList.add('is-hidden');
+      const warmDecode = () => {
+        scenes.slice(1).forEach((s) => {
+          [s.sceneImg, s.midImg, s.nearImg].forEach((img) => {
+            if (img && typeof img.decode === 'function') {
+              img.decode().catch(() => {});
+            }
+          });
+        });
+      };
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(warmDecode, { timeout: 1500 });
+      } else {
+        setTimeout(warmDecode, 200);
+      }
+    });
+    return;
+  }
+
+  // Deterministic ?screenshot=1 readiness sequence
+  const syncScreenshotPosition = () => {
+    computeTransitions();
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (forcedP !== null) {
+      window.scrollTo(0, Math.round(forcedP * maxScroll));
+    }
+    if (nav) {
+      nav.classList.toggle('is-scrolled', window.scrollY > 16);
+    }
+    applyParallax(getScrollProgress(), 0, 0);
+  };
+
+  const buildQaTextBoxes = () => {
+    const effectiveOpacity = (el) => {
+      let cur = el;
+      let op = 1;
+      while (cur && cur.nodeType === 1) {
+        const cs = getComputedStyle(cur);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.visibility === 'collapse') return 0;
+        op *= parseFloat(cs.opacity || '1');
+        if (op <= 0) return 0;
+        cur = cur.parentElement;
+      }
+      return op;
+    };
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const selector =
+      'h1, h2, h3, h4, p, a, button, li, figcaption, address, .cover-title, .brand-mark, [data-qa-text]';
+    const boxes = [];
+
+    const pushRect = (label, cs, effOp, r) => {
+      if (r.width < 4 || r.height < 4 || r.right <= 0 || r.left >= vw || r.bottom <= 0 || r.top >= vh) return;
+      const x0 = Math.max(0, Math.round(r.left));
+      const y0 = Math.max(0, Math.round(r.top));
+      const x1 = Math.min(vw, Math.round(r.right));
+      const y1 = Math.min(vh, Math.round(r.bottom));
+      if (x1 - x0 < 4 || y1 - y0 < 4) return;
+      boxes.push({
+        label,
+        color: cs.color,
+        opacity: effOp,
+        fontSize: parseFloat(cs.fontSize || '16'),
+        fontWeight: parseInt(cs.fontWeight || '400', 10) || 400,
+        x0,
+        y0,
+        x1,
+        y1,
+      });
+    };
+
+    for (const el of document.querySelectorAll(selector)) {
+      if (el.closest('dialog:not([open])')) continue;
+      const text = (el.innerText || el.textContent || '').trim();
+      if (!text) continue;
+      const hasDirectText = Array.from(el.childNodes).some(
+        (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
+      );
+      if (el.querySelector('h1, h2, h3, p, button, a') && !hasDirectText && !el.hasAttribute('data-qa-text')) {
+        continue;
+      }
+      const effOp = effectiveOpacity(el);
+      if (effOp < 0.25) continue;
+
+      const cs = getComputedStyle(el);
+      const tag = el.tagName.toLowerCase();
+
+      if (tag === 'h1' && el.querySelector('.year-accent')) {
+        Array.from(el.childNodes).forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            pushRect(`h1: ${node.textContent.trim()}`, cs, effOp, range.getBoundingClientRect());
+          } else if (node.nodeType === Node.ELEMENT_NODE && node.textContent.trim().length > 0) {
+            pushRect(
+              `h1-accent: ${node.textContent.trim()}`,
+              getComputedStyle(node),
+              effOp,
+              node.getBoundingClientRect()
+            );
+          }
+        });
+        continue;
+      }
+
+      const label = el.getAttribute('data-qa-label') || `${tag}: ${text.replace(/\s+/g, ' ').slice(0, 36)}`;
+      pushRect(label, cs, effOp, el.getBoundingClientRect());
+    }
+
+    window.__QA_TEXT_BOXES__ = boxes;
+  };
+
+  syncScreenshotPosition();
+
+  const visibleLayerImgs = [];
+  for (const s of scenes) {
+    if (s.el.style.visibility !== 'hidden') {
+      [s.sceneImg, s.midImg, s.nearImg].forEach((img) => {
+        if (img) visibleLayerImgs.push(img);
+      });
+    }
+  }
+
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.all([...visibleLayerImgs.map((img) => waitImgReady(img, 8000)), fontsReady]).then(() => {
+    syncScreenshotPosition();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        buildQaTextBoxes();
+        document.body.id = 'screenshot-ready';
+      });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (window.SantaCodeNav) {
     currentLang = window.SantaCodeNav.init({
@@ -1256,6 +1768,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initScrollHeader();
+  initParallaxStage();
   initWorkbench();
   initShowcaseTabs();
   initCopyStarter();
