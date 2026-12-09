@@ -25,7 +25,7 @@
 
 ### 1.2 GitHub Pages 設定
 前往 **Settings → Pages**：
-- Source 確認為 `Deploy from a branch`，Branch 為 `master`，Folder 為 `/docs`。
+- **Build and deployment → Source** 改為 **`GitHub Actions`**（專案已內建 [deploy-pages.yml](./.github/workflows/deploy-pages.yml) 於 `docs/**` 更新至 `master` 時自動部署，且 [exchange-2026.yml](./.github/workflows/exchange-2026.yml) 會在開獎推送完成後自動串接 `Deploy 2026 Gallery to GitHub Pages` 部署，免設定 Personal Access Token）。
 - 確認兩個頁面皆可正常瀏覽：
   - 2026 活動首頁：`https://gdg-kh.github.io/SantaCode/`（自動導向 `/2026/`）
   - 2025 歷史回顧：`https://gdg-kh.github.io/SantaCode/2025/`
@@ -82,7 +82,8 @@
 4. 約 30 秒跑完後，系統會自動完成四件事：
    - 隨機錯位配對（確保沒人抽到自己的卡）
    - 在 Deno + Docker 斷網沙盒內逐一執行每個人的 `card.js` / `card.ts`，並動態傳入收禮人 ID
-   - 產出 PNG 圖檔（`card.png`）與原始碼備份至 `2026/received_gifts/<receiver>/` 與 `docs/2026/cards/<receiver>/`，並更新 `docs/2026/cards.json`（約 1 分鐘內官網切換為 **2026 賀卡畫廊**！）
+   - 產出 PNG 圖檔（`card.png`）與原始碼備份至 `2026/received_gifts/<receiver>/` 與 `docs/2026/cards/<receiver>/`，並更新 `docs/2026/cards.json`
+   - 自動接續執行 **`Deploy 2026 Gallery to GitHub Pages`** job，直接將含最新 `docs/2026/cards.json` 與 PNG 圖檔的 `/docs` 目錄部署到 GitHub Pages（部署完成後官網即切換為 **2026 賀卡畫廊**！）
    - 自動發佈 **「🎄 SantaCode 2026 聖誕賀卡交換派發完成！（12/25 現場開獎）」** GitHub Issue 並 `@` 全體參與者！
 
 ---
@@ -93,7 +94,7 @@
 | :--- | :--- |
 | **參與者 PR 紅燈失敗** | 點進失敗的 `Verify Submission 2026` Log，常見原因：(1) 改到 `2026/submissions/` 以外的檔案、(2) 檔名不是 `card.js` / `card.ts`、(3) 程式碼使用了 `fetch`/`node:fs`/`require()` 或遠端 `import`、(4) 畫布內印到 Tab 或全形中文（中文請印在 Frontmatter `title`/`to_message`）、(5) 執行超過 5 秒。 |
 | **某支程式開獎時意外報錯** | 交換腳本不會中斷，會自動套用官方備援彩色聖誕樹並標記 `🛡️ (Backup)`，確保其他所有人正常開獎。 |
-| **GitHub Pages 還沒刷新畫廊** | GitHub Pages 重新部署約需 30–60 秒；等待期間可直接點開獎 Issue 裡的「💻 原始碼」與「📂 圖檔」連結看 GitHub 上的 PNG 圖檔！ |
+| **GitHub Pages 還沒刷新畫廊** | 先確認開獎 workflow 內的 **`Deploy 2026 Gallery to GitHub Pages`** job 已綠燈完成（且 **Settings → Pages → Source** 已設定為 `GitHub Actions`）；若需手動補部署，可至 Actions → **Deploy GitHub Pages** 點擊 **Run workflow**，等待期間亦可先點開獎 Issue 裡的「💻 原始碼」與「📂 圖檔」連結查看 PNG。 |
 | **需要重跑交換** | 直接重按一次 `Gift Exchange 2026`（會安全覆寫 `2026/received_gifts/` 與 `docs/2026/cards/`，絕不動到 2025 歷史資料），再關閉舊的開獎 Issue 即可。 |
 
 ---
