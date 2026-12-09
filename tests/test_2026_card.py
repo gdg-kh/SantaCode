@@ -277,6 +277,23 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             issue_text = issue_md.read_text(encoding="utf-8")
             self.assertIn("Deno 斷網沙盒", issue_text)
             self.assertIn("💻 原始碼", issue_text)
+            self.assertIn("workshop.html", issue_text)
+            self.assertIn("Nano Banana 3", issue_text)
+            self.assertIn("不強制", issue_text)
+
+    def test_2026_workshop_pages_and_links_exist(self) -> None:
+        workshop_html = (REPO_ROOT / "docs" / "2026" / "workshop.html").read_text(encoding="utf-8")
+        workshop_js = (REPO_ROOT / "docs" / "2026" / "workshop.js").read_text(encoding="utf-8")
+        index_html = (REPO_ROOT / "docs" / "2026" / "index.html").read_text(encoding="utf-8")
+        script_js = (REPO_ROOT / "docs" / "2026" / "script.js").read_text(encoding="utf-8")
+
+        for content in (workshop_html, workshop_js, index_html):
+            self.assertIn("vertex-ai/studio", content)
+        for content in (workshop_html, workshop_js):
+            self.assertIn("gemini-nano-banana-3", content)
+        self.assertIn("workshop.html", index_html)
+        self.assertIn("workshop.html", script_js)
+        self.assertIn("Vertex AI Studio", script_js)
 
 
 if __name__ == "__main__":

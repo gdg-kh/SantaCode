@@ -263,6 +263,16 @@ def run_exchange(
                 f"| @{row['receiver']} | @{row['sender']} | {safe_title} | `{row['code_file']}` | {status_emoji} | {links} |\n"
             )
         f.write("\n---\n")
+        f.write("## 🎨 現場工作坊：用 Vertex AI Studio（Nano Banana 3）美化賀卡\n\n")
+        f.write(
+            f"領取現場 **$5 美元 GCP 限時抵免額**後，可依 **[SantaCode 2026 工作坊手冊]({pages_2026_url}workshop.html)** "
+            "全程在瀏覽器開啟 **[Vertex AI Studio](https://console.cloud.google.com/vertex-ai/studio/multimodal)**，"
+            "選擇 Region `global` 與模型 `gemini-nano-banana-3`，將抽到的文字／ASCII 賀卡美化成圖片賀卡。\n\n"
+        )
+        f.write(
+            "成品完全由你自由決定保存或分享方式（不強制貼回本 Issue）；"
+            "若想與原作者互動，也歡迎自由選擇是否將美化後的圖片貼在下方留言區並 `@原作者` 致謝！\n\n"
+        )
         f.write("*本活動由 GDG Kaohsiung · SantaCode 2026（12/25 19:00）Deno + Docker 雲端沙盒系統執行。祝聖誕快樂、2027 零 Bug！* 🎅🎄\n")
 
     logger.info("✅ SantaCode 2026 Exchange complete! (%d cards generated & rendered)", len(results))
