@@ -127,6 +127,7 @@
     border-radius: 5px;
     padding: 0.1em 0.38em;
     color: var(--text-primary);
+    overflow-wrap: anywhere;
   }
 
   pre {
@@ -149,6 +150,7 @@
     border: none;
     padding: 0;
     font-size: inherit;
+    overflow-wrap: normal;
   }
 }
 
@@ -964,6 +966,10 @@
     line-height: 1.5;
   }
 
+  .step-content {
+    min-width: 0;
+  }
+
   .step-content h3 {
     font-size: var(--text-body);
     font-weight: 700;
@@ -1713,8 +1719,10 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: max(108vw, calc(108dvh * 16 / 9));
-    height: max(108dvh, calc(108vw * 9 / 16));
+    width: max(108vw, calc(108vh * 16 / 9));
+    width: max(108vw, calc(108lvh * 16 / 9));
+    height: max(108vh, calc(108vw * 9 / 16));
+    height: max(108lvh, calc(108vw * 9 / 16));
   }
 
   .parallax-scene {
@@ -1722,6 +1730,10 @@
     inset: 0;
     visibility: hidden;
     overflow: hidden;
+  }
+
+  .parallax-scene picture {
+    display: contents;
   }
 
   .parallax-scene[data-scene='1'] {
@@ -2056,62 +2068,108 @@
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 640px) and (max-aspect-ratio: 3 / 4) {
     body.has-parallax-stage .parallax-scene[data-scene='1'] {
       transform: translateX(8%);
     }
 
     body.has-parallax-stage .parallax-scene[data-scene='2'] {
-      transform: translateX(22%);
+      transform: translateX(20%);
     }
 
     body.has-parallax-stage .parallax-scene[data-scene='3'] {
-      transform: translateX(-20%);
+      transform: translateX(-18%);
     }
 
     body.has-parallax-stage .parallax-scene[data-scene='4'] {
-      transform: translateX(-10%);
+      transform: translateX(-8%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    body.has-parallax-stage .top-nav.is-scrolled .top-nav-inner {
+      padding: 0.45rem 0.75rem;
+    }
+
+    body.has-parallax-stage .top-nav.is-scrolled .year-switcher {
+      display: none;
     }
 
     body.has-parallax-stage .hero {
-      padding: 0 1rem 3.5rem;
+      padding: 0 1rem 3rem;
     }
 
     body.has-parallax-stage .hero-cover {
-      min-height: 78dvh;
-      padding-top: 6.5rem;
+      min-height: 76svh;
+      padding-top: 6.25rem;
     }
 
     body.has-parallax-stage .hero-cover-copy {
-      padding: 1rem 0.75rem 1.35rem;
+      padding: 0.9rem 0.75rem 1.15rem;
     }
 
     body.has-parallax-stage .hero-cover-copy::before {
-      inset: -0.75rem -0.75rem -1.25rem;
+      inset: -0.75rem -0.75rem -0.75rem;
+    }
+
+    body.has-parallax-stage .hero-cta-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      width: 100%;
+      margin-top: 1.05rem;
+    }
+
+    body.has-parallax-stage .hero-cta-row .btn-primary,
+    body.has-parallax-stage .hero-cta-row > a:not(.btn-primary):not(.btn-secondary) {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+
+    body.has-parallax-stage .hero-cta-row .btn-primary {
+      width: 100%;
+    }
+
+    body.has-parallax-stage .hero-cta-row .btn-secondary {
+      width: 100%;
+      min-block-size: 44px;
+      padding: 0.55rem 0.65rem;
+      font-size: var(--text-sm);
+      text-align: center;
+    }
+
+    body.has-parallax-stage .hero-meta-line {
+      margin-top: 0.8rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(5, 16, 13, 0.66);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(218, 240, 228, 0.16);
     }
 
     body.has-parallax-stage .section-band,
     body.has-parallax-stage .section-band-surface {
-      padding: 20dvh 1rem 8dvh;
+      padding: 30svh 1rem 8svh;
     }
 
     body.has-parallax-stage #live-agenda {
-      padding: 18dvh 1rem 22dvh;
+      padding: 28svh 1rem 26svh;
     }
 
     body.has-parallax-stage .tree-stage,
     body.has-parallax-stage .section-band .section-inner {
-      background-color: rgba(7, 22, 18, 0.58);
-      backdrop-filter: blur(7px) saturate(1.14);
-      -webkit-backdrop-filter: blur(7px) saturate(1.14);
+      background-color: rgba(7, 22, 18, 0.68);
+      backdrop-filter: blur(8px) saturate(1.12);
+      -webkit-backdrop-filter: blur(8px) saturate(1.12);
     }
 
     body.has-parallax-stage .section-band-surface .section-inner {
-      background-color: rgba(11, 27, 22, 0.58);
+      background-color: rgba(11, 27, 22, 0.68);
     }
 
     body.has-parallax-stage .layer-near {
-      opacity: 0.78;
+      opacity: 0.8;
     }
   }
 

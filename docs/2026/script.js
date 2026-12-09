@@ -1299,6 +1299,11 @@ function initParallaxStage() {
   const secAgenda = document.getElementById('live-agenda');
   const secTree = document.querySelector('.tree-stage');
 
+  const mqlPortraitMobile = window.matchMedia
+    ? window.matchMedia('(max-width: 640px) and (max-aspect-ratio: 3/4)')
+    : null;
+  const isPortraitMobile = () => (mqlPortraitMobile ? mqlPortraitMobile.matches : false);
+
   let transitions = [
     { start: 0.2, end: 0.26 },
     { start: 0.48, end: 0.54 },
@@ -1315,18 +1320,22 @@ function initParallaxStage() {
   function computeTransitions() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const vh = Math.max(1, window.innerHeight);
+    const portraitMobile = isPortraitMobile();
     const absTop = (el) => (el ? el.getBoundingClientRect().top + window.scrollY : null);
 
     const targets = [secHowTo, secGallery, secAgenda].map((el) => (el ? el.querySelector('.section-inner') || el : null));
     if (targets.every(Boolean)) {
       const next = [];
+      const offsetFactor = portraitMobile ? 0.8 : 0.48;
+      const halfWin = portraitMobile ? 0.025 : 0.03;
+      const fullWin = halfWin * 2;
       let prevEnd = 0.08;
       for (let i = 0; i < targets.length; i++) {
         const cardTop = absTop(targets[i]);
-        const triggerScroll = Math.max(0, Math.min(maxScroll, cardTop - vh * 0.48));
+        const triggerScroll = Math.max(0, Math.min(maxScroll, cardTop - vh * offsetFactor));
         const midP = clamp01(triggerScroll / maxScroll);
-        const start = Math.max(prevEnd + 0.02, Math.min(0.86 - (2 - i) * 0.08, midP - 0.03));
-        const end = Math.min(0.92 - (2 - i) * 0.08, start + 0.06);
+        const start = Math.max(prevEnd + 0.02, Math.min(0.86 - (2 - i) * 0.08, midP - halfWin));
+        const end = Math.min(0.92 - (2 - i) * 0.08, start + fullWin);
         next.push({
           start: Number(start.toFixed(4)),
           end: Number(end.toFixed(4)),
@@ -1454,6 +1463,7 @@ function initParallaxStage() {
 
   function applyParallax(pRaw, ptrX, ptrY) {
     const p = clamp01(pRaw);
+    const portraitMobile = isPortraitMobile();
     const [t1, t2, t3] = transitions;
     const mid1 = (t1.start + t1.end) / 2;
     const mid2 = (t2.start + t2.end) / 2;
@@ -1474,7 +1484,9 @@ function initParallaxStage() {
         if (p >= t1.start && p < t1.end) {
           visible = true;
           const t = clamp01((p - t1.start) / Math.max(0.001, t1.end - t1.start));
-          clip = `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
+          clip = portraitMobile
+            ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
+            : `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
         } else if (p >= t1.end && p < t2.end) {
           visible = true;
         }
@@ -1490,7 +1502,9 @@ function initParallaxStage() {
         if (p >= t3.start && p < t3.end) {
           visible = true;
           const t = clamp01((p - t3.start) / Math.max(0.001, t3.end - t3.start));
-          clip = `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+          clip = portraitMobile
+            ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
+            : `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
         } else if (p >= t3.end) {
           visible = true;
         }
