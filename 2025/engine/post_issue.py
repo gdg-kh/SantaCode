@@ -3,9 +3,9 @@ import os
 from pathlib import Path
 
 def post_summary_issue():
-    issue_file = Path("final_issue_body.md")
+    issue_file = Path("2025/final_issue_body.md")
     if not issue_file.exists():
-        print("Error: final_issue_body.md not found. Run exchange.py first.")
+        print("Error: 2025/final_issue_body.md not found. Run 2025/engine/exchange.py first.")
         return
 
     print("🚀 Posting summary Issue to GitHub...")

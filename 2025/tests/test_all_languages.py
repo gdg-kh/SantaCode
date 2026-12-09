@@ -5,7 +5,9 @@
 import subprocess
 import sys
 from pathlib import Path
-from core.runner import LANGUAGE_CONFIG
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(REPO_ROOT / "2025" / "engine"))
+from runner import LANGUAGE_CONFIG
 
 def test_all_languages():
     """測試所有語言配置"""
@@ -13,7 +15,7 @@ def test_all_languages():
     print("🧪 測試所有語言的 Docker 映像檔")
     print("=" * 60)
 
-    example_dir = Path("submissions/example-santa")
+    example_dir = REPO_ROOT / "2025" / "submissions" / "example-santa"
     if not example_dir.exists():
         print("❌ 找不到 example-santa 目錄")
         return False
@@ -40,7 +42,7 @@ def test_all_languages():
 
         try:
             result = subprocess.run(
-                [sys.executable, 'core/runner.py', str(test_file)],
+                [sys.executable, str(REPO_ROOT / '2025' / 'engine' / 'runner.py'), str(test_file)],
                 capture_output=True,
                 text=True,
                 timeout=120  # Allow enough time for Go compilation
@@ -52,7 +54,7 @@ def test_all_languages():
 
                 # 驗證輸出
                 validator_result = subprocess.run(
-                    [sys.executable, 'challenges/2025-tree/validator.py'],
+                    [sys.executable, str(REPO_ROOT / '2025' / 'challenge' / 'validator.py')],
                     input=result.stdout,
                     capture_output=True,
                     text=True
@@ -112,7 +114,7 @@ def test_all_languages():
             print(f"錯誤: {test['error'][:200]}")
 
         print("\n" + "=" * 60)
-        print("❌ 有測試失敗！請檢查 core/runner.py 中的配置")
+        print("❌ 有測試失敗！請檢查 2025/engine/runner.py 中的配置")
         print("=" * 60)
         return False
     else:

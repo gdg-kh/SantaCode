@@ -6,7 +6,9 @@ import subprocess
 import sys
 import os
 from pathlib import Path
-from core.runner import LANGUAGE_CONFIG
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(REPO_ROOT / "2025" / "engine"))
+from runner import LANGUAGE_CONFIG
 
 # Docker 可能的路徑
 DOCKER_PATHS = [
@@ -88,7 +90,7 @@ def test_runner():
     print("\n🧪 測試 runner.py...")
 
     # 尋找範例檔案
-    submissions_dir = Path(__file__).parent / "submissions"
+    submissions_dir = REPO_ROOT / "2025" / "submissions"
     if not submissions_dir.exists():
         print("⚠️  找不到 submissions 目錄，跳過 runner 測試")
         return True
@@ -102,7 +104,7 @@ def test_runner():
     print(f"  測試檔案: {test_file}")
     try:
         result = subprocess.run(
-            [sys.executable, 'core/runner.py', str(test_file)],
+            [sys.executable, str(REPO_ROOT / '2025' / 'engine' / 'runner.py'), str(test_file)],
             capture_output=True,
             text=True,
             timeout=30
@@ -130,7 +132,7 @@ def test_exchange():
 
     try:
         result = subprocess.run(
-            [sys.executable, 'core/exchange.py'],
+            [sys.executable, str(REPO_ROOT / '2025' / 'engine' / 'exchange.py')],
             capture_output=True,
             text=True,
             timeout=120  # 2分鐘超時

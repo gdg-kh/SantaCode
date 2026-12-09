@@ -10,8 +10,9 @@ event:
   accepting_submissions: true # Auto-closes after submission_deadline (or set false manually)
 
 challenge:
-  # The directory name under 'challenges/'
+  # The directory containing the 2026 card judge & renderer
   id: "2026-card"
+  path: "2026/challenge"
   # Unified language: pure zero-dependency JavaScript or TypeScript executed in Deno + Docker sandbox
   language: "JavaScript / TypeScript (Deno)"
   allowed_filenames:
@@ -32,6 +33,10 @@ challenge:
 paths:
   submissions: "2026/submissions"
   received_gifts: "2026/received_gifts"
+  challenge: "2026/challenge"
+  engine: "2026/engine"
+  tools: "2026/tools"
+  workshop_guide: "2026/workshop-guide"
   docs_year: "docs/2026"
   docs_cards: "docs/2026/cards"
   docs_manifest: "docs/2026/cards.json"
@@ -43,6 +48,9 @@ archive:
     name: "SantaCode 2025"
     date: "2025-12-30"
     challenge_id: "2025-tree"
-    submissions: "submissions"
-    received_gifts: "received_gifts"
+    challenge: "2025/challenge"
+    engine: "2025/engine"
+    submissions: "2025/submissions"
+    received_gifts: "2025/received_gifts"
+    final_issue_body: "2025/final_issue_body.md"
     docs_path: "docs/2025"

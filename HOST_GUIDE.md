@@ -49,7 +49,7 @@
 
 - **全自動審核、沙盒試跑與合併**：
   - 參與者發 PR 後，[verify-submission-2026.yml](./.github/workflows/verify-submission-2026.yml) 會自動執行：
-    1. **嚴格路徑鎖**：若修改到 `2026/submissions/` 以外的任何檔案（包含 2025 的 `submissions/`、網站或 workflow），Action 立刻紅燈失敗。
+    1. **嚴格路徑鎖**：若修改到 `2026/submissions/` 以外的任何檔案（包含 `2025/`、網站或 workflow），Action 立刻紅燈失敗。
     2. **單一檔案與身分驗證**：只能包含單一 `2026/submissions/<PR作者>/card.js` 或 `card.ts`。
     3. **時間窗口檢查**：超過 `2026-12-24T23:59:59+08:00` 或 `accepting_submissions: false` 立刻拒絕。
     4. **雙重安全沙盒實跑 + 算圖實測**：靜態安檢後在 `denoland/deno:alpine` 斷網唯讀 Docker 沙盒執行程式碼（帶入 `gdg-friend`），驗證 `stdout` 符合半形 ASCII 規格並實測輸出 PNG 圖檔。
@@ -100,7 +100,7 @@
 
 ## 5️⃣ 現場工作坊實戰手冊：\$5 美元 GCP 抵免額 × Vertex AI Studio Nano Banana 3
 
-> 本工作坊採 **100% 純瀏覽器操作**（免安裝本機軟體開發套件或指令列工具），會眾手冊已內建於 `https://gdg-kh.github.io/SantaCode/2026/workshop.html`，主持人現場投影可用離線單檔教材 [workshop-guide/nanobanana3-tutorial.html](./workshop-guide/nanobanana3-tutorial.html)。
+> 本工作坊採 **100% 純瀏覽器操作**（免安裝本機軟體開發套件或指令列工具），會眾手冊已內建於 `https://gdg-kh.github.io/SantaCode/2026/workshop.html`，主持人現場投影可用離線單檔教材 [2026/workshop-guide/nanobanana3-tutorial.html](./2026/workshop-guide/nanobanana3-tutorial.html)。
 > **不強制回貼原則**：美化後的賀卡完全由會眾自由保存或分享（可自行珍藏、發社群，或自願貼回開獎 Issue `@原作者` 致謝），不強制貼回開獎 Issue。
 
 ### 5.1 活動前 3–5 天主持人必做驗證清單
@@ -114,7 +114,7 @@
    - 點擊左上角專案下拉選單 → **新增專案（New Project）**（直達 `console.cloud.google.com/projectcreate`），**專案名稱**填 `santacode-2026`，**父項資源**維持 `無組織` → **建立**（個人帳號只有一組預設帳單時建立頁不會顯示帳單欄位，若出現欄位請選 **\$5 活動試用帳單帳戶**）。
    - 切換至新專案後，開啟左側 **帳單（Billing）→ 帳戶管理 / 抵免額** 確認已連結 \$5 試用帳單。
 4. 頂部搜尋列輸入 `aiplatform.googleapis.com` 啟用 **Agent Platform API**（或直接進入 Studio 點擊頁面上方藍色 **啟用 API** 按鈕）。
-5. **開發者選配快車道（`gcloud` CLI ＋ AI 代建專案提示詞）**：電腦已安裝 AI 開發助理（Antigravity、Gemini CLI、Claude Code、Cursor 等）的會眾，可選擇安裝 `gcloud` CLI 後，直接從 [workshop-guide/nanobanana3-tutorial.html](./workshop-guide/nanobanana3-tutorial.html)（Step 2B）或 `https://gdg-kh.github.io/SantaCode/2026/workshop.html#gcloud-setup` 一鍵複製建立專案提示詞，讓 AI 自動產生不撞名的 `santacode-2026-<隨機4碼>`、向會眾確認後綁定 \$5 試用帳單並啟用 `aiplatform.googleapis.com`。
+5. **開發者選配快車道（`gcloud` CLI ＋ AI 代建專案提示詞）**：電腦已安裝 AI 開發助理（Antigravity、Gemini CLI、Claude Code、Cursor 等）的會眾，可選擇安裝 `gcloud` CLI 後，直接從 [2026/workshop-guide/nanobanana3-tutorial.html](./2026/workshop-guide/nanobanana3-tutorial.html)（Step 2B）或 `https://gdg-kh.github.io/SantaCode/2026/workshop.html#gcloud-setup` 一鍵複製建立專案提示詞，讓 AI 自動產生不撞名的 `santacode-2026-<隨機4碼>`、向會眾確認後綁定 \$5 試用帳單並啟用 `aiplatform.googleapis.com`。
 
 ### 5.3 階段 4：純瀏覽器 Gemini Platform → Studio × Nano Banana 3 操作步驟（45 分鐘，純文字文轉圖）
 1. **複製文字素材（免下載與免上傳任何圖片）**：請會眾於 2026 官網畫廊點開自己抽到的賀卡彈窗：

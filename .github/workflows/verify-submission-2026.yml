@@ -166,10 +166,10 @@ jobs:
           echo "---------------------------------------------------"
           echo "🎄 Judging SantaCode 2026 JS/TS Submission: $TARGET_DIR"
           echo "---------------------------------------------------"
-          python3 challenges/2026-card/validator.py "$TARGET_DIR" --runtime docker-deno --receiver gdg-friend --render-check /tmp/render_check
+          python3 2026/challenge/validator.py "$TARGET_DIR" --runtime docker-deno --receiver gdg-friend --render-check /tmp/render_check
 
       - name: Run 2026 Unit Tests & Example Docker Deno Check (Maintainer PR)
         if: steps.files.outputs.run_unit_tests == 'true'
         run: |
-          python3 -m unittest discover -s tests -v
-          python3 challenges/2026-card/validator.py 2026/submissions/example-santa --runtime docker-deno --receiver gdg-friend --render-check /tmp/example_render
+          python3 -m unittest discover -s 2026/tests -v
+          python3 2026/challenge/validator.py 2026/submissions/example-santa --runtime docker-deno --receiver gdg-friend --render-check /tmp/example_render

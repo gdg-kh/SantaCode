@@ -1,14 +1,14 @@
 name: Test All Language Docker Images
 
 on:
-  # 當 runner.py 被修改時自動觸發
+  # 當 2025/engine/runner.py 被修改時自動觸發
   push:
     paths:
-      - 'core/runner.py'
+      - '2025/engine/runner.py'
       - '.github/workflows/test-all-languages.yml'
   pull_request:
     paths:
-      - 'core/runner.py'
+      - '2025/engine/runner.py'
       - '.github/workflows/test-all-languages.yml'
   # 允許手動觸發
   workflow_dispatch:
@@ -31,7 +31,7 @@ jobs:
           echo "=========================================="
 
           # 測試所有 example-santa 目錄下的檔案
-          EXAMPLE_DIR="submissions/example-santa"
+          EXAMPLE_DIR="2025/submissions/example-santa"
           FAILED_TESTS=()
           PASSED_TESTS=()
 
@@ -45,12 +45,12 @@ jobs:
             echo "🧪 Testing: $file (.$LANG)"
             echo "=================================================="
 
-            if python3 core/runner.py "$file" > /tmp/output.txt 2>&1; then
+            if python3 2025/engine/runner.py "$file" > /tmp/output.txt 2>&1; then
               echo "✅ SUCCESS: .$LANG works correctly"
               PASSED_TESTS+=("✅ .$LANG - $(basename $file)")
 
               # 驗證輸出
-              if cat /tmp/output.txt | python3 challenges/2025-tree/validator.py 2>&1; then
+              if cat /tmp/output.txt | python3 2025/challenge/validator.py 2>&1; then
                 echo "✅ Output validation passed"
               else
                 echo "⚠️  Warning: Output validation failed (but Docker image works)"
@@ -82,7 +82,7 @@ jobs:
             echo ""
             echo "=========================================="
             echo "❌ Some language tests failed!"
-            echo "Please check the Docker image configurations in core/runner.py"
+            echo "Please check the Docker image configurations in 2025/engine/runner.py"
             echo "=========================================="
             exit 1
           else

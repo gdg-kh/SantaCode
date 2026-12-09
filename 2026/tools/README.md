@@ -15,13 +15,13 @@ node 2026/submissions/YOUR_GITHUB_ID/card.js gdg-friend
 deno run --no-prompt --no-config --no-remote --no-npm 2026/submissions/YOUR_GITHUB_ID/card.js gdg-friend
 
 # 跑完整 SantaCode Judge + 輸出依實際輸出調整尺寸的 PNG 預覽圖
-python3 challenges/2026-card/validator.py 2026/submissions/YOUR_GITHUB_ID --render-check /tmp/preview
+python3 2026/challenge/validator.py 2026/submissions/YOUR_GITHUB_ID --render-check /tmp/preview
 ```
 
 ## 2. 圖片一鍵轉成可執行的 `card.js`（選用）
 
 ```bash
-python3 tools/image_to_ascii.py my_christmas_art.png \
+python3 2026/tools/image_to_ascii.py my_christmas_art.png \
   -o 2026/submissions/YOUR_GITHUB_ID/card.js \
   --title "我的聖誕賀卡" \
   --message "Merry Christmas 2026!" \

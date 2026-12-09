@@ -16,19 +16,19 @@ jobs:
           # 使用 git diff 找出 submissions/ 下的變更
           git fetch origin master
 
-          # Check for unauthorized file changes (Security: Restrict to submissions/ folder)
-          INVALID_FILES=$(git diff --name-only origin/master HEAD | grep -v '^submissions/' || true)
+          # Check for unauthorized file changes (Security: Restrict to 2025/submissions/ folder)
+          INVALID_FILES=$(git diff --name-only origin/master HEAD | grep -v '^2025/submissions/' || true)
           if [ -n "$INVALID_FILES" ]; then
-            echo "❌ ERROR: You are only allowed to modify files in the 'submissions/' directory."
-            echo "❌ 錯誤：您只能修改 'submissions/' 資料夾內的檔案。"
-            echo "❌ エラー：'submissions/' ディレクトリ内のファイルのみ変更可能です。"
+            echo "❌ ERROR: You are only allowed to modify files in the '2025/submissions/' directory."
+            echo "❌ 錯誤：您只能修改 '2025/submissions/' 資料夾內的檔案。"
+            echo "❌ エラー：'2025/submissions/' ディレクトリ内のファイルのみ変更可能です。"
             echo "The following files are not allowed / 以下檔案不被允許 / 以下のファイルは許可されていません:"
             echo "$INVALID_FILES"
             exit 1
           fi
 
           # --diff-filter=d excludes deleted files
-          CHANGED_FILES=$(git diff --name-only --diff-filter=d origin/master HEAD | grep '^submissions/' | grep -v '^submissions/example-santa/' | grep -E '\.(py|js|go|rb|sh|java|kt|swift|c|cpp|cs|rs)$' || true)
+          CHANGED_FILES=$(git diff --name-only --diff-filter=d origin/master HEAD | grep '^2025/submissions/' | grep -v '^2025/submissions/example-santa/' | grep -E '\.(py|js|go|rb|sh|java|kt|swift|c|cpp|cs|rs)$' || true)
 
           if [ -z "$CHANGED_FILES" ]; then
             echo "No submission files detected (or only example files)."
@@ -76,7 +76,7 @@ jobs:
 
           while read -r file; do
             [ -z "$file" ] && continue
-            TARGET_USER=$(echo "$file" | cut -d'/' -f2)
+            TARGET_USER=$(echo "$file" | cut -d'/' -f3)
 
             if [ "${TARGET_USER,,}" != "${PR_USER,,}" ]; then
               echo "❌ ERROR: Identity Mismatch!"
@@ -99,10 +99,10 @@ jobs:
             echo "---------------------------------------------------"
 
             # 1. 執行 Runner (會用 Docker 跑)
-            python3 core/runner.py "$file" > output.txt
+            python3 2025/engine/runner.py "$file" > output.txt
 
             cat output.txt
 
             # 2. 驗證 Output 是否像聖誕樹
-             cat output.txt | python3 challenges/2025-tree/validator.py
+             cat output.txt | python3 2025/challenge/validator.py
           done <<< "$FILES"

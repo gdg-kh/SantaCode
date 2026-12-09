@@ -1,6 +1,6 @@
 # 📸 Nano Banana 3 教學截圖目錄
 
-將 PNG 截圖放入本資料夾（`workshop-guide/screenshots/`）後，重新整理 [../nanobanana3-tutorial.html](../nanobanana3-tutorial.html) 即可自動顯示實拍畫面並支援點擊放大預覽。
+將 PNG 截圖放入本資料夾（`2026/workshop-guide/screenshots/`）後，重新整理 [../nanobanana3-tutorial.html](../nanobanana3-tutorial.html) 即可自動顯示實拍畫面並支援點擊放大預覽。
 
 ## 目前截圖狀態（共 7 張）
 

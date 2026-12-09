@@ -8,7 +8,7 @@ from pathlib import Path
 def post_summary_issue() -> int:
     issue_file = Path("2026/final_issue_body.md")
     if not issue_file.exists():
-        print("Error: 2026/final_issue_body.md not found. Run core/exchange_2026.py first.")
+        print("Error: 2026/final_issue_body.md not found. Run 2026/engine/exchange_2026.py first.")
         return 1
 
     print("🚀 Posting SantaCode 2026 summary Issue to GitHub...")

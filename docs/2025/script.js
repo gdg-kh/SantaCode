@@ -11,7 +11,7 @@ const translations = {
     gift_count_msg: '🎉 2025 圓滿落幕：共完成 <strong>{count}</strong> 份跨語言聖誕樹交換！',
     archive_gifts_title: '🎄 2025 交換禮物成果牆（15 份完整保留）',
     archive_gifts_desc:
-      '所有 2025 交換成果皆完整保存於本 Repo 的 <code>submissions/</code> 與 <code>received_gifts/</code>。點擊任一張卡片即可在終端機視窗欣賞聖誕樹輸出與查看原始碼！',
+      '所有 2025 交換成果皆完整保存於本 Repo 的 <code>2025/submissions/</code> 與 <code>2025/received_gifts/</code>。點擊任一張卡片即可在終端機視窗欣賞聖誕樹輸出與查看原始碼！',
     filter_all: '全部',
     anim_badge: '✨ 動態終端機',
     click_inspect: '點擊展開終端機樹 ↗',
@@ -37,16 +37,16 @@ const translations = {
     step_1_title: 'Fork 專案',
     step_1_desc: '<a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">將本專案 Fork 到你的 GitHub。</a>',
     step_2_title: '建立目錄',
-    step_2_desc: '建立資料夾 <code>submissions/你的 GitHub ID/</code>。',
+    step_2_desc: '建立資料夾 <code>2025/submissions/你的 GitHub ID/</code>。',
     step_3_title: '撰寫程式',
-    step_3_desc: '放入你的程式碼（如 <code>tree.py</code>）。<a href="https://github.com/gdg-kh/SantaCode/tree/master/submissions/example-santa" target="_blank" rel="noopener">參考多語言範例檔</a>。',
+    step_3_desc: '放入你的程式碼（如 <code>tree.py</code>）。<a href="https://github.com/gdg-kh/SantaCode/tree/master/2025/submissions/example-santa" target="_blank" rel="noopener">參考多語言範例檔</a>。',
     step_4_title: '提交 PR',
     step_4_desc: '發送 Pull Request 等待綠勾勾 ✅。',
     step_5_title: '📬 Watch Repository（重要！）',
     step_5_desc: '點擊專案右上角的 <strong>Watch</strong> 按鈕 → 選擇 <strong>Custom</strong> → 勾選 <strong>Issues ✅</strong>，交換完成時自動接收公告通知。',
     exchange_title: '🎁 2025 交換機制說明',
     exchange_desc_1: '活動截止後，管理員觸發自動交換系統，系統隨機錯位配對所有參與者並於 Docker 斷網沙盒中執行每個人的程式碼。',
-    exchange_desc_2: '交換完成後，每位參與者的禮物與原始碼都已安全保存於 <code>received_gifts/你的ID/</code> 並透過自動 Issue 公告完成派發！',
+    exchange_desc_2: '交換完成後，每位參與者的禮物與原始碼都已安全保存於 <code>2025/received_gifts/你的ID/</code> 並透過自動 Issue 公告完成派發！',
     runtimes_title: '💾 2025 支援語言環境',
     footer_status: '狀態：2025 活動已圓滿完成（歷史資料完整保存）',
   },
@@ -62,7 +62,7 @@ const translations = {
     gift_count_msg: '🎉 2025 Complete: <strong>{count}</strong> multi-language Christmas tree gifts exchanged!',
     archive_gifts_title: '🎄 2025 Exchanged Gifts Showcase (All 15 Preserved)',
     archive_gifts_desc:
-      'All 2025 submissions and gifts remain untouched in <code>submissions/</code> and <code>received_gifts/</code>. Click any card to inspect its rendered terminal tree and source code!',
+      'All 2025 submissions and gifts remain untouched in <code>2025/submissions/</code> and <code>2025/received_gifts/</code>. Click any card to inspect its rendered terminal tree and source code!',
     filter_all: 'All',
     anim_badge: '✨ ANSI Anim',
     click_inspect: 'Inspect terminal output ↗',
@@ -88,16 +88,16 @@ const translations = {
     step_1_title: 'Fork Repo',
     step_1_desc: '<a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">Fork this project</a> to your GitHub.',
     step_2_title: 'Create Directory',
-    step_2_desc: 'Create a folder <code>submissions/YOUR_GitHub_ID/</code>.',
+    step_2_desc: 'Create a folder <code>2025/submissions/YOUR_GitHub_ID/</code>.',
     step_3_title: 'Write Code',
-    step_3_desc: 'Place your code (e.g. <code>tree.py</code>). Check <a href="https://github.com/gdg-kh/SantaCode/tree/master/submissions/example-santa" target="_blank" rel="noopener">multi-language examples</a>.',
+    step_3_desc: 'Place your code (e.g. <code>tree.py</code>). Check <a href="https://github.com/gdg-kh/SantaCode/tree/master/2025/submissions/example-santa" target="_blank" rel="noopener">multi-language examples</a>.',
     step_4_title: 'Pull Request',
     step_4_desc: 'Submit PR and wait for Green Check ✅.',
     step_5_title: '📬 Watch Repository (Important!)',
     step_5_desc: 'Click <strong>Watch</strong> → <strong>Custom</strong> → check <strong>Issues ✅</strong> to receive the exchange reveal.',
     exchange_title: '🎁 2025 Exchange Mechanism',
     exchange_desc_1: 'After the deadline, the admin triggered automatic derangement pairing and executed every tree inside an offline Docker container.',
-    exchange_desc_2: 'Delivered gifts and original source code are permanently preserved under <code>received_gifts/YOUR_ID/</code>.',
+    exchange_desc_2: 'Delivered gifts and original source code are permanently preserved under <code>2025/received_gifts/YOUR_ID/</code>.',
     runtimes_title: '💾 2025 Supported Runtimes',
     footer_status: 'Status: ARCHIVED_2025_COMPLETE',
   },
@@ -113,7 +113,7 @@ const translations = {
     gift_count_msg: '🎉 2025 完了：計 <strong>{count}</strong> 個のクリスマスツリーコードを交換しました！',
     archive_gifts_title: '🎄 2025 交換ギフトギャラリー（全15作品保存）',
     archive_gifts_desc:
-      '2025年の作品とギフトは <code>submissions/</code> と <code>received_gifts/</code> にそのまま残っています。カードをクリックするとターミナル出力とソースコードを確認できます！',
+      '2025年の作品とギフトは <code>2025/submissions/</code> と <code>2025/received_gifts/</code> にそのまま残っています。カードをクリックするとターミナル出力とソースコードを確認できます！',
     filter_all: 'すべて',
     anim_badge: '✨ ANSIアニメ',
     click_inspect: 'ターミナル出力を見る ↗',
@@ -139,16 +139,16 @@ const translations = {
     step_1_title: 'リポジトリをFork',
     step_1_desc: '<a href="https://github.com/gdg-kh/SantaCode" target="_blank" rel="noopener">このプロジェクトを自分のGitHubにFork。</a>',
     step_2_title: 'フォルダ作成',
-    step_2_desc: '<code>submissions/あなたの GitHub ID/</code> フォルダを作成。',
+    step_2_desc: '<code>2025/submissions/あなたの GitHub ID/</code> フォルダを作成。',
     step_3_title: 'コード作成',
-    step_3_desc: 'プログラムを配置（例: <code>tree.py</code>）。<a href="https://github.com/gdg-kh/SantaCode/tree/master/submissions/example-santa" target="_blank" rel="noopener">多言語の例はこちら</a>。',
+    step_3_desc: 'プログラムを配置（例: <code>tree.py</code>）。<a href="https://github.com/gdg-kh/SantaCode/tree/master/2025/submissions/example-santa" target="_blank" rel="noopener">多言語の例はこちら</a>。',
     step_4_title: 'プルリクエスト',
     step_4_desc: 'PRを送信し、緑のチェック ✅ を待つ。',
     step_5_title: '📬 リポジトリをWatch（重要！）',
     step_5_desc: '右上の <strong>Watch</strong> → <strong>Custom</strong> → <strong>Issues ✅</strong> をチェックして通知を受信。',
     exchange_title: '🎁 2025 交換メカニズム',
     exchange_desc_1: '締め切り後、管理者が自動交換を起動し、オフラインDocker環境で全員のツリーを実行・配布しました。',
-    exchange_desc_2: '配布されたギフトとソースコードは <code>received_gifts/あなたのID/</code> に永久保存されています。',
+    exchange_desc_2: '配布されたギフトとソースコードは <code>2025/received_gifts/あなたのID/</code> に永久保存されています。',
     runtimes_title: '💾 2025 対応ランタイム',
     footer_status: 'ステータス：2025 アーカイブ保存済み',
   },
@@ -187,7 +187,7 @@ function renderParticipantsAndCounter() {
     listEl.innerHTML = sortedSenders
       .map(
         (ex) => `
-      <a class="gift-card" href="${REPO_BASE}/tree/master/submissions/${encodeURIComponent(ex.sender)}" target="_blank" rel="noopener" title="2025 submission by @${escapeHtml(ex.sender)} (${escapeHtml(ex.language)})">
+      <a class="gift-card" href="${REPO_BASE}/tree/master/2025/submissions/${encodeURIComponent(ex.sender)}" target="_blank" rel="noopener" title="2025 submission by @${escapeHtml(ex.sender)} (${escapeHtml(ex.language)})">
         <span class="icon">🎁</span>
         <span class="name">@${escapeHtml(ex.sender)}</span>
       </a>`
@@ -244,8 +244,8 @@ function openTreeModal(ex) {
   subEl.textContent = `${ex.language} · ${ex.sourceFile}`;
   outEl.textContent = ex.preview || '(No ASCII preview available)';
   noteEl.textContent = ex.animated ? t('anim_note') : t('static_note');
-  codeLink.href = `${REPO_BASE}/blob/master/submissions/${encodeURIComponent(ex.sender)}/${encodeURIComponent(ex.sourceFile)}`;
-  giftLink.href = `${REPO_BASE}/tree/master/received_gifts/${encodeURIComponent(ex.receiver)}`;
+  codeLink.href = `${REPO_BASE}/blob/master/2025/submissions/${encodeURIComponent(ex.sender)}/${encodeURIComponent(ex.sourceFile)}`;
+  giftLink.href = `${REPO_BASE}/tree/master/2025/received_gifts/${encodeURIComponent(ex.receiver)}`;
 
   backdrop.classList.add('open');
   document.body.style.overflow = 'hidden';

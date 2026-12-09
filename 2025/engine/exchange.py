@@ -11,7 +11,7 @@ BASE_DIR = Path(__file__).parent.parent
 SUBMISSIONS_DIR = BASE_DIR / "submissions"
 
 def get_participants():
-    # 尋找 submissions/ 下的每個資料夾，假設資料夾名稱就是 User ID
+    # 尋找 2025/submissions/ 下的每個資料夾，假設資料夾名稱就是 User ID
     # 並且裡面必須要有支援的程式碼檔案
     participants = []
     supported_exts = ['.py', '.js', '.go', '.rb', '.sh', '.java', '.kt', '.swift', '.c', '.cpp', '.cs', '.rs']
@@ -143,7 +143,7 @@ The original source code (`{sender_file_path.name}`) has been included in this f
             status_emoji = "✅" if data['Status'] == "Success" else "⚠️ (Backup)"
             
             # 使用絕對路徑連結，確保在 Issue 中能點擊
-            gift_link = f"[查看我的禮物]({base_url}/received_gifts/{data['Receiver']})"
+            gift_link = f"[查看我的禮物]({base_url}/2025/received_gifts/{data['Receiver']})"
             
             f.write(f"| {receiver_tag} | {sender_tag} | {status_emoji} | {gift_link} |\n")
         

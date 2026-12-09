@@ -14,7 +14,7 @@ Runs 100% inside GitHub Actions (zero AI API keys, dual Deno + Docker sandbox, z
    `docs/2026/cards/<receiver>/`, updates `docs/2026/cards.json`, and writes
    `2026/final_issue_body.md` for the 12/25 19:00 live GitHub Issue reveal.
 
-Never modifies any 2025 archive directories (`submissions/`, `received_gifts/`).
+Never modifies any 2025 archive directories (`2025/submissions/`, `2025/received_gifts/`).
 """
 
 from __future__ import annotations
@@ -32,8 +32,8 @@ from typing import Dict, List, Optional
 
 from PIL import Image
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-CARD_CHALLENGE_DIR = BASE_DIR / "challenges" / "2026-card"
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+CARD_CHALLENGE_DIR = BASE_DIR / "2026" / "challenge"
 sys.path.insert(0, str(CARD_CHALLENGE_DIR))
 
 from ascii_renderer import build_official_backup_ascii, render_ascii_card_png  # noqa: E402

@@ -59,7 +59,7 @@ jobs:
           else
             echo "🎅 Running LIVE SantaCode 2026 Exchange (12/25 19:00)..."
           fi
-          python3 core/exchange_2026.py "${ARGS[@]}"
+          python3 2026/engine/exchange_2026.py "${ARGS[@]}"
 
       - name: Upload Dry-Run Preview Artifact
         if: github.event.inputs.confirm_exchange == 'DRY RUN'
@@ -87,4 +87,4 @@ jobs:
         if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 core/post_issue_2026.py
+        run: python3 2026/engine/post_issue_2026.py

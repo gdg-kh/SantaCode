@@ -27,7 +27,7 @@
 
 1. **Fork 本專案**：點擊右上角 **Fork**，將 `gdg-kh/SantaCode` 複製到自己的帳號。
 2. **建立唯一程式碼檔**：新增 `2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`，資料夾名稱須與 GitHub ID 一致）。
-   > ⚠️ **嚴格規則**：Pull Request **只能新增或修改你自己的 `2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`）**。只要修改到 `2026/submissions/` 以外的任何檔案（包含 2025 的 `submissions/`、網站或系統檔），GitHub Action 會立刻紅燈失敗！
+   > ⚠️ **嚴格規則**：Pull Request **只能新增或修改你自己的 `2026/submissions/<你的 GitHub ID>/card.js`（或 `card.ts`）**。只要修改到 `2026/submissions/` 以外的任何檔案（包含 `2025/submissions/`、網站或系統檔），GitHub Action 會立刻紅燈失敗！
 3. **發送 Pull Request 到 `master`**：
    - `Verify Submission 2026` 會自動檢查路徑、投稿時間（2026/12/24 23:59 前）、靜態安檢、在 **Deno + Docker 斷網唯讀沙盒** 裡實際試跑你的程式、驗證輸出符合半形 ASCII 規格，並實測算圖為 PNG 圖檔！
    - 綠燈通過後，`Auto-merge 2026 Submission PR` 會在數秒內自動合併並留言確認！
@@ -113,7 +113,7 @@ deno run --no-prompt --no-config --no-remote --no-npm 2026/submissions/<你的ID
 ```bash
 pip install pillow
 
-python3 challenges/2026-card/validator.py 2026/submissions/<你的ID> \
+python3 2026/challenge/validator.py 2026/submissions/<你的ID> \
   --receiver gdg-friend \
   --render-check /tmp/preview
 # 通過後可打開 /tmp/preview/card.png 查看精準成品！
@@ -121,10 +121,10 @@ python3 challenges/2026-card/validator.py 2026/submissions/<你的ID> \
 
 ### 3. 圖片轉成可執行的彩色 `card.js` 工具（選用）
 
-詳細參數見 [tools/README.md](./tools/README.md)：
+詳細參數見 [2026/tools/README.md](./2026/tools/README.md)：
 
 ```bash
-python3 tools/image_to_ascii.py my_art.png \
+python3 2026/tools/image_to_ascii.py my_art.png \
   -o 2026/submissions/<你的ID>/card.js \
   --title "高雄星夜聖誕" \
   --message "Merry Christmas 2026!" \
@@ -148,7 +148,7 @@ python3 tools/image_to_ascii.py my_art.png \
    - 使用 `denoland/deno:alpine` 搭配 `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=64 --memory=128m --cpus=1 --user 65534:65534` 與 `5 秒`強制逾時，最後再由 Pillow 確定性算圖成純靜態 PNG 圖檔（零 HTML/JS XSS 風險）。
 4. **安全自動合併與 2025 封存**：
    - [auto-merge.yml](./.github/workflows/auto-merge.yml) 採用 `workflow_run`（符合 2026/12/02 起 GitHub 停用 `pull_request_target` 政策），不 checkout Fork 程式碼。
-   - 2025 歷史資料（`submissions/`、`received_gifts/`、`final_issue_body.md`、`challenges/2025-tree/`、`docs/2025/`）完整保留零異動。
+   - 2025 歷史資料（`2025/` 與 `docs/2025/`）完整保留零異動。
 
 ---
 
@@ -198,7 +198,7 @@ node 2026/submissions/<YOUR_ID>/card.js gdg-friend
 
 # Full SantaCode Judge + PNG preview
 pip install pillow
-python3 challenges/2026-card/validator.py 2026/submissions/<YOUR_ID> --render-check /tmp/preview
+python3 2026/challenge/validator.py 2026/submissions/<YOUR_ID> --render-check /tmp/preview
 ```
 
 ---
@@ -210,21 +210,17 @@ SantaCode/
 ├── config/event.yml                  # 2026 schedule, 12/24 23:59 cutoff & Deno sandbox settings
 ├── 2026/
 │   ├── submissions/<GitHub_ID>/      # 2026 participant card.js / card.ts files
-│   └── received_gifts/               # Generated PNG cards + source copies after 12/25 reveal
-├── challenges/2026-card/
-│   ├── runner_2026.py                # Dual-sandbox Deno + Docker executor
-│   ├── ascii_spec.py                 # Half-width ASCII & ANSI TrueColor parser
-│   ├── ascii_renderer.py             # Deterministic Pillow auto-sized PNG renderer
-│   └── validator.py                  # Static screen + sandbox run + Judge CLI
-├── core/
-│   ├── exchange_2026.py              # Sandboxed 2026 Secret Santa exchange orchestrator
-│   └── post_issue_2026.py            # Publishes 2026 reveal table to GitHub Issues
-├── tools/image_to_ascii.py           # Optional local image -> runnable card.js converter
+│   ├── received_gifts/               # Generated PNG cards + source copies after 12/25 reveal
+│   ├── challenge/                    # runner_2026.py, ascii_spec.py, ascii_renderer.py, validator.py
+│   ├── engine/                       # exchange_2026.py, post_issue_2026.py
+│   ├── tools/image_to_ascii.py       # Optional local image -> runnable card.js converter
+│   ├── tests/test_2026_card.py       # 2026 sandbox, judge & exchange unit/integration tests
+│   └── workshop-guide/               # Offline Nano Banana 3 workshop tutorial & screenshots
+├── 2025/                             # Preserved 2025 historical archive (submissions, received_gifts, challenge, engine, tests)
 ├── docs/
 │   ├── shared/                       # Multi-year event registry (events.js) & nav (nav.js)
 │   ├── 2026/                         # 2026 attendee website, live gallery & workshop.html (workshop.js)
 │   └── 2025/                         # Preserved 2025 interactive tree archive (15 trees)
-├── submissions/ & received_gifts/    # Preserved 2025 historical archive (read-only)
 └── HOST_GUIDE.md                     # Organizer runbook & 2027+ expansion SOP
 ```
 

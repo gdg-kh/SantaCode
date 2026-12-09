@@ -47,7 +47,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           echo "Starting the Great SantaCode Exchange..."
-          python3 core/exchange.py
+          python3 2025/engine/exchange.py
 
       - name: Commit and Push Results
         run: |
@@ -60,7 +60,7 @@ jobs:
           git pull origin ${{ github.ref_name }}
           
           # 使用 -f 強制加入可能被忽略的檔案
-          git add -f received_gifts/ final_issue_body.md
+          git add -f 2025/received_gifts/ 2025/final_issue_body.md
           git commit -m "🎄 Deliver gifts [skip ci]" || echo "No changes to commit"
           git push origin ${{ github.ref_name }}
 
@@ -68,4 +68,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 core/post_issue.py
+          python3 2025/engine/post_issue.py
