@@ -134,6 +134,19 @@ pre {
   text-decoration: none;
 }
 
+.nav-brand-logo {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: min(220px, 52vw);
+  object-fit: contain;
+  transition: opacity 0.18s ease;
+}
+
+.nav-brand:hover .nav-brand-logo {
+  opacity: 0.88;
+}
+
 .nav-brand-dot {
   color: var(--accent-pine);
 }
