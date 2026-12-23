@@ -93,6 +93,7 @@
 | 狀況 | 處理方式 |
 | :--- | :--- |
 | **參與者 PR 紅燈失敗** | 點進失敗的 `Verify Submission 2026` Log，常見原因：(1) 改到 `2026/submissions/` 以外的檔案、(2) 檔名不是 `card.js` / `card.ts`、(3) 程式碼使用了 `fetch`/`node:fs`/`require()` 或遠端 `import`、(4) 畫布內印到 Tab 或全形中文（中文請印在 Frontmatter `title`/`to_message`）、(5) 執行超過 5 秒。 |
+| **驗證綠燈但自動合併失敗（`403 Resource not accessible by integration`）** | 若參與者的 Fork 分支落後於 `master` 的 `.github/workflows/*` 更新，GitHub 安全機制會阻擋內建 `GITHUB_TOKEN` 自動合併。`auto-merge.yml` 會自動在 PR 留言引導：請參與者點擊 **Sync fork → Update branch** 重觸發合併，或由主持人直接手動點 **Squash and merge**；如需自動合併過舊 Fork，亦可於 Repo Secrets 選配具 `workflow` 權限的 `AUTO_MERGE_TOKEN`。 |
 | **某支程式開獎時意外報錯** | 交換腳本不會中斷，會自動套用官方備援彩色聖誕樹並標記 `🛡️ (Backup)`，確保其他所有人正常開獎。 |
 | **GitHub Pages 還沒刷新畫廊** | 先確認開獎 workflow 內的 **`Deploy 2026 Gallery to GitHub Pages`** job 已綠燈完成（且 **Settings → Pages → Source** 已設定為 `GitHub Actions`）；若需手動補部署，可至 Actions → **Deploy GitHub Pages** 點擊 **Run workflow**，等待期間亦可先點開獎 Issue 裡的「💻 原始碼」與「📂 圖檔」連結查看 PNG。 |
 | **需要重跑交換** | 直接重按一次 `Gift Exchange 2026`（會安全覆寫 `2026/received_gifts/` 與 `docs/2026/cards/`，絕不動到 2025 歷史資料），再關閉舊的開獎 Issue 即可。 |
