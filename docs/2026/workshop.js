@@ -691,7 +691,13 @@ function applyTranslations(lang) {
     }
   });
 
+  ['copy-status-gcloud', 'copy-status-a', 'copy-status-b', 'copy-status-c'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = '';
+  });
+
   updatePromptOutputs();
+  syncNavScrollOffset();
 }
 
 function initScrollHeader() {
@@ -733,7 +739,7 @@ function hydrateFromQueryParams() {
   if (asciiEl && receiverParam) {
     const safeReceiver = receiverParam.replace(/^@+/, '').trim();
     if (safeReceiver) {
-      fetch(`./cards/${encodeURIComponent(safeReceiver)}/card.txt`, { cache: 'no-store' })
+      return fetch(`./cards/${encodeURIComponent(safeReceiver)}/card.txt`, { cache: 'no-store' })
         .then((res) => (res.ok ? res.text() : ''))
         .then((txt) => {
           const cleaned = String(txt || '').replace(/\r\n/g, '\n').replace(/\n+$/g, '');
@@ -741,6 +747,7 @@ function hydrateFromQueryParams() {
             asciiEl.value = cleaned;
             asciiEditedByUser = true;
             updatePromptOutputs();
+            realignInitialHash();
           }
         })
         .catch(() => {
@@ -748,6 +755,273 @@ function hydrateFromQueryParams() {
         });
     }
   }
+  return Promise.resolve();
+}
+
+let initialHashAlignmentActive = false;
+let cleanupInitialHashListeners = null;
+let lastAlignedScrollY = null;
+let suppressScrollCancelCount = 0;
+
+function syncNavScrollOffset() {
+  const nav = document.getElementById('santacode-nav');
+  if (!nav) return;
+  const rect = nav.getBoundingClientRect();
+  if (rect.height > 0) {
+    const offsetPx = Math.ceil(rect.height) + 12;
+    document.documentElement.style.setProperty('--nav-scroll-offset', `${offsetPx}px`);
+  }
+}
+
+function initNavOffsetObserver() {
+  const nav = document.getElementById('santacode-nav');
+  if (!nav) return;
+  syncNavScrollOffset();
+
+  const onNavResize = () => {
+    syncNavScrollOffset();
+    if (initialHashAlignmentActive) {
+      realignInitialHash();
+    }
+  };
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(onNavResize);
+    ro.observe(nav);
+  }
+  window.addEventListener('resize', onNavResize, { passive: true });
+}
+
+function isBackForwardNavigation() {
+  try {
+    const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    if (navEntries && navEntries.length > 0 && navEntries[0].type === 'back_forward') {
+      return true;
+    }
+  } catch {
+    // Ignore Performance API errors
+  }
+  return false;
+}
+
+function getHashTarget() {
+  const rawHash = window.location.hash;
+  if (!rawHash || rawHash.length <= 1) return null;
+  let id = rawHash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Keep raw fragment if percent-decoding fails
+  }
+  return id ? document.getElementById(id) : null;
+}
+
+function scrollToTargetInstant(target) {
+  if (!target) return;
+  const root = document.documentElement;
+  const prev = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  suppressScrollCancelCount += 1;
+  try {
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  } catch {
+    target.scrollIntoView({ block: 'start' });
+  } finally {
+    root.style.scrollBehavior = prev;
+    lastAlignedScrollY = window.scrollY;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        suppressScrollCancelCount = Math.max(0, suppressScrollCancelCount - 1);
+      });
+    });
+  }
+}
+
+function cancelInitialHashAlignment() {
+  initialHashAlignmentActive = false;
+  if (cleanupInitialHashListeners) {
+    cleanupInitialHashListeners();
+    cleanupInitialHashListeners = null;
+  }
+}
+
+function realignInitialHash() {
+  if (!initialHashAlignmentActive) return;
+  const target = getHashTarget();
+  if (!target) {
+    cancelInitialHashAlignment();
+    return;
+  }
+  syncNavScrollOffset();
+  scrollToTargetInstant(target);
+}
+
+function initInitialHashAlignment(asyncHydrationPromise) {
+  if (isBackForwardNavigation()) return;
+  const target = getHashTarget();
+  if (!target) return;
+
+  initialHashAlignmentActive = true;
+
+  const onUserScrollIntent = () => cancelInitialHashAlignment();
+  const onKeyDown = (e) => {
+    if (
+      [
+        'ArrowDown',
+        'ArrowUp',
+        'PageDown',
+        'PageUp',
+        'Home',
+        'End',
+        ' ',
+        'Spacebar',
+      ].includes(e.key)
+    ) {
+      cancelInitialHashAlignment();
+    }
+  };
+  const onHashChange = () => cancelInitialHashAlignment();
+  const onUnexpectedScroll = () => {
+    if (!initialHashAlignmentActive || suppressScrollCancelCount > 0 || lastAlignedScrollY === null) {
+      return;
+    }
+    const currentY = window.scrollY;
+    if (Math.abs(currentY - lastAlignedScrollY) <= 24) return;
+    const el = getHashTarget();
+    if (!el) {
+      cancelInitialHashAlignment();
+      return;
+    }
+    const smt = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+    const targetTop = el.getBoundingClientRect().top;
+    const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const isClampedAtBottom = currentY >= maxScrollY - 2;
+    const stillAtAnchor = Math.abs(targetTop - smt) <= 24 || isClampedAtBottom;
+    if (!stillAtAnchor) {
+      cancelInitialHashAlignment();
+    } else {
+      lastAlignedScrollY = currentY;
+    }
+  };
+  const onFontsLoadingDone = () => {
+    if (!initialHashAlignmentActive) return;
+    window.requestAnimationFrame(() => realignInitialHash());
+  };
+
+  let postLoadFontsTimer = null;
+
+  window.addEventListener('wheel', onUserScrollIntent, { passive: true });
+  window.addEventListener('touchstart', onUserScrollIntent, { passive: true });
+  window.addEventListener('pointerdown', onUserScrollIntent, { passive: true });
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('hashchange', onHashChange);
+  window.addEventListener('scroll', onUnexpectedScroll, { passive: true });
+  if (document.fonts && typeof document.fonts.addEventListener === 'function') {
+    document.fonts.addEventListener('loadingdone', onFontsLoadingDone);
+  }
+
+  cleanupInitialHashListeners = () => {
+    window.removeEventListener('wheel', onUserScrollIntent);
+    window.removeEventListener('touchstart', onUserScrollIntent);
+    window.removeEventListener('pointerdown', onUserScrollIntent);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('hashchange', onHashChange);
+    window.removeEventListener('scroll', onUnexpectedScroll);
+    if (document.fonts && typeof document.fonts.removeEventListener === 'function') {
+      document.fonts.removeEventListener('loadingdone', onFontsLoadingDone);
+    }
+    if (postLoadFontsTimer !== null) {
+      window.clearTimeout(postLoadFontsTimer);
+      postLoadFontsTimer = null;
+    }
+  };
+
+  // Align immediately after dynamic prompt blocks are populated
+  realignInitialHash();
+
+  // Re-align after first layout frame in case native fragment scroll runs post-DOMContentLoaded
+  window.requestAnimationFrame(() => {
+    realignInitialHash();
+  });
+
+  const fontsPromise =
+    document.fonts && document.fonts.ready
+      ? document.fonts.ready.then(() => {
+          realignInitialHash();
+        })
+      : Promise.resolve();
+
+  const loadPromise =
+    document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise((resolve) => {
+          window.addEventListener(
+            'load',
+            () => {
+              window.requestAnimationFrame(() => {
+                realignInitialHash();
+                resolve();
+              });
+            },
+            { once: true }
+          );
+        });
+
+  Promise.allSettled([
+    loadPromise,
+    fontsPromise,
+    asyncHydrationPromise || Promise.resolve(),
+  ]).then(() => {
+    if (!initialHashAlignmentActive) return;
+    const finishAlignment = () => {
+      if (!initialHashAlignmentActive) return;
+      window.requestAnimationFrame(() => {
+        realignInitialHash();
+        cancelInitialHashAlignment();
+      });
+    };
+    // CJK webfont subsets (e.g. Noto Sans TC unicode-range) may still be loading after load
+    if (document.fonts && document.fonts.status === 'loading' && document.fonts.ready) {
+      postLoadFontsTimer = window.setTimeout(finishAlignment, 1500);
+      document.fonts.ready.then(finishAlignment).catch(finishAlignment);
+    } else {
+      finishAlignment();
+    }
+  });
+}
+
+async function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below for local file:// or non-HTTPS previews
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '0';
+  ta.style.opacity = '0';
+  ta.style.pointerEvents = 'none';
+  document.body.appendChild(ta);
+  try {
+    ta.focus({ preventScroll: true });
+  } catch {
+    ta.focus();
+  }
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
 }
 
 function initPersonalizer() {
@@ -780,11 +1054,25 @@ function initPersonalizer() {
   });
 
   [
-    ['copy-prompt-gcloud', 'prompt-code-gcloud', 'copy-status-gcloud'],
-    ['copy-prompt-a', 'prompt-code-a', 'copy-status-a'],
-    ['copy-prompt-b', 'prompt-code-b', 'copy-status-b'],
-    ['copy-prompt-c', 'prompt-code-c', 'copy-status-c'],
-  ].forEach(([btnId, codeId, statusId]) => {
+    ['copy-prompt-gcloud', 'prompt-code-gcloud', 'copy-status-gcloud', null, null],
+    ['copy-prompt-a', 'prompt-code-a', 'copy-status-a', null, null],
+    ['copy-prompt-b', 'prompt-code-b', 'copy-status-b', null, null],
+    ['copy-prompt-c', 'prompt-code-c', 'copy-status-c', null, null],
+    [
+      'copy-prompt-adv-1',
+      'prompt-code-adv-1',
+      'copy-status-adv-1',
+      '已複製提示詞 1 到剪貼簿，請貼進 Antigravity CLI（agy）執行',
+      '無法自動複製，請手動選取上方文字複製',
+    ],
+    [
+      'copy-prompt-adv-2',
+      'prompt-code-adv-2',
+      'copy-status-adv-2',
+      '已複製提示詞 2 到剪貼簿，請在同一個 agy 對話串接續執行',
+      '無法自動複製，請手動選取上方文字複製',
+    ],
+  ].forEach(([btnId, codeId, statusId, fixedOk, fixedFail]) => {
     const btn = document.getElementById(btnId);
     const code = document.getElementById(codeId);
     const status = document.getElementById(statusId);
@@ -792,18 +1080,18 @@ function initPersonalizer() {
 
     btn.addEventListener('click', async () => {
       const t = TRANSLATIONS[currentLang];
-      try {
-        await navigator.clipboard.writeText(code.textContent || '');
-        status.textContent = t.ws_copied_ok;
-      } catch {
-        status.textContent = t.ws_copied_fail;
+      const ok = await copyTextSafe(code.textContent || '');
+      if (ok) {
+        status.textContent = fixedOk || t.ws_copied_ok;
+      } else {
+        status.textContent = fixedFail || t.ws_copied_fail;
       }
     });
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  hydrateFromQueryParams();
+  const asyncHydration = hydrateFromQueryParams();
   initPersonalizer();
 
   if (window.SantaCodeNav) {
@@ -817,4 +1105,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initScrollHeader();
+  initNavOffsetObserver();
+  initInitialHashAlignment(asyncHydration);
 });

@@ -1031,8 +1031,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 0.75rem;
     margin-bottom: 0.65rem;
+  }
+
+  .code-figure-head > :first-child {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+
+  .code-figure-head .btn-secondary {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .code-figure-head figcaption {
@@ -1563,6 +1574,140 @@
     word-break: break-word;
   }
 
+  /* Workshop Section Anchor Offsets (clear fixed .top-nav, synced dynamically via --nav-scroll-offset) */
+  #rundown,
+  #steps,
+  #gcloud-setup,
+  #prompts,
+  #troubleshooting,
+  #advanced-parallax {
+    scroll-margin-top: var(--nav-scroll-offset, 5rem);
+  }
+
+  .section-band-surface .param-table-wrap {
+    background-color: var(--bg-base);
+  }
+
+  #advanced-parallax .param-table th:last-child {
+    white-space: normal;
+  }
+
+  #advanced-parallax .param-table td:first-child {
+    white-space: normal;
+    min-width: 7.5rem;
+  }
+
+  .advanced-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+    padding: 0.28rem 0.82rem;
+    border-radius: 999px;
+    border: 1px solid rgba(234, 185, 73, 0.45);
+    background-color: rgba(234, 185, 73, 0.12);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .advanced-prereq-banner {
+    margin-top: 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: rgba(234, 185, 73, 0.08);
+    border: 1px solid rgba(234, 185, 73, 0.36);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .advanced-prereq-banner strong {
+    color: var(--gold);
+  }
+
+  .advanced-prereq-banner p {
+    color: #d7e6df;
+    max-width: none;
+  }
+
+  .adv-cmd-card {
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .adv-cmd-card h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .adv-cmd-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .adv-cmd-group strong {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
+  .adv-cmd-group pre {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .adv-fallback-details {
+    margin-top: 1.5rem;
+    background-color: var(--bg-base);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.35rem 1.15rem;
+  }
+
+  .adv-fallback-details summary {
+    color: var(--gold);
+  }
+
+  .adv-fallback-body {
+    padding: 0.25rem 0 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .adv-fallback-body p {
+    padding-bottom: 0;
+    max-width: none;
+  }
+
+  .adv-fallback-body pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .adv-fallback-note {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background-color: rgba(201, 51, 40, 0.14);
+    border: 1px solid rgba(255, 133, 122, 0.42);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+
   @media (max-width: 1024px) {
     .rundown-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1584,6 +1729,15 @@
 
     .hero {
       padding-top: 7.75rem;
+    }
+
+    #rundown,
+    #steps,
+    #gcloud-setup,
+    #prompts,
+    #troubleshooting,
+    #advanced-parallax {
+      scroll-margin-top: var(--nav-scroll-offset, 8.75rem);
     }
   }
 
@@ -1683,6 +1837,19 @@
 
     .form-field-wide {
       grid-column: span 1;
+    }
+
+    #rundown,
+    #steps,
+    #gcloud-setup,
+    #prompts,
+    #troubleshooting,
+    #advanced-parallax {
+      scroll-margin-top: var(--nav-scroll-offset, 10.25rem);
+    }
+
+    .advanced-badge {
+      border-radius: var(--radius-sm);
     }
   }
 
