@@ -309,6 +309,89 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
         self.assertIn("card.txt", script_js)
         self.assertIn("文轉圖", script_js)
 
+    def test_2026_advanced_parallax_section_faq_sync_and_plan_relocation(self) -> None:
+        workshop_html = (REPO_ROOT / "docs" / "2026" / "workshop.html").read_text(encoding="utf-8")
+        workshop_js = (REPO_ROOT / "docs" / "2026" / "workshop.js").read_text(encoding="utf-8")
+        tutorial_html = (REPO_ROOT / "2026" / "workshop-guide" / "nanobanana3-tutorial.html").read_text(
+            encoding="utf-8"
+        )
+
+        # Advanced optional section in docs/2026/workshop.html
+        for token in (
+            'id="advanced-parallax"',
+            "google-gemini/demolab",
+            "nano-banana-parallax",
+            "Google AI Pro",
+            "Node.js 22+",
+            "GEMINI_API_KEY",
+            'id="copy-prompt-adv-1"',
+            'id="prompt-code-adv-1"',
+            'id="copy-prompt-adv-2"',
+            'id="prompt-code-adv-2"',
+        ):
+            self.assertIn(token, workshop_html)
+
+        # Hero section must not add an extra anchor link to #advanced-parallax
+        hero_match = re.search(r'<header class="hero workshop-hero">.*?</header>', workshop_html, re.DOTALL)
+        self.assertIsNotNone(hero_match)
+        assert hero_match is not None
+        self.assertNotIn("#advanced-parallax", hero_match.group(0))
+
+        # Static FAQ ws_faq3_a must be aligned with workshop.js (agent-platform URL)
+        faq3_match = re.search(r'data-i18n="ws_faq3_a">(.*?)</p>', workshop_html, re.DOTALL)
+        self.assertIsNotNone(faq3_match)
+        assert faq3_match is not None
+        self.assertIn("console.cloud.google.com/agent-platform/studio/multimodal", faq3_match.group(1))
+
+        # Both new copy buttons, safe clipboard fallback, dynamic nav offset, and initial hash alignment must be wired in workshop.js & style.css
+        style_css = (REPO_ROOT / "docs" / "2026" / "style.css").read_text(encoding="utf-8")
+        self.assertIn("--nav-scroll-offset", style_css)
+        self.assertIn("copy-prompt-adv-1", workshop_js)
+        self.assertIn("copy-prompt-adv-2", workshop_js)
+        self.assertIn("copyTextSafe", workshop_js)
+        self.assertIn("execCommand('copy')", workshop_js)
+        self.assertIn("syncNavScrollOffset", workshop_js)
+        self.assertIn("initInitialHashAlignment", workshop_js)
+        self.assertIn("back_forward", workshop_js)
+        self.assertIn("scrollIntoView", workshop_js)
+
+        # Offline presenter tutorial must include synchronized advanced section and valid relative paths
+        for token in (
+            'id="step-9"',
+            'href="#step-9"',
+            "google-gemini/demolab",
+            "nano-banana-parallax",
+            "Node.js 22+",
+            "GEMINI_API_KEY",
+            'id="copy-adv1-btn"',
+            'id="copy-adv2-btn"',
+            "--presenter-scroll-offset",
+            "back_forward",
+            'href="../../docs/2026/workshop.html"',
+            'src="../../docs/2026/demo-ascii-1024x768.png"',
+        ):
+            self.assertIn(token, tutorial_html)
+        self.assertNotIn('"../docs/2026/', tutorial_html)
+
+        # Prompt 1 and Prompt 2 must remain byte-for-byte identical between web and offline guides
+        import html as html_mod
+
+        for ws_id, tut_id in (("prompt-code-adv-1", "teach-prompt-adv1"), ("prompt-code-adv-2", "teach-prompt-adv2")):
+            ws_m = re.search(rf'<code[^>]*\bid="{ws_id}"[^>]*>(.*?)</code>', workshop_html, re.DOTALL)
+            tut_m = re.search(rf'<pre[^>]*\bid="{tut_id}"[^>]*>(.*?)</pre>', tutorial_html, re.DOTALL)
+            self.assertIsNotNone(ws_m)
+            self.assertIsNotNone(tut_m)
+            assert ws_m is not None and tut_m is not None
+            self.assertEqual(html_mod.unescape(ws_m.group(1)), html_mod.unescape(tut_m.group(1)))
+
+        # implementation_plan.md relocated out of docs/ and sanitized
+        self.assertFalse((REPO_ROOT / "docs" / "2026" / "implementation_plan.md").exists())
+        moved_plan = REPO_ROOT / "2026" / "workshop-guide" / "implementation_plan.md"
+        self.assertTrue(moved_plan.exists())
+        plan_text = moved_plan.read_text(encoding="utf-8")
+        self.assertNotIn("/Users/", plan_text)
+        self.assertIn("~/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts", plan_text)
+
 
 if __name__ == "__main__":
     unittest.main()
