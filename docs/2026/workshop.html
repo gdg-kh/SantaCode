@@ -473,8 +473,8 @@
                 <div class="step-content">
                   <h3>貼上「提示詞 2」：霧面玻璃透光與手機 3:4 直式防閃爍調校</h3>
                   <ul class="step-bullets">
-                    <li>初版上線預覽後，在同一對話串貼上<strong>提示詞 2</strong>，套用 SantaCode 2026 實戰打磨的進階工程：分層半透明霧面玻璃卡片、首屏 <code>100svh</code> 置中與無硬邊漸層襯底。</li>
-                    <li>自動由 4K 圖層依各場景焦點裁切 12 張 3:4 直式 <code>1620×2160</code> WebP，搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> 鎖定高度、<code>ResizeObserver</code> 追蹤文件高度與 <code>z-index: 0</code> 背後預熱消除手機滑動閃爍。</li>
+                    <li>初版上線預覽後，在同一對話串貼上<strong>提示詞 2</strong>，套用 SantaCode 2026 實戰打磨的進階工程：桌機保留分層半透明霧面玻璃、首屏 <code>100svh</code> 置中與無硬邊漸層襯底，行動與窄螢幕則改用高不透明度實色底並停用 <code>backdrop-filter</code> 與卡片陰影。</li>
+                    <li>自動由 4K 圖層預合成 4 張 3:4 直式 <code>960×1280</code> 單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位），搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> 鎖定高度、<code>ResizeObserver</code> 追蹤文件高度，直式手機改採反向 Z 軸單層 <code>opacity</code> 淡出（桌機維持 4K 三層與 <code>z-index: 0</code> 預熱）徹底消除手機滑動閃爍與圖塊溢位。</li>
                     <li>最後於終端機執行 <code>python3 -m http.server 8124</code> 檢視桌機與手機實測效果，確認 <code>work/</code> 與暫存截圖清理完畢即可推送至 GitHub Pages。</li>
                   </ul>
                 </div>
@@ -527,7 +527,7 @@ mkdir my-parallax-site &amp;&amp; cd my-parallax-site &amp;&amp; agy</code></pre
                     </tr>
                     <tr>
                       <td>手機 3:4 最佳化</td>
-                      <td>依焦點裁切 12 張 <code>1620×2160</code> 直式 WebP（畫面外近景以 <code>16×16</code> 全透明佔位），搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> 與 <code>z-index: 0</code> 預熱防閃爍</td>
+                      <td>預合成 4 張 <code>960×1280</code> 直式單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位），行動版停用 <code>backdrop-filter</code>，搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> 與反向 Z 軸單層淡出消除手機閃爍（桌機保留 4K 三層與 <code>z-index: 0</code> 預熱）</td>
                     </tr>
                   </tbody>
                 </table>
@@ -597,22 +597,24 @@ mkdir my-parallax-site &amp;&amp; cd my-parallax-site &amp;&amp; agy</code></pre
               </div>
               <pre tabindex="0"><code id="prompt-code-adv-2">請延續目前的 4K 2.5D 滾動視差官網，進行以下四項進階視覺與行動裝置防閃爍調校（參考 SantaCode 2026 實戰架構）：
 
-1. 分層半透明霧面玻璃與高解析度首屏置中：
-   - 將各內容卡片改為分層半透明霧面玻璃質感（桌機約 rgba(7, 20, 17, 0.56) 搭配 backdrop-filter: blur(10px) saturate(1.14)，手機略提高至 0.68 確保小螢幕閱讀對比），兼顧背景透光層次與 WCAG 2.1 對比度。
-   - 首屏（.hero-cover）採 min-height: 100svh（附 100vh 回退）垂直置中並預留上下安全留白，避免高解析度螢幕露出下一張卡片；主標題後方使用柔邊 radial-gradient(::before) 漸層襯底，不可出現矩形硬邊。
-   - 手機版（&lt;= 640px）於每個章節上方保留約 28–30svh 風景視窗，讓使用者先欣賞直式視差場景再進入文字卡片。
+1. 分層半透明霧面玻璃、高解析度首屏置中與行動版減負：
+   - 桌機版（&gt; 768px 且非純觸控）將各內容卡片改為分層半透明霧面玻璃質感（約 rgba(7, 20, 17, 0.56) 搭配 backdrop-filter: blur(10px) saturate(1.14) 與 box-shadow），.top-nav 的 transition-property 僅過渡 background-color, border-color（不對 backdrop-filter 做過渡動畫），兼顧背景透光層次與 WCAG 2.1 對比度。
+   - 行動與窄螢幕（@media (max-width: 768px), (hover: none) and (pointer: coarse)）停用 backdrop-filter 與卡片 box-shadow，改用較高不透明度的半透明深色底（卡片約 rgba(7, 22, 18, 0.80)、導覽列 0.86–0.94、頁尾 0.92），避免行動版瀏覽器在捲動時對固定視差背景逐幀重算模糊造成圖塊記憶體溢位與玻璃框殘影；若首屏資訊列（如 .hero-meta-line）於 &lt;= 640px 有圓角膠囊底色，請將該背景樣式限定在 max-width: 640px 內，避免 641–768px 窄桌面或平板出現無內距方塊。
+   - 首屏（.hero-cover）採 min-height: 100svh（附 100vh 回退）垂直置中並預留上下安全留白，各章節內距與標題字級統一使用 svh 取代 dvh（避免行動網址列伸縮引起連續重排）；主標題後方使用柔邊 radial-gradient(::before) 漸層襯底，不可出現矩形硬邊；手機版（&lt;= 640px）於每個章節上方保留約 28–30svh 風景視窗。
 
-2. 由 4K 原始圖層產出 12 張 3:4 手機直式高畫質 WebP（1620x2160）與 &lt;picture&gt; 分流：
-   - 撰寫腳本使用 sharp，依每個場景的主視覺焦點水平裁切既有的 12 張 4K WebP，輸出 12 張 1620x2160 的 assets/layers/s{1..4}-{scene,mid,near}-portrait.webp（若某場景的近景物件在直式裁切後已完全位於畫面外，改輸出 16x16 全透明 WebP 佔位以節省解碼記憶體）。
-   - 在 HTML 改用 &lt;picture&gt; ＋ &lt;source media="(max-width: 768px) and (max-aspect-ratio: 3/4)"&gt; 自動分流直式圖層；CSS 與 JS 同步使用相同媒體查詢條件，直式視埠改用 3:4 的 overscan 容器並將橫向擦拭轉場自動改為垂直擦拭，避免直式螢幕裁切主體或露邊。
+2. 由 4K 原始圖層預合成 4 張 3:4 手機直式單層 WebP（960x1280）與 &lt;picture&gt; 分流：
+   - 撰寫腳本使用 sharp（或 Pillow），依每個場景的主視覺焦點從既有的 4K 圖層水平裁切 3:4 區域，將該場景的 z-scene ＋ z-mid ＋（位於畫面內的）z-near ＋ 背景暗化漸層（.parallax-scrim）預先合成為單張 960x1280 不透明 WebP，輸出 4 張 assets/layers/s{1..4}-scene-portrait.webp；其餘 8 張 assets/layers/s{1..4}-{mid,near}-portrait.webp 統一輸出 16x16 全透明 WebP 佔位，桌機 12 張 3840x2160 圖層完全不動。
+   - 在 HTML 改用 &lt;picture&gt; ＋ &lt;source media="(max-width: 768px) and (max-aspect-ratio: 3/4)"&gt; 自動分流並標註對應 width / height（主層 960x1280、佔位層 16x16）。
+   - 在 @media (max-width: 768px) and (max-aspect-ratio: 3/4) 中將 .layer-mid、.layer-near 與 .parallax-scrim 設為 display: none，.parallax-viewport 改為 100% x 100%（不要放大成 108% overscan 容器，避免撐大行動端 Chrome TileManager 螢幕空間圖塊緩衝區），單層主圖改用 object-fit: cover; object-position: center center; 搭配固定 scale(1.04) 僅做微幅垂直視差位移。
 
-3. 消除手機網址列伸縮跳動與首次切換閃爍：
-   - 將固定視差舞台 .parallax-stage 高度鎖定為 100lvh（附 100vh 回退），並透過 ResizeObserver 監聽 document.body 高度變化自動重算轉場區間，避免手機網址列收合或動態內容載入造成轉場跳變。
-   - 為各場景預建 3D 合成層（translate3d(0, 0, 0)、backface-visibility: hidden、contain: layout paint style），移除圖層 &lt;img&gt; 上的 decoding="async"，在首屏載入後依序預解碼（img.decode()）後續場景。
-   - 實作「背後 z-index: 0 預熱 ＋ 轉場後段墊底（backing）」狀態機：即將登場的下一組場景先於背後 z-index: 0 預熱就緒，滑出中的上一組場景在轉場後短暫墊底再隱藏，同時維持畫面中最多 2 組活躍場景，徹底消除手機首次滑動時的黑畫面或閃爍。
+3. 桌機與手機分流狀態機：徹底消除網址列跳動、TileManager 記憶體超限與滑動閃爍：
+   - 將 .parallax-stage 高度鎖定為 100lvh（附 100vh 回退），桌機加上 isolation: isolate; transform: translate3d(0, 0, 0); contain: layout paint style;（直式手機重設為 transform: none; contain: none; background: transparent;）；透過 ResizeObserver（高度差門檻 &gt; 16px）監聽 document.body 變化自動重算轉場區間；若頁面含互動 &lt;canvas&gt;，在 window.innerWidth &lt;= 768 時將 dpr 上限鎖為 1 節省 GPU 貼圖記憶體。
+   - 直式手機（(max-width: 768px) and (max-aspect-ratio: 3/4)）：不使用多層 clip-path 擦拭或父容器 opacity（會建立離屏 RenderSurface 並觸發 TileManager 記憶體超限），亦不用 CSS ScrollTimeline 動畫驅動全螢幕固定 &lt;img&gt;（易在 Android Skia 造成 GPU 停頓）；改採「反向 Z 軸疊層（Reversed-Z：s1..s4 的 z-index 依序為 4, 3, 2, 1）＋ 直接在單層 &lt;img&gt; 調整 opacity 做 smoothstep 交叉淡出」，關閉 will-change: transform（維持 auto）並快取前一次 transform 字串減少重複 DOM 寫入。首屏 s1 先完成 img.decode()（附 2500ms 逾時保護）再隱藏載入遮罩，隨後並行預解碼其餘 3 張直式場景圖。
+   - 桌機（&gt; 768px 且非純觸控）與跨視埠還原：保留完整 4K 三層圖層、單向 clip-path 擦拭轉場與「背後 z-index: 0 預熱 ＋ 轉場後段墊底（backing）」狀態機（同時活躍 &lt;= 2 組場景、&lt;= 6 張 4K 圖層，首屏載入後依序 img.decode() 預解碼）；橫向純觸控裝置（(hover: none) and (pointer: coarse)）採最多 2 組活躍場景平滑 opacity 交叉淡入淡出。視窗由直式窄螢幕拉回桌機寬度時，須清除 sceneImg.style.opacity 並還原 will-change 與三層 4K 視差。
 
 4. 多視埠回歸驗證與交付清理：
-   - 以 Playwright 實測 1440x900、1366x768、390x844 與 ?reducedMotion=1，確認無水平捲軸溢出、無 console 錯誤、文字對比度全數達標且場景切換流暢。
+   - 以 Playwright（或桌面瀏覽器）實測 1440x900、1366x768、390x844、?reducedMotion=1，以及窄視窗（700x900、660x900）縮放後拉回 1440x900，確認無水平捲軸溢出、無 console 錯誤、桌機 4K 三層與毛玻璃完整保留、文字對比度全數達標。
+   - 若環境備有 Android 模擬器或手機實機，另做快速連續滑動檢核，確認無黑畫面、無毛玻璃殘影、無文字撕裂且無 TileManager 記憶體警告。
    - 驗證通過後清除暫存的 work/ 與 QA 截圖資料夾，保留乾淨的靜態網站成品並回報修改摘要。</code></pre>
               <div class="copy-status" id="copy-status-adv-2" aria-live="polite"></div>
             </article>
