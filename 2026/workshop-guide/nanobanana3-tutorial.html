@@ -1105,7 +1105,7 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         <p>
           從全新空資料夾出發，透過 <strong>Antigravity CLI（<code>agy</code>）</strong> 搭配官方
           <a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener"><code>google-gemini/demolab</code>&nbsp;↗</a>
-          的 <code>nano-banana-parallax</code> 技能，即可重現與 SantaCode 2026 首頁同款的 4K 多平面 2.5D 滾動視差網站，並完成霧面玻璃透光與手機 3:4 直式防閃爍調校（本機需備妥終端機與 <strong>Node.js 22+</strong>，版本須 <code>&gt;= 22</code>）。
+          的 <code>nano-banana-parallax</code> 技能，即可重現與 SantaCode 2026 首頁同款的 4K 多平面 2.5D 滾動視差網站，並完成霧面玻璃透光、手機 3:4 直式防閃爍與 Android 體感傾移調校（本機需備妥終端機與 <strong>Node.js 22+</strong>，版本須 <code>&gt;= 22</code>）。
         </p>
 
         <div class="two-col">
@@ -1131,7 +1131,7 @@ mkdir my-parallax-site &amp;&amp; cd my-parallax-site &amp;&amp; agy</pre>
 
         <ol class="action-list">
           <li><strong>步驟 3（貼上提示詞 1）</strong>：範本預設以 SantaCode 2026 四個場景為開箱即用內容，並標示 <code>【可替換】</code> 方便改成自己的活動或作品集主題。<code>agy</code> 會優先以內建生圖產出 4 組共 12 張 <code>3840×2160</code> WebP 圖層（<code>z-scene</code> / <code>z-mid</code> / <code>z-near</code>），呼叫 <code>layer_pipeline.mjs</code> 的 <code>export-base</code>、<code>clean-rgba --bleed 8,22,17</code> 與 <code>inspect-alpha</code>，並跑 <code>qa_capture.mjs</code> 檢查 WCAG 2.1 文字對比度。</li>
-          <li><strong>步驟 4（貼上提示詞 2）</strong>：初版預覽確認後，於同一對話貼上提示詞 2，桌機保留分層半透明霧面玻璃、4K 三層與 <code>z-index: 0</code> 預熱，行動版停用 <code>backdrop-filter</code> 與卡片陰影，改由 4K 圖層預合成 4 張 3:4 直式 <code>960×1280</code> 單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位）搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> ＋ <code>ResizeObserver</code> 與反向 Z 軸單層 <code>opacity</code> 淡出消除手機滑動閃爍與圖塊溢位；最後執行 <code>python3 -m http.server 8124</code> 檢視桌機與手機實測效果並清理 <code>work/</code> 與暫存截圖即可推送至 GitHub Pages。</li>
+          <li><strong>步驟 4（貼上提示詞 2）</strong>：初版預覽確認後，於同一對話貼上提示詞 2，升級為跨裝置正式架構：桌機維持分層半透明霧面玻璃、4K 三層與 <code>z-index: 0</code> 預熱，行動與純觸控裝置改用高不透明度深色實底，由 4K 圖層預合成 4 張 3:4 直式 <code>960×1280</code> 單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位）搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code>、<code>ResizeObserver</code>、反向 Z 軸單層淡出消除閃爍，並為 Android 加入免授權輕量陀螺儀微傾移（iOS 靜默略過）；最後執行 <code>python3 -m http.server 8124</code> 檢視實測效果並清理 <code>work/</code> 與暫存截圖即可推送至 GitHub Pages。</li>
         </ol>
 
         <div class="table-wrap">
@@ -1161,7 +1161,7 @@ mkdir my-parallax-site &amp;&amp; cd my-parallax-site &amp;&amp; agy</pre>
               </tr>
               <tr>
                 <td><strong>手機 3:4 最佳化</strong></td>
-                <td>預合成 4 張 <code>960×1280</code> 直式單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位），行動版停用 <code>backdrop-filter</code>，搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> 與反向 Z 軸單層淡出消除手機閃爍（桌機保留 4K 三層與 <code>z-index: 0</code> 預熱）</td>
+                <td>預合成 4 張 <code>960×1280</code> 直式單層 WebP（其餘 8 張 <code>16×16</code> 佔位），搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code>、反向 Z 軸單層淡出與 Android 陀螺儀微傾移（iOS 靜默略過）；桌機維持 4K 三層與毛玻璃</td>
               </tr>
             </tbody>
           </table>
@@ -1213,30 +1213,32 @@ mkdir my-parallax-site &amp;&amp; cd my-parallax-site &amp;&amp; agy</pre>
 
         <div class="info-box">
           <div class="prompt-toolbar">
-            <strong>提示詞 2（進階調校）：霧面玻璃透光層次 ＋ 手機 3:4 直式裁切與防閃爍工程</strong>
+            <strong>提示詞 2（進階調校）：跨裝置霧面玻璃、手機直式防閃爍與 Android 體感傾移</strong>
             <button class="btn" id="copy-adv2-btn" type="button">複製提示詞 2</button>
           </div>
-          <pre id="teach-prompt-adv2">請延續目前的 4K 2.5D 滾動視差官網，進行以下四項進階視覺與行動裝置防閃爍調校（參考 SantaCode 2026 實戰架構）：
+          <pre id="teach-prompt-adv2">請延續目前的 4K 2.5D 滾動視差官網，升級為兼顧桌機沉浸質感與行動端流暢體驗的跨裝置正式架構（參考 SantaCode 2026 設計）：
 
-1. 分層半透明霧面玻璃、高解析度首屏置中與行動版減負：
-   - 桌機版（&gt; 768px 且非純觸控）將各內容卡片改為分層半透明霧面玻璃質感（約 rgba(7, 20, 17, 0.56) 搭配 backdrop-filter: blur(10px) saturate(1.14) 與 box-shadow），.top-nav 的 transition-property 僅過渡 background-color, border-color（不對 backdrop-filter 做過渡動畫），兼顧背景透光層次與 WCAG 2.1 對比度。
-   - 行動與窄螢幕（@media (max-width: 768px), (hover: none) and (pointer: coarse)）停用 backdrop-filter 與卡片 box-shadow，改用較高不透明度的半透明深色底（卡片約 rgba(7, 22, 18, 0.80)、導覽列 0.86–0.94、頁尾 0.92），避免行動版瀏覽器在捲動時對固定視差背景逐幀重算模糊造成圖塊記憶體溢位與玻璃框殘影；若首屏資訊列（如 .hero-meta-line）於 &lt;= 640px 有圓角膠囊底色，請將該背景樣式限定在 max-width: 640px 內，避免 641–768px 窄桌面或平板出現無內距方塊。
-   - 首屏（.hero-cover）採 min-height: 100svh（附 100vh 回退）垂直置中並預留上下安全留白，各章節內距與標題字級統一使用 svh 取代 dvh（避免行動網址列伸縮引起連續重排）；主標題後方使用柔邊 radial-gradient(::before) 漸層襯底，不可出現矩形硬邊；手機版（&lt;= 640px）於每個章節上方保留約 28–30svh 風景視窗。
+1. 跨裝置視覺質感與版面節奏：
+   - 桌機版（&gt; 768px 且具精準指標）：各內容卡片採分層半透明霧面玻璃（約 rgba(7, 20, 17, 0.56) 搭配 backdrop-filter: blur(10px) saturate(1.14) 與柔和陰影）；頂部導覽列僅對 background-color 與 border-color 做過渡動畫，讓背景透光層次與 WCAG 2.1 對比度同時達標。
+   - 行動與純觸控裝置（&lt;= 768px 或 (hover: none) and (pointer: coarse)）：卡片、導覽列與頁尾改以高不透明度深色半透明實底呈現（卡片約 0.80、導覽列 0.86–0.94、頁尾 0.92），不套用 backdrop-filter 與卡片陰影，以維持行動捲動幀率與閱讀清晰度；若 &lt;= 640px 為首屏資訊列加上圓角膠囊底色，該樣式僅套用於 &lt;= 640px。
+   - 首屏（.hero-cover）以 min-height: 100svh（附 100vh 回退）垂直置中，標題後方使用無硬邊的柔邊 radial-gradient(::before) 襯底；全站章節留白與字級統一使用 svh 單位，並於手機版（&lt;= 640px）各章節上方保留約 28–30svh 風景視窗。
 
-2. 由 4K 原始圖層預合成 4 張 3:4 手機直式單層 WebP（960x1280）與 &lt;picture&gt; 分流：
-   - 撰寫腳本使用 sharp（或 Pillow），依每個場景的主視覺焦點從既有的 4K 圖層水平裁切 3:4 區域，將該場景的 z-scene ＋ z-mid ＋（位於畫面內的）z-near ＋ 背景暗化漸層（.parallax-scrim）預先合成為單張 960x1280 不透明 WebP，輸出 4 張 assets/layers/s{1..4}-scene-portrait.webp；其餘 8 張 assets/layers/s{1..4}-{mid,near}-portrait.webp 統一輸出 16x16 全透明 WebP 佔位，桌機 12 張 3840x2160 圖層完全不動。
-   - 在 HTML 改用 &lt;picture&gt; ＋ &lt;source media="(max-width: 768px) and (max-aspect-ratio: 3/4)"&gt; 自動分流並標註對應 width / height（主層 960x1280、佔位層 16x16）。
-   - 在 @media (max-width: 768px) and (max-aspect-ratio: 3/4) 中將 .layer-mid、.layer-near 與 .parallax-scrim 設為 display: none，.parallax-viewport 改為 100% x 100%（不要放大成 108% overscan 容器，避免撐大行動端 Chrome TileManager 螢幕空間圖塊緩衝區），單層主圖改用 object-fit: cover; object-position: center center; 搭配固定 scale(1.04) 僅做微幅垂直視差位移。
+2. 手機 3:4 直式預合成圖層與 &lt;picture&gt; 響應式分流：
+   - 保持既有的 12 張 4K（3840x2160）桌機圖層不動；另撰寫腳本以 sharp（或 Pillow）依各場景主視覺焦點裁切 3:4 構圖，將該場景的 z-scene、z-mid、畫面內 z-near 與暗化漸層（.parallax-scrim）預先合成為 4 張 960x1280 不透明直式 WebP（assets/layers/s{1..4}-scene-portrait.webp），其餘 8 張直式前景路徑輸出 16x16 全透明 WebP 佔位。
+   - HTML 透過 &lt;picture&gt; 與 &lt;source media="(max-width: 768px) and (max-aspect-ratio: 3/4)"&gt; 分流載入，並標明正確的 width / height（主層 960x1280、佔位層 16x16）。
+   - 直式手機條件下隱藏 .layer-mid、.layer-near 與 .parallax-scrim，.parallax-viewport 貼齊 100% x 100% 視埠，單層主圖以 object-fit: cover 置中並設為 scale(1.06) 預留四周平移安全緩衝。
 
-3. 桌機與手機分流狀態機：徹底消除網址列跳動、TileManager 記憶體超限與滑動閃爍：
-   - 將 .parallax-stage 高度鎖定為 100lvh（附 100vh 回退），桌機加上 isolation: isolate; transform: translate3d(0, 0, 0); contain: layout paint style;（直式手機重設為 transform: none; contain: none; background: transparent;）；透過 ResizeObserver（高度差門檻 &gt; 16px）監聽 document.body 變化自動重算轉場區間；若頁面含互動 &lt;canvas&gt;，在 window.innerWidth &lt;= 768 時將 dpr 上限鎖為 1 節省 GPU 貼圖記憶體。
-   - 直式手機（(max-width: 768px) and (max-aspect-ratio: 3/4)）：不使用多層 clip-path 擦拭或父容器 opacity（會建立離屏 RenderSurface 並觸發 TileManager 記憶體超限），亦不用 CSS ScrollTimeline 動畫驅動全螢幕固定 &lt;img&gt;（易在 Android Skia 造成 GPU 停頓）；改採「反向 Z 軸疊層（Reversed-Z：s1..s4 的 z-index 依序為 4, 3, 2, 1）＋ 直接在單層 &lt;img&gt; 調整 opacity 做 smoothstep 交叉淡出」，關閉 will-change: transform（維持 auto）並快取前一次 transform 字串減少重複 DOM 寫入。首屏 s1 先完成 img.decode()（附 2500ms 逾時保護）再隱藏載入遮罩，隨後並行預解碼其餘 3 張直式場景圖。
-   - 桌機（&gt; 768px 且非純觸控）與跨視埠還原：保留完整 4K 三層圖層、單向 clip-path 擦拭轉場與「背後 z-index: 0 預熱 ＋ 轉場後段墊底（backing）」狀態機（同時活躍 &lt;= 2 組場景、&lt;= 6 張 4K 圖層，首屏載入後依序 img.decode() 預解碼）；橫向純觸控裝置（(hover: none) and (pointer: coarse)）採最多 2 組活躍場景平滑 opacity 交叉淡入淡出。視窗由直式窄螢幕拉回桌機寬度時，須清除 sceneImg.style.opacity 並還原 will-change 與三層 4K 視差。
+3. 桌機與行動分流視差引擎（含 Android 輕量體感傾移）：
+   - 視差舞台 .parallax-stage 高度鎖定 100lvh（附 100vh 回退），透過 ResizeObserver（門檻 &gt; 16px）在文件高度變動時自動重算轉場區間；頁面若有互動 &lt;canvas&gt;，於寬度 &lt;= 768px 時將 dpr 上限設為 1。
+   - 桌機模式（&gt; 768px 且具精準指標）：維持 4K 三層景深位移、滑鼠指標視差、單向 clip-path 轉場，以及「背後 z-index: 0 預熱 ＋ 轉場後段墊底」狀態機（同時活躍 &lt;= 2 組場景、&lt;= 6 張 4K 圖層，首屏就緒後依序 img.decode() 預解碼）。
+   - 直式手機模式（&lt;= 768px 且 &lt;= 3:4）：以反向 Z 軸疊層（s1..s4 的 z-index 依序為 4, 3, 2, 1）直接調整單層 &lt;img&gt; 的 opacity 做 smoothstep 交叉淡出，維持 will-change: auto 並快取 transform 字串；首屏 s1 完成 img.decode()（附 2500ms 逾時保護）後隱藏載入遮罩，再並行預解碼其餘 3 張直式場景。
+   - Android 輕量陀螺儀傾移（iOS 靜默略過、不加 UI 按鈕）：在非精準指標且非 Apple 行動裝置（排除 iPhone / iPad / iPod 與非 Chromium 多點觸控 Macintosh）的瀏覽器上監聽 deviceorientation（不呼叫 requestPermission() 避免彈窗），以 30Hz 節流、0.5° 死區、緩慢跟隨握持姿勢的動態基準角與單幀 &gt; 45° 跳變防護，驅動單層背景在水平 ±1.8%、垂直 ±0.8%（搭配捲動 ±1.4%，於 scale(1.06) 內不露邊）平緩傾移；捲動期間暫停套用 200ms，並依螢幕方向轉換軸向，同時完整支援 prefers-reduced-motion: reduce。
+   - 橫向純觸控裝置採最多 2 組活躍場景平滑 opacity 交叉淡入淡出；視窗由窄螢幕拉回桌機寬度時，自動清除直式單層的 inline opacity 並還原桌機 4K 三層與毛玻璃狀態。
 
-4. 多視埠回歸驗證與交付清理：
-   - 以 Playwright（或桌面瀏覽器）實測 1440x900、1366x768、390x844、?reducedMotion=1，以及窄視窗（700x900、660x900）縮放後拉回 1440x900，確認無水平捲軸溢出、無 console 錯誤、桌機 4K 三層與毛玻璃完整保留、文字對比度全數達標。
-   - 若環境備有 Android 模擬器或手機實機，另做快速連續滑動檢核，確認無黑畫面、無毛玻璃殘影、無文字撕裂且無 TileManager 記憶體警告。
-   - 驗證通過後清除暫存的 work/ 與 QA 截圖資料夾，保留乾淨的靜態網站成品並回報修改摘要。</pre>
+4. 多視埠與行動實測驗收及交付清理：
+   - 以 Playwright（或桌面瀏覽器）驗證 1440x900、1366x768、390x844、?reducedMotion=1，以及窄視窗（700x900、660x900）拉回 1440x900 的還原狀態，確認無水平溢出、無 console 錯誤、桌機 4K 三層與毛玻璃完整保留且文字對比度全數達標。
+   - 若環境備有 Android 模擬器或實機，於安全脈絡（https:// 或 localhost）實測快速捲動與傾斜體感位移，確認畫面平順、無露邊且無 TileManager 記憶體警告。
+   - 驗證完成後清除暫存的 work/ 與 QA 截圖資料夾，保留乾淨的靜態網站成品並回報摘要。</pre>
           <div class="copy-msg" id="copy-adv2-status" aria-live="polite"></div>
         </div>
 

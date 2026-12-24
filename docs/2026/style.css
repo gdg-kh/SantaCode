@@ -2331,7 +2331,7 @@
     body.has-parallax-stage .parallax-layer {
       object-fit: cover;
       object-position: center center;
-      transform: translate3d(0, 0, 0) scale(1.04);
+      transform: translate3d(0, 0, 0) scale(1.06);
     }
 
     body.has-parallax-stage .layer-mid,
