@@ -188,7 +188,7 @@
     z-index: 120;
     background-color: transparent;
     border-bottom: 1px solid transparent;
-    transition-property: background-color, border-color, backdrop-filter;
+    transition-property: background-color, border-color;
     transition-duration: 200ms;
     transition-timing-function: var(--ease-out);
   }
@@ -1906,6 +1906,9 @@
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
+    isolation: isolate;
+    transform: translate3d(0, 0, 0);
+    contain: layout paint style;
     background: var(--bg-base);
   }
 
@@ -2076,7 +2079,7 @@
 
   body.has-parallax-stage .hero h1 {
     font-size: clamp(2.5rem, min(7.2vw, 10.5vh), 5.6rem);
-    font-size: clamp(2.5rem, min(7.2vw, 10.5dvh), 5.6rem);
+    font-size: clamp(2.5rem, min(7.2vw, 10.5svh), 5.6rem);
   }
 
   body.has-parallax-stage .hero-subtitle {
@@ -2136,7 +2139,7 @@
     background: transparent;
     border-top: none;
     border-bottom: none;
-    padding: clamp(14dvh, 18dvh, 22dvh) clamp(1rem, 3vw, 2.5rem) clamp(12dvh, 16dvh, 20dvh);
+    padding: clamp(14svh, 18svh, 22svh) clamp(1rem, 3vw, 2.5rem) clamp(12svh, 16svh, 20svh);
   }
 
   body.has-parallax-stage .section-band .section-inner {
@@ -2200,7 +2203,7 @@
   body.has-parallax-stage #live-agenda {
     max-width: 1200px;
     margin-inline: auto;
-    padding-bottom: clamp(26dvh, 32dvh, 38dvh);
+    padding-bottom: clamp(26svh, 32svh, 38svh);
   }
 
   body.has-parallax-stage #live-agenda .section-inner {
@@ -2284,11 +2287,57 @@
   }
 
   @media (max-width: 768px) and (max-aspect-ratio: 3 / 4) {
+    body.has-parallax-stage .parallax-stage {
+      transform: none;
+      contain: none;
+      background: transparent;
+    }
+
     body.has-parallax-stage .parallax-viewport {
-      width: max(108vw, calc(108vh * 3 / 4));
-      width: max(108vw, calc(108lvh * 3 / 4));
-      height: max(108vh, calc(108vw * 4 / 3));
-      height: max(108lvh, calc(108vw * 4 / 3));
+      inset: 0;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      transform: none;
+    }
+
+    body.has-parallax-stage .parallax-scene {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+      contain: none;
+      will-change: auto;
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='1'] {
+      z-index: 4;
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='2'] {
+      z-index: 3;
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='3'] {
+      z-index: 2;
+    }
+
+    body.has-parallax-stage .parallax-scene[data-scene='4'] {
+      z-index: 1;
+    }
+
+    body.has-parallax-stage .parallax-layer {
+      object-fit: cover;
+      object-position: center center;
+      transform: translate3d(0, 0, 0) scale(1.04);
+    }
+
+    body.has-parallax-stage .layer-mid,
+    body.has-parallax-stage .layer-near,
+    body.has-parallax-stage .parallax-scrim {
+      display: none;
     }
   }
 
@@ -2355,9 +2404,7 @@
       margin-top: 0.8rem;
       padding: 0.4rem 0.85rem;
       border-radius: 999px;
-      background: rgba(5, 16, 13, 0.66);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(5, 16, 13, 0.82);
       border: 1px solid rgba(218, 240, 228, 0.16);
     }
 
@@ -2372,17 +2419,50 @@
 
     body.has-parallax-stage .tree-stage,
     body.has-parallax-stage .section-band .section-inner {
-      background-color: rgba(7, 22, 18, 0.68);
-      backdrop-filter: blur(8px) saturate(1.12);
-      -webkit-backdrop-filter: blur(8px) saturate(1.12);
+      background-color: rgba(7, 22, 18, 0.8);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
     }
 
     body.has-parallax-stage .section-band-surface .section-inner {
-      background-color: rgba(11, 27, 22, 0.68);
+      background-color: rgba(11, 27, 22, 0.8);
     }
 
     body.has-parallax-stage .layer-near {
       opacity: 0.8;
+    }
+  }
+
+  @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+    body.has-parallax-stage .top-nav {
+      background: rgba(7, 22, 18, 0.86);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    body.has-parallax-stage .top-nav.is-scrolled {
+      background: rgba(7, 22, 18, 0.94);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    body.has-parallax-stage .tree-stage,
+    body.has-parallax-stage .section-band .section-inner {
+      background-color: rgba(7, 22, 18, 0.8);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
+
+    body.has-parallax-stage .section-band-surface .section-inner {
+      background-color: rgba(11, 27, 22, 0.8);
+    }
+
+    body.has-parallax-stage .site-footer {
+      background: rgba(7, 22, 18, 0.92);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
   }
 
