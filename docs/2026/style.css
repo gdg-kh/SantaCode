@@ -229,6 +229,19 @@
     color: #ffffff;
   }
 
+  .nav-brand-logo {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    transition: opacity 180ms var(--ease-out);
+  }
+
+  .nav-brand:hover .nav-brand-logo {
+    opacity: 0.88;
+  }
+
   .nav-brand-dot {
     color: var(--gold);
   }
@@ -1581,8 +1594,19 @@
     }
 
     .nav-brand {
-      font-size: 1.05rem;
+      flex: 1 1 auto;
+      min-width: 0;
       min-block-size: 36px;
+    }
+
+    .nav-brand-logo {
+      height: auto;
+      max-height: 26px;
+      width: min(192px, 100%);
+    }
+
+    .lang-switch {
+      flex-shrink: 0;
     }
 
     .lang-btn {
@@ -1707,7 +1731,11 @@
 
   .parallax-stage {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
     z-index: 0;
     pointer-events: none;
     overflow: hidden;
@@ -1730,6 +1758,10 @@
     inset: 0;
     visibility: hidden;
     overflow: hidden;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    contain: layout paint style;
   }
 
   .parallax-scene picture {
@@ -1759,7 +1791,10 @@
     height: 100%;
     max-width: none;
     object-fit: fill;
+    transform: translate3d(0, 0, 0) scale(1.03);
     transform-origin: center center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     pointer-events: none;
     user-select: none;
   }
@@ -1834,12 +1869,16 @@
 
   body.has-parallax-stage .hero-cover {
     width: 100%;
-    min-height: clamp(660px, 90dvh, 920px);
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding-top: clamp(4.75rem, 8.8dvh, 6.75rem);
+    justify-content: center;
+    padding-top: max(4.75rem, 8vh);
+    padding-top: max(4.75rem, 8svh);
+    padding-bottom: max(4.5rem, 32vh);
+    padding-bottom: max(4.5rem, 32svh);
   }
 
   body.has-parallax-stage .hero-cover-copy {
@@ -1856,18 +1895,20 @@
   body.has-parallax-stage .hero-cover-copy::before {
     content: '';
     position: absolute;
-    inset: -1.75rem -3.5rem -2.75rem;
+    inset: -3.5rem clamp(-6rem, -5vw, -2rem) -4rem;
     z-index: -1;
     pointer-events: none;
     background: radial-gradient(
-      ellipse 72% 68% at 50% 48%,
-      rgba(5, 16, 13, 0.72) 0%,
-      rgba(5, 16, 13, 0.44) 55%,
+      ellipse 50% 50% at 50% 50%,
+      rgba(5, 16, 13, 0.74) 0%,
+      rgba(5, 16, 13, 0.5) 52%,
+      rgba(5, 16, 13, 0.16) 78%,
       rgba(5, 16, 13, 0) 100%
     );
   }
 
   body.has-parallax-stage .hero h1 {
+    font-size: clamp(2.5rem, min(7.2vw, 10.5vh), 5.6rem);
     font-size: clamp(2.5rem, min(7.2vw, 10.5dvh), 5.6rem);
   }
 
@@ -2053,6 +2094,13 @@
     }
   }
 
+  @media (max-width: 790px) {
+    body.has-parallax-stage .hero-cover {
+      padding-top: max(8.25rem, 8vh);
+      padding-top: max(8.25rem, 8svh);
+    }
+  }
+
   @media (max-width: 760px) {
     body.has-parallax-stage .tree-stage {
       grid-template-columns: minmax(0, 1fr);
@@ -2068,21 +2116,12 @@
     }
   }
 
-  @media (max-width: 640px) and (max-aspect-ratio: 3 / 4) {
-    body.has-parallax-stage .parallax-scene[data-scene='1'] {
-      transform: translateX(8%);
-    }
-
-    body.has-parallax-stage .parallax-scene[data-scene='2'] {
-      transform: translateX(20%);
-    }
-
-    body.has-parallax-stage .parallax-scene[data-scene='3'] {
-      transform: translateX(-18%);
-    }
-
-    body.has-parallax-stage .parallax-scene[data-scene='4'] {
-      transform: translateX(-8%);
+  @media (max-width: 768px) and (max-aspect-ratio: 3 / 4) {
+    body.has-parallax-stage .parallax-viewport {
+      width: max(108vw, calc(108vh * 3 / 4));
+      width: max(108vw, calc(108lvh * 3 / 4));
+      height: max(108vh, calc(108vw * 4 / 3));
+      height: max(108lvh, calc(108vw * 4 / 3));
     }
   }
 
@@ -2100,8 +2139,11 @@
     }
 
     body.has-parallax-stage .hero-cover {
+      min-height: 76vh;
       min-height: 76svh;
+      justify-content: flex-start;
       padding-top: 6.25rem;
+      padding-bottom: 0;
     }
 
     body.has-parallax-stage .hero-cover-copy {
@@ -2109,12 +2151,13 @@
     }
 
     body.has-parallax-stage .hero-cover-copy::before {
-      inset: -0.75rem -0.75rem -0.75rem;
+      inset: -1.75rem -1.25rem -2rem;
     }
 
     body.has-parallax-stage .hero-cta-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
       gap: 0.65rem;
       width: 100%;
       margin-top: 1.05rem;
@@ -2132,10 +2175,13 @@
 
     body.has-parallax-stage .hero-cta-row .btn-secondary {
       width: 100%;
+      height: 100%;
       min-block-size: 44px;
       padding: 0.55rem 0.65rem;
       font-size: var(--text-sm);
+      line-height: 1.35;
       text-align: center;
+      text-wrap: balance;
     }
 
     body.has-parallax-stage .hero-meta-line {

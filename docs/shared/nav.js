@@ -61,9 +61,15 @@
     const latestPath = `${rootPrefix}${cfg.latest}/index.html`;
     mount.innerHTML = `
       <div class="top-nav-inner">
-        <a class="nav-brand" href="${latestPath}">
-          <span>🎄</span>
-          <span>SantaCode<span class="nav-brand-dot">.dev</span></span>
+        <a class="nav-brand" href="${latestPath}" aria-label="GDG Kaohsiung — SantaCode">
+          <img
+            class="nav-brand-logo"
+            src="${rootPrefix}shared/gdg-kaohsiung-logo.png"
+            alt="Google Developer Group Kaohsiung"
+            width="960"
+            height="125"
+            decoding="async"
+          />
         </a>
         <div class="year-switcher" role="navigation" aria-label="Event Years">
           ${tabsHtml}

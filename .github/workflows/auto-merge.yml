@@ -22,7 +22,10 @@ jobs:
       - name: Verify PR via API & Squash Merge Safe JS/TS Submission
         uses: actions/github-script@v8
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Optional PAT / GitHub App token with `workflows` scope (`AUTO_MERGE_TOKEN`) allows
+          # auto-merging fork PRs even when the fork branch is behind `.github/workflows/*`
+          # changes on master. Falls back to `GITHUB_TOKEN` when unset.
+          github-token: ${{ secrets.AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
           script: |
             const run = context.payload.workflow_run;
             const owner = context.repo.owner;
@@ -113,6 +116,7 @@ jobs:
             }
 
             // 4. Squash merge & post welcoming reminder to Watch Issues and attend 12/25 19:00
+            let merged = false;
             try {
               await github.rest.pulls.merge({
                 owner,
@@ -122,21 +126,114 @@ jobs:
                 merge_method: 'squash',
                 commit_title: `🎄 Add SantaCode 2026 card code by @${pr.user.login} (#${prNumber})`,
               });
+              merged = true;
               console.log(`🎉 Merged PR #${prNumber} cleanly!`);
-
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number: prNumber,
-                body: [
-                  `🎄 **投稿成功並已自動合併！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
-                  '',
-                  '- 你的程式碼已在 **Deno + Docker 斷網沙盒** 中順利執行，並驗證可正常算圖為 **PNG** 聖誕賀卡 ✅',
-                  '- 投稿將於 **2026/12/24 23:59** 自動截稿，**2026/12/25（五）19:00** 現場按下交換按鈕開獎，別忘了準備分享你的程式巧思與產生的卡牌！',
-                  '',
-                  '📬 **重要提醒 / Important / 重要**：請點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 19:00 開獎時才會第一時間收到通知！',
-                ].join('\n'),
-              });
             } catch (error) {
-              console.log(`Auto-merge skipped or failed for PR #${prNumber}: ${error.message}`);
+              const status = error && error.status;
+
+              // Handle race condition where PR was already merged concurrently
+              if (status === 405 || status === 409) {
+                try {
+                  const { data: latestPr } = await github.rest.pulls.get({
+                    owner,
+                    repo,
+                    pull_number: prNumber,
+                  });
+                  if (latestPr.merged) {
+                    console.log(`PR #${prNumber} was already merged concurrently; skipping.`);
+                    return;
+                  }
+                } catch (_) {
+                  // Fall through to error handling below
+                }
+              }
+
+              // GitHub blocks GITHUB_TOKEN from merging a fork PR when master has `.github/workflows/*`
+              // changes ahead of the fork head (403 Resource not accessible by integration).
+              const isForkPr =
+                !pr.head.repo ||
+                pr.head.repo.full_name.toLowerCase() !== `${owner}/${repo}`.toLowerCase();
+
+              if (status === 403 && isForkPr) {
+                let behindWorkflowFiles = [];
+                try {
+                  const { data: cmp } = await github.rest.repos.compareCommitsWithBasehead({
+                    owner,
+                    repo,
+                    basehead: `${run.head_sha}...${pr.base.ref}`,
+                  });
+                  behindWorkflowFiles = (cmp.files || [])
+                    .map(f => f.filename)
+                    .filter(name => name.startsWith('.github/workflows/'));
+                } catch (cmpError) {
+                  console.log(`Could not compare head vs base for PR #${prNumber}: ${cmpError.message}`);
+                }
+
+                if (behindWorkflowFiles.length > 0) {
+                  const marker = `<!-- auto-merge-workflow-behind:${run.head_sha} -->`;
+                  let alreadyCommented = false;
+                  try {
+                    const { data: comments } = await github.rest.issues.listComments({
+                      owner,
+                      repo,
+                      issue_number: prNumber,
+                      per_page: 100,
+                    });
+                    alreadyCommented = comments.some(c => (c.body || '').includes(marker));
+                  } catch (listError) {
+                    console.log(`Could not list comments on PR #${prNumber}: ${listError.message}`);
+                  }
+
+                  const workflowList = behindWorkflowFiles.map(f => `\`${f}\``).join('、');
+                  if (!alreadyCommented) {
+                    try {
+                      await github.rest.issues.createComment({
+                        owner,
+                        repo,
+                        issue_number: prNumber,
+                        body: [
+                          marker,
+                          `✅ **你的投稿程式已通過所有驗證（格式與程式碼完全正確）！** (@${pr.user.login})`,
+                          '',
+                          `⚠️ 不過自動合併遇到 GitHub 權限限制（\`403 Resource not accessible by integration\`）：你的 Fork 分支目前落後於 \`master\` 的 GitHub Actions workflow 更新（${workflowList}），GitHub 安全機制不允許內建 \`GITHUB_TOKEN\` 自動合併這類跨 Fork PR。`,
+                          '',
+                          '👉 **你可以用以下任一方式完成合併（不需要修改你的賀卡程式）**：',
+                          '1. **自助同步分支（推薦，同步後會自動合併）**：到你的 Fork 頁面點擊 **Sync fork → Update branch**，或在本機分支執行 `git fetch upstream && git merge upstream/master && git push`，重新觸發驗證後就會自動 Squash Merge。',
+                          '2. **等待維護者手動合併**：維護者直接點擊下方 **Squash and merge** 即可完成合併。',
+                        ].join('\n'),
+                      });
+                    } catch (commentError) {
+                      core.warning(`PR #${prNumber} hit fork workflow-behind 403, and failed to post guidance comment: ${commentError.message}`);
+                    }
+                  }
+
+                  core.warning(
+                    `Auto-merge skipped for fork PR #${prNumber}: head ${run.head_sha.slice(0, 7)} is behind master workflow changes (${behindWorkflowFiles.join(', ')}). Sync the fork branch or merge manually.`
+                  );
+                  return;
+                }
+              }
+
+              core.setFailed(`Auto-merge failed for PR #${prNumber} (HTTP ${status ?? 'unknown'}): ${error.message}`);
+              return;
+            }
+
+            if (merged) {
+              try {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: prNumber,
+                  body: [
+                    `🎄 **投稿成功並已自動合併！歡迎加入 SantaCode 2026！** (@${pr.user.login})`,
+                    '',
+                    '- 你的程式碼已在 **Deno + Docker 斷網沙盒** 中順利執行，並驗證可正常算圖為 **PNG** 聖誕賀卡 ✅',
+                    '- 投稿將於 **2026/12/24 23:59** 自動截稿，**2026/12/25（五）19:00** 現場按下交換按鈕開獎，別忘了準備分享你的程式巧思與產生的卡牌！',
+                    '',
+                    '📬 **重要提醒 / Important / 重要**：請點擊本專案右上角 **Watch → Custom → 勾選 Issues ✅**，12/25 19:00 開獎時才會第一時間收到通知！',
+                  ].join('\n'),
+                });
+              } catch (commentError) {
+                core.warning(`Merged PR #${prNumber}, but failed to post welcome comment: ${commentError.message}`);
+              }
             }

@@ -13,13 +13,14 @@ on:
         required: false
         default: false
 
-permissions:
-  contents: write
-  issues: write
-
 jobs:
   exchange-2026:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      sha: ${{ steps.commit_push.outputs.sha }}
     if: >-
       github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026' ||
       github.event.inputs.confirm_exchange == 'DRY RUN'
@@ -70,6 +71,7 @@ jobs:
           retention-days: 7
 
       - name: Commit and Push 2026 PNG Cards & Gallery
+        id: commit_push
         if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
         run: |
           git config --global user.name "SantaCode Bot"
@@ -82,9 +84,43 @@ jobs:
           git add -f 2026/received_gifts/ 2026/final_issue_body.md docs/2026/cards/ docs/2026/cards.json
           git commit -m "🎄 Deliver SantaCode 2026 PNG ASCII cards [skip ci]" || echo "No changes to commit"
           git push origin ${{ github.ref_name }}
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Post 2026 Summary Announcement Issue
         if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 2026/engine/post_issue_2026.py
+
+  deploy-pages:
+    name: Deploy 2026 Gallery to GitHub Pages
+    needs: exchange-2026
+    if: github.event.inputs.confirm_exchange == 'MERRY CHRISTMAS 2026'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout Delivered Cards Commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.exchange-2026.outputs.sha }}
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './docs'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
