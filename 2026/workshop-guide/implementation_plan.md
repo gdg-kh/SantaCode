@@ -44,7 +44,7 @@
 ## Proposed Changes
 
 ### 1. Asset Pipeline（`docs/2026/assets/layers/`）
-- 安裝 `/Users/a00911914/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts` 依賴（`sharp` 與 Playwright Chromium）。
+- 安裝 `~/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts` 依賴（`sharp` 與 Playwright Chromium）。
 - 呼叫內建 `image-generator` 產出 4 組對應頁面大區塊的 4K 場景圖層（`s{1..4}-scene-3840.webp`、`s{1..4}-mid-3840.webp`、`s{1..4}-near-3840.webp`），並使用 `layer_pipeline.mjs` 本機轉檔與清理透明通道。
 
 ### 2. 顯示樣式與視差引擎（`docs/2026/`）

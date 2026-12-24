@@ -570,7 +570,7 @@ function renderLiveCardCanvas() {
   const receiver = sanitizeHandle(handleInput ? handleInput.value : 'gdg-friend');
   const palette = CARD_THEMES[activeThemeKey] || CARD_THEMES.midnight;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = window.innerWidth <= 768 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
   const targetW = 1024 * dpr;
   const targetH = 768 * dpr;
   if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -1291,12 +1291,18 @@ function initParallaxStage() {
         lastVis: '',
         lastZ: '',
         lastClip: '',
+        lastOpacity: '',
         layerWc: { scene: '', mid: '', near: '' },
+        lastTransform: { scene: '', mid: '', near: '' },
       };
     })
     .filter(Boolean);
 
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const smoothstep = (v) => {
+    const c = clamp01(v);
+    return c * c * (3 - 2 * c);
+  };
 
   const secHowTo = document.getElementById('how-to');
   const secGallery = document.getElementById('card-gallery');
@@ -1306,7 +1312,17 @@ function initParallaxStage() {
   const mqlPortraitMobile = window.matchMedia
     ? window.matchMedia('(max-width: 768px) and (max-aspect-ratio: 3/4)')
     : null;
+  const mqlCoarsePointer = window.matchMedia
+    ? window.matchMedia('(hover: none) and (pointer: coarse)')
+    : null;
   const isPortraitMobile = () => (mqlPortraitMobile ? mqlPortraitMobile.matches : false);
+  const isCoarsePointer = () => (mqlCoarsePointer ? mqlCoarsePointer.matches : false);
+
+  const getActiveSceneImgs = (s, portraitMobile) => {
+    if (!s) return [];
+    const list = portraitMobile ? [s.sceneImg] : [s.sceneImg, s.midImg, s.nearImg];
+    return list.filter(Boolean);
+  };
 
   const getStableViewportHeight = () => Math.max(1, stage.offsetHeight || window.innerHeight);
 
@@ -1332,8 +1348,8 @@ function initParallaxStage() {
     const targets = [secHowTo, secGallery, secAgenda].map((el) => (el ? el.querySelector('.section-inner') || el : null));
     if (targets.every(Boolean)) {
       const next = [];
-      const offsetFactor = portraitMobile ? 0.8 : 0.48;
-      const halfWin = portraitMobile ? 0.025 : 0.03;
+      const offsetFactor = portraitMobile ? 0.72 : 0.48;
+      const halfWin = portraitMobile ? 0.045 : 0.03;
       const fullWin = halfWin * 2;
       let prevEnd = 0.08;
       for (let i = 0; i < targets.length; i++) {
@@ -1384,15 +1400,26 @@ function initParallaxStage() {
     );
   }
 
-  function setLayerTransform(s, layerKey, img, txPct, tyPct, scale, active) {
+  function setLayerTransform(s, layerKey, img, txPct, tyPct, scale, active, manageWillChange = true) {
     if (!img) return;
-    const targetWc = active && !isReducedMotion ? 'transform' : 'auto';
-    if (s.layerWc[layerKey] !== targetWc) {
-      s.layerWc[layerKey] = targetWc;
-      img.style.willChange = targetWc;
+    if (manageWillChange) {
+      const targetWc = active && !isReducedMotion ? 'transform' : 'auto';
+      if (s.layerWc[layerKey] !== targetWc) {
+        s.layerWc[layerKey] = targetWc;
+        img.style.willChange = targetWc;
+      }
+    } else if (s.layerWc[layerKey] !== 'auto') {
+      s.layerWc[layerKey] = 'auto';
+      img.style.willChange = 'auto';
     }
     if (!active) return;
-    img.style.transform = `translate3d(${txPct.toFixed(3)}%, ${tyPct.toFixed(3)}%, 0) scale(${scale.toFixed(4)})`;
+    const nextTransform = manageWillChange
+      ? `translate3d(${txPct.toFixed(3)}%, ${tyPct.toFixed(3)}%, 0) scale(${scale.toFixed(4)})`
+      : `translate3d(${txPct.toFixed(2)}%, ${tyPct.toFixed(2)}%, 0) scale(${scale.toFixed(2)})`;
+    if (s.lastTransform[layerKey] !== nextTransform) {
+      s.lastTransform[layerKey] = nextTransform;
+      img.style.transform = nextTransform;
+    }
   }
 
   function applySceneMotion(s, p, ptrX, ptrY, portraitMobile) {
@@ -1400,9 +1427,18 @@ function initParallaxStage() {
     const local = clamp01((p - startP) / Math.max(0.01, endP - startP));
 
     if (isReducedMotion) {
-      setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, true);
-      setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, true);
-      setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, true);
+      if (portraitMobile) {
+        setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.04, true, false);
+        return;
+      }
+      setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, true, true);
+      setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, true, true);
+      setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, true, true);
+      return;
+    }
+
+    if (portraitMobile) {
+      setLayerTransform(s, 'scene', s.sceneImg, 0, (0.5 - local) * 2.8, 1.04, true, false);
       return;
     }
 
@@ -1489,7 +1525,7 @@ function initParallaxStage() {
     }
   }
 
-  function applySceneStyle(s, vis, zIdx, clip) {
+  function applySceneStyle(s, vis, zIdx, clip, opacityStr = '1') {
     if (s.lastVis !== vis) {
       s.lastVis = vis;
       s.el.style.visibility = vis;
@@ -1502,11 +1538,17 @@ function initParallaxStage() {
       s.lastClip = clip;
       s.el.style.clipPath = clip;
     }
+    if (s.lastOpacity !== opacityStr) {
+      s.lastOpacity = opacityStr;
+      s.el.style.opacity = opacityStr;
+    }
   }
 
   function applyParallax(pRaw, ptrX, ptrY) {
     const p = clamp01(pRaw);
     const portraitMobile = isPortraitMobile();
+    const coarse = isCoarsePointer();
+    const useFadeMode = portraitMobile || coarse;
     const [t1, t2, t3] = transitions;
     const mid1 = (t1.start + t1.end) / 2;
     const mid2 = (t2.start + t2.end) / 2;
@@ -1514,26 +1556,128 @@ function initParallaxStage() {
     const m2 = (t1.end + t2.start) / 2;
     const m3 = (t2.end + t3.start) / 2;
 
+    if (isReducedMotion) {
+      for (const s of scenes) {
+        let visible = false;
+        if (s.id === 1 && p < mid1) visible = true;
+        else if (s.id === 2 && p >= mid1 && p < mid2) visible = true;
+        else if (s.id === 3 && p >= mid2 && p < mid3) visible = true;
+        else if (s.id === 4 && p >= mid3) visible = true;
+
+        if (s.sceneImg && s.sceneImg.style.opacity !== '') s.sceneImg.style.opacity = '';
+        if (!visible) {
+          applySceneStyle(s, 'hidden', String(s.id), 'none', '1');
+          setLayerTransform(s, 'scene', s.sceneImg, 0, 0, portraitMobile ? 1.04 : 1.03, false, !portraitMobile);
+          if (!portraitMobile) {
+            setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false, true);
+            setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false, true);
+          }
+          continue;
+        }
+        applySceneStyle(s, 'visible', String(s.id), 'none', '1');
+        applySceneMotion(s, p, 0, 0, portraitMobile);
+      }
+      return;
+    }
+
+    if (useFadeMode) {
+      const a2 = smoothstep((p - t1.start) / Math.max(0.001, t1.end - t1.start));
+      const a3 = smoothstep((p - t2.start) / Math.max(0.001, t2.end - t2.start));
+      const a4 = smoothstep((p - t3.start) / Math.max(0.001, t3.end - t3.start));
+      const formatOp = (op) => (op <= 0.0005 ? '0' : op >= 0.9995 ? '1' : op.toFixed(3));
+
+      if (portraitMobile) {
+        const revOpMap = { 1: 1 - a2, 2: 1 - a3, 3: 1 - a4, 4: 1 };
+        const opStrMap = {
+          1: formatOp(revOpMap[1]),
+          2: formatOp(revOpMap[2]),
+          3: formatOp(revOpMap[3]),
+          4: '1',
+        };
+        const visibleContrib = {
+          1: opStrMap[1] !== '0',
+          2: opStrMap[1] !== '1' && opStrMap[2] !== '0',
+          3: opStrMap[2] !== '1' && opStrMap[3] !== '0',
+          4: opStrMap[3] !== '1',
+        };
+
+        for (const s of scenes) {
+          const zIdx = String(5 - s.id);
+          const contrib = visibleContrib[s.id];
+          if (s.sceneImg && s.sceneImg.style.opacity !== opStrMap[s.id]) {
+            s.sceneImg.style.opacity = opStrMap[s.id];
+          }
+          if (isScreenshot && !contrib) {
+            applySceneStyle(s, 'hidden', zIdx, 'none', '1');
+            setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.04, false, false);
+            continue;
+          }
+          applySceneStyle(s, 'visible', zIdx, 'none', '1');
+          if (contrib) {
+            applySceneMotion(s, p, 0, 0, true);
+          } else {
+            setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.04, false, false);
+          }
+        }
+        return;
+      }
+
+      // Touch landscape (4K plates): keep <= 2 active scenes
+      const coverPad = 0.005;
+      const opMap = {
+        1: p < t1.end + coverPad ? 1 : 0,
+        2: p < t2.end + coverPad ? a2 : 0,
+        3: p < t3.end + coverPad ? a3 : 0,
+        4: a4,
+      };
+      const keepSet = new Set();
+      for (const s of scenes) {
+        if (formatOp(opMap[s.id]) !== '0') {
+          keepSet.add(s.id);
+        }
+      }
+      if (!isScreenshot && keepSet.size === 1) {
+        const currentId = keepSet.values().next().value;
+        const nextId =
+          currentId === 1 ? 2 : currentId === 2 && p >= m2 ? 3 : currentId === 3 && p >= m3 ? 4 : 0;
+        const nextScene = nextId ? scenes.find((sc) => sc.id === nextId) : null;
+        if (nextScene && isSceneReady(nextScene)) {
+          keepSet.add(nextId);
+        }
+      }
+
+      for (const s of scenes) {
+        if (s.sceneImg && s.sceneImg.style.opacity !== '') s.sceneImg.style.opacity = '';
+        const opStr = formatOp(opMap[s.id]);
+        if (!keepSet.has(s.id)) {
+          applySceneStyle(s, 'hidden', String(s.id), 'none', '0');
+          setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, false, true);
+          setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false, true);
+          setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false, true);
+          continue;
+        }
+        applySceneStyle(s, 'visible', String(s.id), 'none', opStr);
+        if (opStr !== '0') {
+          applySceneMotion(s, p, 0, 0, false);
+        }
+      }
+      return;
+    }
+
     for (const s of scenes) {
+      if (s.sceneImg && s.sceneImg.style.opacity !== '') s.sceneImg.style.opacity = '';
       let mode = 'hidden';
       let targetZ = String(s.id);
       let clip = 'none';
 
-      if (isReducedMotion) {
-        if (s.id === 1 && p < mid1) mode = 'active';
-        else if (s.id === 2 && p >= mid1 && p < mid2) mode = 'active';
-        else if (s.id === 3 && p >= mid2 && p < mid3) mode = 'active';
-        else if (s.id === 4 && p >= mid3) mode = 'active';
-      } else if (isScreenshot) {
+      if (isScreenshot) {
         if (s.id === 1) {
           if (p < t1.end) mode = 'active';
         } else if (s.id === 2) {
           if (p >= t1.start && p < t1.end) {
             mode = 'wipe';
             const t = clamp01((p - t1.start) / Math.max(0.001, t1.end - t1.start));
-            clip = portraitMobile
-              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
-              : `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
+            clip = `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
           } else if (p >= t1.end && p < t2.end) {
             mode = 'active';
           }
@@ -1549,9 +1693,7 @@ function initParallaxStage() {
           if (p >= t3.start && p < t3.end) {
             mode = 'wipe';
             const t = clamp01((p - t3.start) / Math.max(0.001, t3.end - t3.start));
-            clip = portraitMobile
-              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
-              : `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+            clip = `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
           } else if (p >= t3.end) {
             mode = 'active';
           }
@@ -1572,9 +1714,7 @@ function initParallaxStage() {
           mode = 'wipe';
           const t = clamp01((p - t1.start) / Math.max(0.001, t1.end - t1.start));
           if (t < 0.9995) {
-            clip = portraitMobile
-              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
-              : `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
+            clip = `inset(0 0 0 ${((1 - t) * 100).toFixed(3)}%)`;
           }
         } else if (p < t2.end) {
           mode = 'active';
@@ -1608,9 +1748,7 @@ function initParallaxStage() {
           mode = 'wipe';
           const t = clamp01((p - t3.start) / Math.max(0.001, t3.end - t3.start));
           if (t < 0.9995) {
-            clip = portraitMobile
-              ? `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`
-              : `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
+            clip = `inset(0 ${((1 - t) * 100).toFixed(3)}% 0 0)`;
           }
         } else if (p >= t3.end) {
           mode = 'active';
@@ -1618,15 +1756,15 @@ function initParallaxStage() {
       }
 
       if (mode === 'hidden') {
-        applySceneStyle(s, 'hidden', String(s.id), 'none');
-        setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, false);
-        setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false);
-        setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false);
+        applySceneStyle(s, 'hidden', String(s.id), 'none', '1');
+        setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, false, true);
+        setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false, true);
+        setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false, true);
         continue;
       }
 
-      applySceneStyle(s, 'visible', targetZ, clip);
-      applySceneMotion(s, p, ptrX, ptrY, portraitMobile);
+      applySceneStyle(s, 'visible', targetZ, clip, '1');
+      applySceneMotion(s, p, ptrX, ptrY, false);
     }
   }
 
@@ -1694,17 +1832,26 @@ function initParallaxStage() {
   let warmDecodeRunId = 0;
   async function warmDecodeScenes() {
     const runId = ++warmDecodeRunId;
+    const portraitMobile = isPortraitMobile();
+    const decodeImg = async (img) => {
+      await waitImgReady(img, 8000);
+      if (typeof img.decode === 'function') {
+        await img.decode().catch(() => {});
+      }
+    };
+
+    if (portraitMobile) {
+      const imgs = scenes.slice(1).flatMap((s) => getActiveSceneImgs(s, true));
+      await Promise.all(imgs.map(decodeImg));
+      if (runId !== warmDecodeRunId) return;
+      scheduleRender();
+      return;
+    }
+
     for (const s of scenes.slice(1)) {
       if (runId !== warmDecodeRunId) return;
-      const imgs = [s.sceneImg, s.midImg, s.nearImg].filter(Boolean);
-      await Promise.all(
-        imgs.map(async (img) => {
-          await waitImgReady(img, 8000);
-          if (typeof img.decode === 'function') {
-            await img.decode().catch(() => {});
-          }
-        })
-      );
+      const imgs = getActiveSceneImgs(s, false);
+      await Promise.all(imgs.map(decodeImg));
       if (runId !== warmDecodeRunId) return;
       scheduleRender();
     }
@@ -1737,7 +1884,7 @@ function initParallaxStage() {
     if ('ResizeObserver' in window && document.body) {
       const bodyObserver = new ResizeObserver(() => {
         const curDocHeight = document.documentElement.scrollHeight;
-        if (Math.abs(curDocHeight - lastDocHeight) <= 4) return;
+        if (Math.abs(curDocHeight - lastDocHeight) <= 16) return;
         if (docHeightRaf) return;
         docHeightRaf = requestAnimationFrame(() => {
           docHeightRaf = 0;
@@ -1754,6 +1901,14 @@ function initParallaxStage() {
         lastDocHeight = document.documentElement.scrollHeight;
         computeTransitions();
         warmDecodeScenes();
+        scheduleRender();
+      });
+    }
+
+    if (mqlCoarsePointer && typeof mqlCoarsePointer.addEventListener === 'function') {
+      mqlCoarsePointer.addEventListener('change', () => {
+        lastDocHeight = document.documentElement.scrollHeight;
+        computeTransitions();
         scheduleRender();
       });
     }
@@ -1795,12 +1950,20 @@ function initParallaxStage() {
 
   if (!isScreenshot) {
     const s1 = scenes[0];
-    const beat0Imgs = s1 ? [s1.sceneImg, s1.midImg, s1.nearImg].filter(Boolean) : [];
-    Promise.all(beat0Imgs.map((img) => waitImgReady(img, 2500))).then(() => {
+    const beat0Imgs = getActiveSceneImgs(s1, isPortraitMobile());
+    const beat0Ready = Promise.all(
+      beat0Imgs.map(async (img) => {
+        await waitImgReady(img, 2500);
+        if (typeof img.decode === 'function') {
+          await img.decode().catch(() => {});
+        }
+      })
+    );
+    Promise.race([beat0Ready, new Promise((resolve) => setTimeout(resolve, 2500))]).then(() => {
       if (loader) loader.classList.add('is-hidden');
       setTimeout(() => {
         warmDecodeScenes();
-      }, 30);
+      }, 16);
     });
     return;
   }
@@ -1903,11 +2066,10 @@ function initParallaxStage() {
   syncScreenshotPosition();
 
   const visibleLayerImgs = [];
+  const portraitNow = isPortraitMobile();
   for (const s of scenes) {
-    if (s.el.style.visibility !== 'hidden') {
-      [s.sceneImg, s.midImg, s.nearImg].forEach((img) => {
-        if (img) visibleLayerImgs.push(img);
-      });
+    if (s.el.style.visibility !== 'hidden' && parseFloat(s.el.style.opacity || '1') > 0) {
+      getActiveSceneImgs(s, portraitNow).forEach((img) => visibleLayerImgs.push(img));
     }
   }
 

@@ -83,6 +83,7 @@
         border-radius: 5px;
         padding: 0.08em 0.36em;
         color: var(--gold);
+        overflow-wrap: anywhere;
       }
 
       pre {
@@ -272,7 +273,9 @@
         display: flex;
         flex-direction: column;
         gap: 1.05rem;
-        scroll-margin-top: 110px;
+        min-width: 0;
+        max-width: 100%;
+        scroll-margin-top: var(--presenter-scroll-offset, 228px);
       }
 
       body.slide-mode .step-card {
@@ -295,6 +298,10 @@
         flex-wrap: wrap;
         padding-bottom: 0.75rem;
         border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .step-head > div {
+        min-width: 0;
       }
 
       .step-kicker {
@@ -334,6 +341,8 @@
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .info-box h3 {
@@ -591,6 +600,26 @@
           grid-template-columns: minmax(0, 1fr);
         }
       }
+
+      @media (max-width: 640px) {
+        .presenter-bar {
+          position: static;
+          padding: 0.65rem 0.85rem;
+        }
+
+        .container {
+          padding: 1.15rem 0.85rem 3rem;
+        }
+
+        .step-card {
+          padding: 1.15rem 1rem;
+          scroll-margin-top: 16px;
+        }
+
+        .info-box {
+          padding: 0.85rem 0.9rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -620,6 +649,7 @@
           <a class="jump-pill" href="#step-6" data-jump="7">6. 貼上文字文轉圖</a>
           <a class="jump-pill" href="#step-7" data-jump="8">7. 局部編修與保存</a>
           <a class="jump-pill" href="#step-8" data-jump="9">排解表</a>
+          <a class="jump-pill" href="#step-9" data-jump="10">進階：2.5D 視差官網</a>
         </nav>
       </div>
     </header>
@@ -632,8 +662,8 @@
           <strong>$5 美元 Google Cloud 限時抵免額</strong>，帶領會眾免下載圖片、免上傳檔案，只要複製純文字就能讓 Nano Banana 3 現場展現文轉圖威力。
         </p>
         <div class="hero-links">
-          <a class="btn" href="../docs/2026/workshop.html" target="_blank" rel="noopener">開啟會眾版工作坊網頁（docs/2026/workshop.html）</a>
-          <a class="btn" href="../docs/2026/index.html" target="_blank" rel="noopener">開啟 SantaCode 2026 首頁與畫廊</a>
+          <a class="btn" href="../../docs/2026/workshop.html" target="_blank" rel="noopener">開啟會眾版工作坊網頁（docs/2026/workshop.html）</a>
+          <a class="btn" href="../../docs/2026/index.html" target="_blank" rel="noopener">開啟 SantaCode 2026 首頁與畫廊</a>
         </div>
       </section>
 
@@ -837,11 +867,11 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         </div>
 
         <div class="demo-preview-wrap">
-          <img src="../docs/2026/demo-ascii-1024x768.png" alt="SantaCode 2026 範例 ASCII 聖誕賀卡視覺預覽" />
+          <img src="../../docs/2026/demo-ascii-1024x768.png" alt="SantaCode 2026 範例 ASCII 聖誕賀卡視覺預覽" />
           <div class="info-box">
             <h3>現場操作兩種複製文字方式（免下載與免上傳圖片）</h3>
             <ol class="action-list">
-              <li><strong>方式 A（推薦：一鍵帶入 ASCII ＋ 祝福語）</strong>：打開 <a href="../docs/2026/index.html#card-gallery" target="_blank" rel="noopener">2026 賀卡畫廊</a> 點開自己抽到的卡片彈窗，直接點擊「<strong>複製 Nano Banana 3 文轉圖提示詞</strong>」（系統已自動將 <code>card.txt</code> 與標題／祝福語打包完成）。</li>
+              <li><strong>方式 A（推薦：一鍵帶入 ASCII ＋ 祝福語）</strong>：打開 <a href="../../docs/2026/index.html#card-gallery" target="_blank" rel="noopener">2026 賀卡畫廊</a> 點開自己抽到的卡片彈窗，直接點擊「<strong>複製 Nano Banana 3 文轉圖提示詞</strong>」（系統已自動將 <code>card.txt</code> 與標題／祝福語打包完成）。</li>
               <li><strong>方式 B（自選畫風或純複製原文）</strong>：在彈窗點「<strong>前往工作坊美化</strong>」可切換不同繪畫風格並自動載入 <code>card.txt</code>，或點「<strong>禮物資料夾</strong>」複製 <code>card.txt</code> 純文字。</li>
             </ol>
             <p style="color: var(--text-muted); font-size: 0.9rem;">左側為官方範例 <code>example-santa</code> 原本的終端機算圖預覽（僅供視覺對照，現場教學請直接複製純文字體驗文轉圖，不須上傳這張圖片）。</p>
@@ -1058,9 +1088,191 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         </div>
       </section>
 
+      <!-- Step 9: Advanced Optional Track -->
+      <section class="step-card" id="step-9" data-step="9">
+        <div class="step-head">
+          <div>
+            <div class="step-kicker">BONUS · 進階選修（可選項目 · 需訂閱 Google AI Pro 以上）</div>
+            <h2>用 Antigravity ＋ DemoLab 打造同款 4K 2.5D 滾動視差官網</h2>
+          </div>
+          <span class="step-time">選修／課後實作</span>
+        </div>
+
+        <div class="callout-warn">
+          <strong>門檻與費用說明（可選延伸項目）：</strong>本進階教學主軸使用 <strong>Antigravity（<code>agy</code>）內建生圖功能</strong>，須訂閱 <strong>Google AI Pro（含）以上方案</strong>才可免設 <code>GEMINI_API_KEY</code> 直接生圖（使用個人 Antigravity 方案配額，與現場 $5 美元 GCP 限時抵免額分開計算）。若未訂閱 AI Pro 或途中觸及內建生圖配額上限，請展開本節最下方折疊區改走付費 <code>GEMINI_API_KEY</code> 備援管線。
+        </div>
+
+        <p>
+          從全新空資料夾出發，透過 <strong>Antigravity CLI（<code>agy</code>）</strong> 搭配官方
+          <a href="https://github.com/google-gemini/demolab" target="_blank" rel="noopener"><code>google-gemini/demolab</code>&nbsp;↗</a>
+          的 <code>nano-banana-parallax</code> 技能，即可重現與 SantaCode 2026 首頁同款的 4K 多平面 2.5D 滾動視差網站，並完成霧面玻璃透光與手機 3:4 直式防閃爍調校（本機需備妥終端機與 <strong>Node.js 22+</strong>，版本須 <code>&gt;= 22</code>）。
+        </p>
+
+        <div class="two-col">
+          <div class="info-box">
+            <h3>步驟 1：安裝 Antigravity CLI（<code>agy</code>）並登入 AI Pro 帳號</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">macOS / Linux：</p>
+            <pre>curl -fsSL https://antigravity.google/cli/install.sh | bash</pre>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Windows（PowerShell）：</p>
+            <pre>irm https://antigravity.google/cli/install.ps1 | iex</pre>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              安裝後執行 <code>agy --version</code>，首次啟動選 <strong>Continue with Google</strong> 登入 AI Pro 以上個人帳號（詳見 <a href="https://antigravity.google/docs/install" target="_blank" rel="noopener">官方安裝指南&nbsp;↗</a>；互動介面內輸入 <code>/usage</code> 可查看配額）。
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>步驟 2：安裝 <code>demolab</code> 外掛並從空資料夾啟動</h3>
+            <pre>agy plugin install https://github.com/google-gemini/demolab
+mkdir my-parallax-site &amp;&amp; cd my-parallax-site &amp;&amp; agy</pre>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              若改用其他支援 Agent Skills 的工具，亦可使用 <code>npx skills add google-gemini/demolab --skill nano-banana-parallax</code>。後續執行 <code>layer_pipeline.mjs</code> 與 Playwright 對比度驗證時，<code>agy</code> 會依技能指引自動安裝 <code>sharp</code> 與 Chromium。
+            </p>
+          </div>
+        </div>
+
+        <ol class="action-list">
+          <li><strong>步驟 3（貼上提示詞 1）</strong>：範本預設以 SantaCode 2026 四個場景為開箱即用內容，並標示 <code>【可替換】</code> 方便改成自己的活動或作品集主題。<code>agy</code> 會優先以內建生圖產出 4 組共 12 張 <code>3840×2160</code> WebP 圖層（<code>z-scene</code> / <code>z-mid</code> / <code>z-near</code>），呼叫 <code>layer_pipeline.mjs</code> 的 <code>export-base</code>、<code>clean-rgba --bleed 8,22,17</code> 與 <code>inspect-alpha</code>，並跑 <code>qa_capture.mjs</code> 檢查 WCAG 2.1 文字對比度。</li>
+          <li><strong>步驟 4（貼上提示詞 2）</strong>：初版預覽確認後，於同一對話貼上提示詞 2，桌機保留分層半透明霧面玻璃、4K 三層與 <code>z-index: 0</code> 預熱，行動版停用 <code>backdrop-filter</code> 與卡片陰影，改由 4K 圖層預合成 4 張 3:4 直式 <code>960×1280</code> 單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位）搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> ＋ <code>ResizeObserver</code> 與反向 Z 軸單層 <code>opacity</code> 淡出消除手機滑動閃爍與圖塊溢位；最後執行 <code>python3 -m http.server 8124</code> 檢視桌機與手機實測效果並清理 <code>work/</code> 與暫存截圖即可推送至 GitHub Pages。</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>場景與區塊</th>
+                <th>SantaCode 2026 實戰範本：3 層 4K 圖層配置（<code>z-scene</code> / <code>z-mid</code> / <code>z-near</code>）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>場景 1 · 首屏 Hero</strong></td>
+                <td><code>z-scene</code> 冬夜高雄港灣與星空 · <code>z-mid</code> 覆雪碼頭與暖光禮物 · <code>z-near</code> 頂部與兩側松枝燈串（2.5× 景深退開）</td>
+              </tr>
+              <tr>
+                <td><strong>場景 2 · 活動步驟</strong></td>
+                <td><code>z-scene</code> 溫暖木質工程師書房與雪夜窗景 · <code>z-mid</code> 機械鍵盤與熱可可杯 · <code>z-near</code> 右側深色窗框與松果</td>
+              </tr>
+              <tr>
+                <td><strong>場景 3 · 作品畫廊</strong></td>
+                <td><code>z-scene</code> 挑高落地窗巨型聖誕樹與壁爐暖光 · <code>z-mid</code> 樹下紅綠金緞帶禮物堆 · <code>z-near</code> 左下角前景禮物盒特寫</td>
+              </tr>
+              <tr>
+                <td><strong>場景 4 · 流程頁尾</strong></td>
+                <td><code>z-scene</code> 星空算圖工坊與黎明前港灣全景 · <code>z-mid</code> 露台欄杆與發光畫框 · <code>z-near</code> 兩側冷杉枝葉前景</td>
+              </tr>
+              <tr>
+                <td><strong>手機 3:4 最佳化</strong></td>
+                <td>預合成 4 張 <code>960×1280</code> 直式單層 WebP（其餘 8 張以 <code>16×16</code> 全透明佔位），行動版停用 <code>backdrop-filter</code>，搭配 <code>&lt;picture&gt;</code>、<code>100lvh</code> 與反向 Z 軸單層淡出消除手機閃爍（桌機保留 4K 三層與 <code>z-index: 0</code> 預熱）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <div class="prompt-toolbar">
+            <strong>提示詞 1（建置初版）：從空資料夾打造 4K 多平面 2.5D 滾動視差官網</strong>
+            <button class="btn" id="copy-adv1-btn" type="button">複製提示詞 1</button>
+          </div>
+          <pre id="teach-prompt-adv1">請使用已安裝的 demolab「nano-banana-parallax」技能，在目前的空資料夾中，從零建立一個自給自足的靜態 4K（3840x2160）多平面 2.5D 滾動視差活動官網（純 HTML / CSS / JS，可直接部署到 GitHub Pages）。
+
+【一、活動主題與頁面內容（標註【可替換】者可改成你的主題）】
+- 活動名稱【可替換】：SantaCode 2026（JS/TS 程式碼聖誕賀卡交換）
+- 主辦與日期【可替換】：GDG Kaohsiung · 2026/12/25 19:00
+- 視覺風格錨點【可替換】：深冬松林暗綠（#071612）搭配高雄港信號朱紅（#c93328）與暖金燈光（#eab949），電影感夜景攝影光影，文字採用 Noto Sans TC 與 JetBrains Mono。
+- 頁面 4 個區塊與對應 4 組 3 平面視差場景（z-scene 遠景 / z-mid 中景 / z-near 近景）【可替換】：
+  1. Hero 首屏主視覺：活動標題、一句話簡介、主要 CTA 按鈕與時程。
+     - z-scene：冬夜高雄港灣與清澈星空（上方留出平靜低干擾夜空區放置標題）
+     - z-mid：覆雪碼頭與暖光禮物剪影（緊貼底部邊緣）
+     - z-near：頂部與左右外緣垂落之冷杉松枝與暖色聖誕燈串（捲動時以 2.5x 速度向外退開）
+  2. 參加步驟區（右欄不對稱排版，左側留風景視窗）：4 個精簡參加步驟與 1 段可複製範例程式碼。
+     - z-scene：溫暖木質工程師書房與雪夜窗景（景觀主體偏左）
+     - z-mid：復古機械鍵盤與冒熱氣的可可馬克杯（貼靠左下邊緣）
+     - z-near：右側深色木質窗框與松果前景
+  3. 作品展示與互動區（左欄排版，右側留風景視窗）：互動預覽區或精選卡片畫廊，點擊可開原生 &lt;dialog&gt; 燈箱檢視。
+     - z-scene：挑高落地窗旁的巨型聖誕樹與壁爐暖光（聖誕樹偏右）
+     - z-mid：樹下紅綠金緞帶禮物堆（貼靠底部）
+     - z-near：左下角近景大型禮物盒與緞帶特寫
+  4. 現場流程與頁尾區（中上天空帶排版，下方保留港灣欄杆景深）：5 階段流程卡片與活動連結頁尾。
+     - z-scene：黎明前的星空算圖工坊與港灣全景
+     - z-mid：露台欄杆與發光畫框（貼靠底部）
+     - z-near：左右兩側冷杉枝葉前景
+
+【二、4K 圖層產製與後製規格（優先使用 Agy 內建生圖）】
+1. 請先檢查並安裝 nano-banana-parallax 技能目錄下 scripts/ 的依賴（sharp 與 Playwright Chromium）。
+2. 優先使用 Agy 內建生圖工具依序產出上述 4 組共 12 張圖層（每組先產出 z-scene 並確認構圖與文字留白區無遮擋後，再參照 z-scene 產出對應透視與光影一致的 z-mid 與 z-near；z-mid 與 z-near 需為透明背景前景）。
+3. 呼叫技能附帶的 layer_pipeline.mjs 進行本機轉檔與清理：
+   - z-scene 使用 export-base 轉為 assets/layers/s{1..4}-scene-3840.webp
+   - z-mid 與 z-near 使用 clean-rgba --bleed 8,22,17（對應預設深松綠 #071612；若上方已更換底色主題，請改用對應主背景 RGB）去暗邊並輸出為 assets/layers/s{1..4}-{mid,near}-3840.webp，再執行 inspect-alpha 確認無殘留邊框與有效透明通道。
+4. 若途中遇到 Agy 內建生圖配額上限或前景無法產出原生透明通道，請先停下來詢問我是否改提供 GEMINI_API_KEY，並以 layer_pipeline.mjs generate --background transparent 接續補齊剩餘圖層。
+
+【三、前端視差架構與自動化驗收】
+1. 使用 position: fixed 全螢幕視差舞台（.parallax-stage）搭配共用 16:9 略放大（108%）容器，以 requestAnimationFrame 依捲動進度 p（0..1）驅動 z-scene / z-mid / z-near 不同速度位移與單向 clip-path 轉場，同時活躍 4K 圖層維持 &lt;= 6 張。
+2. 支援桌機微幅指標視差（僅 pointer: fine）與 prefers-reduced-motion: reduce 自動關閉位移。
+3. 內建 ?p=&lt;0..1&gt;、?screenshot=1、?reducedMotion=1 測試鉤子，啟動本機伺服器後執行 qa_capture.mjs 驗證 1440x900、1366x768、390x844 畫面與 WCAG 2.1 文字對比度（一般文字 &gt;= 4.5:1、大標題 &gt;= 3.0:1），全部通過後再整理成果回報我。</pre>
+          <div class="copy-msg" id="copy-adv1-status" aria-live="polite"></div>
+        </div>
+
+        <div class="info-box">
+          <div class="prompt-toolbar">
+            <strong>提示詞 2（進階調校）：霧面玻璃透光層次 ＋ 手機 3:4 直式裁切與防閃爍工程</strong>
+            <button class="btn" id="copy-adv2-btn" type="button">複製提示詞 2</button>
+          </div>
+          <pre id="teach-prompt-adv2">請延續目前的 4K 2.5D 滾動視差官網，進行以下四項進階視覺與行動裝置防閃爍調校（參考 SantaCode 2026 實戰架構）：
+
+1. 分層半透明霧面玻璃、高解析度首屏置中與行動版減負：
+   - 桌機版（&gt; 768px 且非純觸控）將各內容卡片改為分層半透明霧面玻璃質感（約 rgba(7, 20, 17, 0.56) 搭配 backdrop-filter: blur(10px) saturate(1.14) 與 box-shadow），.top-nav 的 transition-property 僅過渡 background-color, border-color（不對 backdrop-filter 做過渡動畫），兼顧背景透光層次與 WCAG 2.1 對比度。
+   - 行動與窄螢幕（@media (max-width: 768px), (hover: none) and (pointer: coarse)）停用 backdrop-filter 與卡片 box-shadow，改用較高不透明度的半透明深色底（卡片約 rgba(7, 22, 18, 0.80)、導覽列 0.86–0.94、頁尾 0.92），避免行動版瀏覽器在捲動時對固定視差背景逐幀重算模糊造成圖塊記憶體溢位與玻璃框殘影；若首屏資訊列（如 .hero-meta-line）於 &lt;= 640px 有圓角膠囊底色，請將該背景樣式限定在 max-width: 640px 內，避免 641–768px 窄桌面或平板出現無內距方塊。
+   - 首屏（.hero-cover）採 min-height: 100svh（附 100vh 回退）垂直置中並預留上下安全留白，各章節內距與標題字級統一使用 svh 取代 dvh（避免行動網址列伸縮引起連續重排）；主標題後方使用柔邊 radial-gradient(::before) 漸層襯底，不可出現矩形硬邊；手機版（&lt;= 640px）於每個章節上方保留約 28–30svh 風景視窗。
+
+2. 由 4K 原始圖層預合成 4 張 3:4 手機直式單層 WebP（960x1280）與 &lt;picture&gt; 分流：
+   - 撰寫腳本使用 sharp（或 Pillow），依每個場景的主視覺焦點從既有的 4K 圖層水平裁切 3:4 區域，將該場景的 z-scene ＋ z-mid ＋（位於畫面內的）z-near ＋ 背景暗化漸層（.parallax-scrim）預先合成為單張 960x1280 不透明 WebP，輸出 4 張 assets/layers/s{1..4}-scene-portrait.webp；其餘 8 張 assets/layers/s{1..4}-{mid,near}-portrait.webp 統一輸出 16x16 全透明 WebP 佔位，桌機 12 張 3840x2160 圖層完全不動。
+   - 在 HTML 改用 &lt;picture&gt; ＋ &lt;source media="(max-width: 768px) and (max-aspect-ratio: 3/4)"&gt; 自動分流並標註對應 width / height（主層 960x1280、佔位層 16x16）。
+   - 在 @media (max-width: 768px) and (max-aspect-ratio: 3/4) 中將 .layer-mid、.layer-near 與 .parallax-scrim 設為 display: none，.parallax-viewport 改為 100% x 100%（不要放大成 108% overscan 容器，避免撐大行動端 Chrome TileManager 螢幕空間圖塊緩衝區），單層主圖改用 object-fit: cover; object-position: center center; 搭配固定 scale(1.04) 僅做微幅垂直視差位移。
+
+3. 桌機與手機分流狀態機：徹底消除網址列跳動、TileManager 記憶體超限與滑動閃爍：
+   - 將 .parallax-stage 高度鎖定為 100lvh（附 100vh 回退），桌機加上 isolation: isolate; transform: translate3d(0, 0, 0); contain: layout paint style;（直式手機重設為 transform: none; contain: none; background: transparent;）；透過 ResizeObserver（高度差門檻 &gt; 16px）監聽 document.body 變化自動重算轉場區間；若頁面含互動 &lt;canvas&gt;，在 window.innerWidth &lt;= 768 時將 dpr 上限鎖為 1 節省 GPU 貼圖記憶體。
+   - 直式手機（(max-width: 768px) and (max-aspect-ratio: 3/4)）：不使用多層 clip-path 擦拭或父容器 opacity（會建立離屏 RenderSurface 並觸發 TileManager 記憶體超限），亦不用 CSS ScrollTimeline 動畫驅動全螢幕固定 &lt;img&gt;（易在 Android Skia 造成 GPU 停頓）；改採「反向 Z 軸疊層（Reversed-Z：s1..s4 的 z-index 依序為 4, 3, 2, 1）＋ 直接在單層 &lt;img&gt; 調整 opacity 做 smoothstep 交叉淡出」，關閉 will-change: transform（維持 auto）並快取前一次 transform 字串減少重複 DOM 寫入。首屏 s1 先完成 img.decode()（附 2500ms 逾時保護）再隱藏載入遮罩，隨後並行預解碼其餘 3 張直式場景圖。
+   - 桌機（&gt; 768px 且非純觸控）與跨視埠還原：保留完整 4K 三層圖層、單向 clip-path 擦拭轉場與「背後 z-index: 0 預熱 ＋ 轉場後段墊底（backing）」狀態機（同時活躍 &lt;= 2 組場景、&lt;= 6 張 4K 圖層，首屏載入後依序 img.decode() 預解碼）；橫向純觸控裝置（(hover: none) and (pointer: coarse)）採最多 2 組活躍場景平滑 opacity 交叉淡入淡出。視窗由直式窄螢幕拉回桌機寬度時，須清除 sceneImg.style.opacity 並還原 will-change 與三層 4K 視差。
+
+4. 多視埠回歸驗證與交付清理：
+   - 以 Playwright（或桌面瀏覽器）實測 1440x900、1366x768、390x844、?reducedMotion=1，以及窄視窗（700x900、660x900）縮放後拉回 1440x900，確認無水平捲軸溢出、無 console 錯誤、桌機 4K 三層與毛玻璃完整保留、文字對比度全數達標。
+   - 若環境備有 Android 模擬器或手機實機，另做快速連續滑動檢核，確認無黑畫面、無毛玻璃殘影、無文字撕裂且無 TileManager 記憶體警告。
+   - 驗證通過後清除暫存的 work/ 與 QA 截圖資料夾，保留乾淨的靜態網站成品並回報修改摘要。</pre>
+          <div class="copy-msg" id="copy-adv2-status" aria-live="polite"></div>
+        </div>
+
+        <details class="fold-box">
+          <summary>備援方案（展開查看）：未訂閱 AI Pro 或 Agy 內建生圖配額用完時，改走付費 GEMINI_API_KEY 補齊圖層</summary>
+          <p style="margin-top: 0.7rem; color: var(--text-muted); font-size: 0.9rem;">
+            <strong>SantaCode 2026 實戰紀錄：</strong>本官網 12 張 4K 圖層實際製作時，前 <strong>9/12 張</strong>直接由 Agy 內建生圖完成；觸及內建配額上限後，其餘 <strong>3/12 張</strong>透明前景圖層改以付費 <code>GEMINI_API_KEY</code> 呼叫 <code>layer_pipeline.mjs generate --background transparent</code> 搭配 <code>clean-rgba --bleed 8,22,17</code> 補齊。注意此通道為 Google AI Studio 獨立付費計費（非現場 $5 GCP 抵免額），金鑰僅可放於環境變數或專案外 <code>.env</code>，切勿提交進 Git。
+          </p>
+          <pre># 1. 在終端機暫時匯出付費金鑰（或改用 node --env-file=.env）
+# macOS / Linux：
+export GEMINI_API_KEY="你的付費_API_Key"
+# Windows（PowerShell）：$env:GEMINI_API_KEY="你的付費_API_Key"（下方路徑改用 $HOME\.gemini\... 與 ` 換行）
+
+# 2. 補齊原生透明背景（RGBA）前景圖層
+node ~/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts/layer_pipeline.mjs generate \
+  --background transparent \
+  --ref work/s3_scene_raw.png \
+  --prompt "&lt;描述你的前景物件與構圖位置&gt;" \
+  --out work/s3_near_raw.png
+
+# 3. 去暗邊與轉成 3840x2160 WebP，再檢查 Alpha 通道
+node ~/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts/layer_pipeline.mjs clean-rgba \
+  --src work/s3_near_raw.png \
+  --bleed 8,22,17 \
+  --out assets/layers/s3-near-3840.webp
+node ~/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts/layer_pipeline.mjs inspect-alpha \
+  --src assets/layers/s3-near-3840.webp</pre>
+          <p style="margin-top: 0.7rem; color: var(--text-muted); font-size: 0.9rem;">
+            <strong>給 <code>agy</code> 的接續追問：</strong>「我已在環境變數設定好 <code>GEMINI_API_KEY</code>，請改用 <code>layer_pipeline.mjs generate --background transparent</code>（遠景底座用 <code>--background opaque</code>）搭配 <code>clean-rgba --bleed 8,22,17</code> 補齊尚未完成的圖層，並接續完成組裝與 Playwright 對比度驗證。」
+          </p>
+        </details>
+      </section>
+
       <div class="slide-nav" aria-label="簡報切換控制">
         <button id="prev-slide-btn" class="btn" type="button">← 上一步</button>
-        <span class="slide-status" id="slide-status">步驟 0 / 8</span>
+        <span class="slide-status" id="slide-status">步驟 1 / 11</span>
         <button id="next-slide-btn" class="btn btn-primary" type="button">下一步 →</button>
       </div>
     </main>
@@ -1081,12 +1293,56 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         let currentSlide = 0;
 
         const body = document.body;
+        const presenterBar = document.querySelector('.presenter-bar');
         const toggleModeBtn = document.getElementById('toggle-mode-btn');
         const toggleFontBtn = document.getElementById('toggle-font-btn');
         const prevBtn = document.getElementById('prev-slide-btn');
         const nextBtn = document.getElementById('next-slide-btn');
         const slideStatus = document.getElementById('slide-status');
         const jumpPills = Array.from(document.querySelectorAll('.jump-pill'));
+        let onPresenterOffsetUpdated = null;
+
+        function syncPresenterScrollOffset() {
+          if (!presenterBar) return;
+          const pos = window.getComputedStyle(presenterBar).position;
+          if (pos === 'sticky' || pos === 'fixed') {
+            const h = presenterBar.getBoundingClientRect().height;
+            if (h > 0) {
+              document.documentElement.style.setProperty('--presenter-scroll-offset', `${Math.ceil(h) + 12}px`);
+            }
+          } else {
+            document.documentElement.style.setProperty('--presenter-scroll-offset', '16px');
+          }
+        }
+
+        syncPresenterScrollOffset();
+        const handlePresenterResize = () => {
+          syncPresenterScrollOffset();
+          if (typeof onPresenterOffsetUpdated === 'function') {
+            onPresenterOffsetUpdated();
+          }
+        };
+        if (presenterBar && 'ResizeObserver' in window) {
+          new ResizeObserver(handlePresenterResize).observe(presenterBar);
+        }
+        window.addEventListener('resize', handlePresenterResize, { passive: true });
+
+        // Sync initial currentSlide with URL hash if deep-linked to a step card
+        if (window.location.hash && window.location.hash.length > 1) {
+          let initialId = window.location.hash.slice(1);
+          try {
+            initialId = decodeURIComponent(initialId);
+          } catch {
+            // Keep raw fragment if percent-decoding fails
+          }
+          const initialIdx = stepCards.findIndex((card) => card.id === initialId);
+          if (initialIdx >= 0) {
+            currentSlide = initialIdx;
+            jumpPills.forEach((pill, i) => {
+              pill.classList.toggle('current', i === currentSlide);
+            });
+          }
+        }
 
         function setSlide(idx) {
           currentSlide = Math.max(0, Math.min(TOTAL_STEPS - 1, idx));
@@ -1125,12 +1381,14 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
             body.classList.toggle('large-text', nextLarge);
             toggleFontBtn.classList.toggle('active', nextLarge);
             toggleFontBtn.textContent = nextLarge ? '恢復一般字級' : '投影大字模式';
+            syncPresenterScrollOffset();
           });
         }
 
         jumpPills.forEach((pill) => {
           pill.addEventListener('click', (e) => {
             const idx = Number(pill.dataset.jump || 0);
+            currentSlide = Math.max(0, Math.min(TOTAL_STEPS - 1, idx));
             if (slideMode) {
               e.preventDefault();
               setSlide(idx);
@@ -1267,9 +1525,18 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
           }
           const ta = document.createElement('textarea');
           ta.value = text;
+          ta.setAttribute('readonly', '');
           ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
           ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
           document.body.appendChild(ta);
+          try {
+            ta.focus({ preventScroll: true });
+          } catch {
+            ta.focus();
+          }
           ta.select();
           let ok = false;
           try {
@@ -1282,19 +1549,21 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
         }
 
         [
-          ['copy-gcloud-btn', 'teach-prompt-gcloud', 'copy-gcloud-status'],
-          ['copy-a-btn', 'teach-prompt-a', 'copy-a-status'],
-          ['copy-b-btn', 'teach-prompt-b', 'copy-b-status'],
-          ['copy-c1-btn', 'teach-prompt-c1', 'copy-c1-status'],
-          ['copy-c2-btn', 'teach-prompt-c2', 'copy-c2-status'],
-        ].forEach(([btnId, preId, statusId]) => {
+          ['copy-gcloud-btn', 'teach-prompt-gcloud', 'copy-gcloud-status', '已複製到剪貼簿，請貼給 AI 開發助理協助建置 GCP 專案'],
+          ['copy-a-btn', 'teach-prompt-a', 'copy-a-status', '已複製到剪貼簿，免上傳圖片直接貼進 Gemini Platform Studio 即可文轉圖'],
+          ['copy-b-btn', 'teach-prompt-b', 'copy-b-status', '已複製到剪貼簿，免上傳圖片直接貼進 Gemini Platform Studio 即可文轉圖'],
+          ['copy-c1-btn', 'teach-prompt-c1', 'copy-c1-status', '已複製到剪貼簿，請在同一對話串送出追問'],
+          ['copy-c2-btn', 'teach-prompt-c2', 'copy-c2-status', '已複製到剪貼簿，請在同一對話串送出貼圖指令'],
+          ['copy-adv1-btn', 'teach-prompt-adv1', 'copy-adv1-status', '已複製提示詞 1，請貼進 Antigravity CLI（agy）執行'],
+          ['copy-adv2-btn', 'teach-prompt-adv2', 'copy-adv2-status', '已複製提示詞 2，請在同一個 agy 對話串接續執行'],
+        ].forEach(([btnId, preId, statusId, okMsg]) => {
           const btn = document.getElementById(btnId);
           const pre = document.getElementById(preId);
           const status = document.getElementById(statusId);
           if (!btn || !pre || !status) return;
           btn.addEventListener('click', async () => {
             const ok = await copyTextSafe(pre.textContent || '');
-            status.textContent = ok ? '已複製到剪貼簿，免上傳圖片直接貼進 Gemini Platform Studio 即可文轉圖' : '無法自動複製，請手動選取上方文字複製';
+            status.textContent = ok ? okMsg : '無法自動複製，請手動選取上方文字複製';
           });
         });
 
@@ -1334,6 +1603,165 @@ gcloud services enable aiplatform.googleapis.com --project=santacode-2026-4821 -
             if (e.target === zoomDialog) zoomDialog.close();
           });
         }
+
+        // Re-align initial hash anchor after dynamic prompt text & screenshot images settle
+        (function initInitialHashAlignment() {
+          try {
+            const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+            if (navEntries && navEntries.length > 0 && navEntries[0].type === 'back_forward') {
+              return;
+            }
+          } catch {
+            // Ignore Performance API errors
+          }
+
+          const rawHash = window.location.hash;
+          if (!rawHash || rawHash.length <= 1) return;
+          let targetId = rawHash.slice(1);
+          try {
+            targetId = decodeURIComponent(targetId);
+          } catch {
+            // Keep raw fragment if percent-decoding fails
+          }
+          const getTarget = () => (targetId ? document.getElementById(targetId) : null);
+          if (!getTarget()) return;
+
+          let active = true;
+          let lastAlignedScrollY = null;
+          let suppressScrollCancelCount = 0;
+          let postLoadFontsTimer = null;
+
+          const align = () => {
+            if (!active || slideMode) return;
+            const el = getTarget();
+            if (!el) {
+              cancel();
+              return;
+            }
+            syncPresenterScrollOffset();
+            const root = document.documentElement;
+            const prev = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            suppressScrollCancelCount += 1;
+            try {
+              el.scrollIntoView({ behavior: 'instant', block: 'start' });
+            } catch {
+              el.scrollIntoView({ block: 'start' });
+            } finally {
+              root.style.scrollBehavior = prev;
+              lastAlignedScrollY = window.scrollY;
+              window.requestAnimationFrame(() => {
+                window.requestAnimationFrame(() => {
+                  suppressScrollCancelCount = Math.max(0, suppressScrollCancelCount - 1);
+                });
+              });
+            }
+          };
+
+          const cancel = () => {
+            active = false;
+            onPresenterOffsetUpdated = null;
+            window.removeEventListener('wheel', cancel);
+            window.removeEventListener('touchstart', cancel);
+            window.removeEventListener('pointerdown', cancel);
+            window.removeEventListener('keydown', onKeyDown);
+            window.removeEventListener('hashchange', cancel);
+            window.removeEventListener('scroll', onUnexpectedScroll);
+            if (document.fonts && typeof document.fonts.removeEventListener === 'function') {
+              document.fonts.removeEventListener('loadingdone', onFontsLoadingDone);
+            }
+            if (postLoadFontsTimer !== null) {
+              window.clearTimeout(postLoadFontsTimer);
+              postLoadFontsTimer = null;
+            }
+          };
+          const onKeyDown = (e) => {
+            if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' ', 'Spacebar'].includes(e.key)) {
+              cancel();
+            }
+          };
+          const onUnexpectedScroll = () => {
+            if (!active || slideMode || suppressScrollCancelCount > 0 || lastAlignedScrollY === null) return;
+            const currentY = window.scrollY;
+            if (Math.abs(currentY - lastAlignedScrollY) <= 24) return;
+            const el = getTarget();
+            if (!el) {
+              cancel();
+              return;
+            }
+            const smt = parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+            const targetTop = el.getBoundingClientRect().top;
+            const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const isClampedAtBottom = currentY >= maxScrollY - 2;
+            const stillAtAnchor = Math.abs(targetTop - smt) <= 24 || isClampedAtBottom;
+            if (!stillAtAnchor) {
+              cancel();
+            } else {
+              lastAlignedScrollY = currentY;
+            }
+          };
+          const onFontsLoadingDone = () => {
+            if (!active || slideMode) return;
+            window.requestAnimationFrame(align);
+          };
+
+          onPresenterOffsetUpdated = () => {
+            if (active && !slideMode) align();
+          };
+
+          window.addEventListener('wheel', cancel, { passive: true });
+          window.addEventListener('touchstart', cancel, { passive: true });
+          window.addEventListener('pointerdown', cancel, { passive: true });
+          window.addEventListener('keydown', onKeyDown);
+          window.addEventListener('hashchange', cancel);
+          window.addEventListener('scroll', onUnexpectedScroll, { passive: true });
+          if (document.fonts && typeof document.fonts.addEventListener === 'function') {
+            document.fonts.addEventListener('loadingdone', onFontsLoadingDone);
+          }
+
+          align();
+          window.requestAnimationFrame(align);
+
+          const fontsPromise =
+            document.fonts && document.fonts.ready
+              ? document.fonts.ready.then(() => {
+                  align();
+                })
+              : Promise.resolve();
+
+          const loadPromise =
+            document.readyState === 'complete'
+              ? Promise.resolve()
+              : new Promise((resolve) => {
+                  window.addEventListener(
+                    'load',
+                    () => {
+                      window.requestAnimationFrame(() => {
+                        align();
+                        resolve();
+                      });
+                    },
+                    { once: true }
+                  );
+                });
+
+          Promise.allSettled([loadPromise, fontsPromise]).then(() => {
+            if (!active) return;
+            const finish = () => {
+              if (!active) return;
+              window.requestAnimationFrame(() => {
+                align();
+                cancel();
+              });
+            };
+            if (document.fonts && document.fonts.status === 'loading' && document.fonts.ready) {
+              postLoadFontsTimer = window.setTimeout(finish, 1500);
+              document.fonts.ready.then(finish).catch(finish);
+            } else {
+              finish();
+            }
+          });
+        })();
       })();
     </script>
   </body>
