@@ -1,5 +1,5 @@
 // SantaCode 2026 - YuanLiou
-// A gachapon machine that dispenses a Christmas capsule for the recipient.
+// A gachapon machine that dispenses a Christmas capsule for the recipient. Ho ho ho!
 const to = (globalThis.Deno?.args?.[0] ?? globalThis.process?.argv?.[2]) || "friend";
 
 // Deterministic pseudo-random from recipient id, so each person gets their own capsule.
