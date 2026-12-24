@@ -1428,7 +1428,7 @@ function initParallaxStage() {
 
     if (isReducedMotion) {
       if (portraitMobile) {
-        setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.04, true, false);
+        setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.06, true, false);
         return;
       }
       setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.03, true, true);
@@ -1438,7 +1438,9 @@ function initParallaxStage() {
     }
 
     if (portraitMobile) {
-      setLayerTransform(s, 'scene', s.sceneImg, 0, (0.5 - local) * 2.8, 1.04, true, false);
+      const gx = -ptrX * 1.8;
+      const gy = (0.5 - local) * 2.8 - ptrY * 0.8;
+      setLayerTransform(s, 'scene', s.sceneImg, gx, gy, 1.06, true, false);
       return;
     }
 
@@ -1567,7 +1569,7 @@ function initParallaxStage() {
         if (s.sceneImg && s.sceneImg.style.opacity !== '') s.sceneImg.style.opacity = '';
         if (!visible) {
           applySceneStyle(s, 'hidden', String(s.id), 'none', '1');
-          setLayerTransform(s, 'scene', s.sceneImg, 0, 0, portraitMobile ? 1.04 : 1.03, false, !portraitMobile);
+          setLayerTransform(s, 'scene', s.sceneImg, 0, 0, portraitMobile ? 1.06 : 1.03, false, !portraitMobile);
           if (!portraitMobile) {
             setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false, true);
             setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false, true);
@@ -1609,14 +1611,14 @@ function initParallaxStage() {
           }
           if (isScreenshot && !contrib) {
             applySceneStyle(s, 'hidden', zIdx, 'none', '1');
-            setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.04, false, false);
+            setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.06, false, false);
             continue;
           }
           applySceneStyle(s, 'visible', zIdx, 'none', '1');
           if (contrib) {
-            applySceneMotion(s, p, 0, 0, true);
+            applySceneMotion(s, p, ptrX, ptrY, true);
           } else {
-            setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.04, false, false);
+            setLayerTransform(s, 'scene', s.sceneImg, 0, 0, 1.06, false, false);
           }
         }
         return;
@@ -1658,7 +1660,7 @@ function initParallaxStage() {
         }
         applySceneStyle(s, 'visible', String(s.id), 'none', opStr);
         if (opStr !== '0') {
-          applySceneMotion(s, p, 0, 0, false);
+          applySceneMotion(s, p, ptrX, ptrY, false);
         }
       }
       return;
@@ -1794,7 +1796,8 @@ function initParallaxStage() {
 
     const dx = targetPtrX - curPtrX;
     const dy = targetPtrY - curPtrY;
-    if (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002) {
+    const eps = finePointer ? 0.002 : 0.004;
+    if (Math.abs(dx) > eps || Math.abs(dy) > eps) {
       curPtrX += dx * 0.14;
       curPtrY += dy * 0.14;
       applyParallax(p, curPtrX, curPtrY);
@@ -1862,8 +1865,16 @@ function initParallaxStage() {
     let lastStageHeight = stage.offsetHeight;
     let lastDocHeight = document.documentElement.scrollHeight;
     let docHeightRaf = 0;
+    let gyroPauseUntil = 0;
 
-    window.addEventListener('scroll', scheduleRender, { passive: true });
+    window.addEventListener(
+      'scroll',
+      () => {
+        gyroPauseUntil = performance.now() + 200;
+        scheduleRender();
+      },
+      { passive: true }
+    );
     window.addEventListener(
       'resize',
       () => {
@@ -1934,12 +1945,124 @@ function initParallaxStage() {
         },
         { passive: true }
       );
+    } else if ('DeviceOrientationEvent' in window) {
+      const ua = (navigator && navigator.userAgent) || '';
+      const isAppleMobile =
+        /iPhone|iPad|iPod/i.test(ua) ||
+        (/Macintosh/i.test(ua) &&
+          (navigator.maxTouchPoints || 0) > 1 &&
+          !/Chrome|Chromium|Android/i.test(ua));
+      if (!isAppleMobile) {
+      let gyroBaseX = null;
+      let gyroBaseY = null;
+      let gyroPrevX = null;
+      let gyroPrevY = null;
+      let lastGyroTs = 0;
+      const MAX_TILT_DEG = 18;
+      const DEADBAND_DEG = 0.5;
+      const MIN_TARGET_DELTA = 0.03;
+
+      const resetGyroBaseline = (clearTarget = false) => {
+        gyroBaseX = null;
+        gyroBaseY = null;
+        gyroPrevX = null;
+        gyroPrevY = null;
+        if (clearTarget) {
+          targetPtrX = 0;
+          targetPtrY = 0;
+          scheduleRender();
+        }
+      };
+
+      const getScreenAngle = () => {
+        if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+          return window.screen.orientation.angle;
+        }
+        return typeof window.orientation === 'number' ? window.orientation : 0;
+      };
+
+      window.addEventListener(
+        'deviceorientation',
+        (e) => {
+          if (isReducedMotion || document.hidden) return;
+          if (!isPortraitMobile() && !isCoarsePointer()) return;
+          const now = performance.now();
+          if (now < gyroPauseUntil || now - lastGyroTs < 33) return;
+          if (!Number.isFinite(e.beta) || !Number.isFinite(e.gamma)) return;
+          lastGyroTs = now;
+
+          const angle = ((getScreenAngle() % 360) + 360) % 360;
+          let rawX = e.gamma;
+          let rawY = e.beta;
+          if (angle === 90) {
+            rawX = e.beta;
+            rawY = -e.gamma;
+          } else if (angle === 270) {
+            rawX = -e.beta;
+            rawY = e.gamma;
+          } else if (angle === 180) {
+            rawX = -e.gamma;
+            rawY = -e.beta;
+          }
+
+          if (gyroBaseX === null || gyroBaseY === null) {
+            gyroBaseX = rawX;
+            gyroBaseY = rawY;
+            gyroPrevX = rawX;
+            gyroPrevY = rawY;
+            return;
+          }
+
+          // Guard against gimbal flip / sudden sensor discontinuity (> 45 deg in one sample)
+          if (Math.abs(rawX - gyroPrevX) > 45 || Math.abs(rawY - gyroPrevY) > 45) {
+            gyroBaseX = rawX;
+            gyroBaseY = rawY;
+            gyroPrevX = rawX;
+            gyroPrevY = rawY;
+            return;
+          }
+          gyroPrevX = rawX;
+          gyroPrevY = rawY;
+
+          // Slowly adapt baseline to current comfortable holding posture
+          gyroBaseX += (rawX - gyroBaseX) * 0.008;
+          gyroBaseY += (rawY - gyroBaseY) * 0.008;
+
+          const dxDeg = rawX - gyroBaseX;
+          const dyDeg = rawY - gyroBaseY;
+          const adjX = Math.abs(dxDeg) < DEADBAND_DEG ? 0 : dxDeg;
+          const adjY = Math.abs(dyDeg) < DEADBAND_DEG ? 0 : dyDeg;
+          const nx = Math.max(-1, Math.min(1, adjX / MAX_TILT_DEG));
+          const ny = Math.max(-1, Math.min(1, adjY / MAX_TILT_DEG));
+
+          if (Math.abs(nx - targetPtrX) > MIN_TARGET_DELTA || Math.abs(ny - targetPtrY) > MIN_TARGET_DELTA) {
+            targetPtrX = nx;
+            targetPtrY = ny;
+            scheduleRender();
+          }
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) resetGyroBaseline(false);
+      });
+      window.addEventListener('orientationchange', () => {
+        resetGyroBaseline(true);
+      });
+      }
     }
   }
 
   if (mqlReduce && typeof mqlReduce.addEventListener === 'function') {
     mqlReduce.addEventListener('change', (e) => {
       isReducedMotion = params.get('reducedMotion') === '1' || e.matches;
+      if (isReducedMotion) {
+        targetPtrX = 0;
+        targetPtrY = 0;
+        curPtrX = 0;
+        curPtrY = 0;
+      }
       syncReducedClass();
       applyParallax(getScrollProgress(), 0, 0);
     });
