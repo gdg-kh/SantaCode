@@ -1,0 +1,30 @@
+          *         .    .              . *            ( )
+                   *            *                 .   (   )
+                                       .
+                             .
+                              *
+                             /^\
+                           /+^^^o\
+                         /^^o^+^^o^\
+                           /o+^^^\
+                         /^^^o^+^^o\
+                       /^o+^^^o^^+^o^\
+                         /^^^^o^+^^\
+                       /^^o+^^^o^^+^o\
+                     /o^^^^o^+^^o^^^+o^\
+                   /^^^o+^^^o^^+^o^^^^o^^\
+                             |||
+                             |||
+              [_]  [_]   ___        [_]  [_]
+                                        __[_]__
+                                      /  \___/  \
+                                    (o)       (o)  ~ ~ ~
+________________________________________________________________
+  .  *   .    *   .   *    .    *   .   *    .   *   .  *
+
+              Merry Christmas, @gamevoutube-tech!
+        May your code compile on the first try,
+        your battery never run low on the road home,
+        and 2027 bring you more merges than conflicts.
+
+                                      -- from @rhaung
