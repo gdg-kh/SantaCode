@@ -17,9 +17,15 @@ sys.path.insert(0, str(REPO_ROOT / "2026" / "challenge"))
 sys.path.insert(0, str(REPO_ROOT / "2026" / "engine"))
 sys.path.insert(0, str(REPO_ROOT / "2026" / "tools"))
 
-from ascii_renderer import build_official_backup_ascii, render_ascii_card_png  # noqa: E402
+from ascii_renderer import (  # noqa: E402
+    _compute_ui_scale,
+    _wrap_text,
+    build_official_backup_ascii,
+    export_responsive_card_variants,
+    render_ascii_card_png,
+)
 from ascii_spec import CardMeta, parse_ascii_grid  # noqa: E402
-from exchange_2026 import run_exchange  # noqa: E402
+from exchange_2026 import rerender_existing_exchange, run_exchange  # noqa: E402
 from image_to_ascii import build_card_js, image_to_ascii_lines  # noqa: E402
 from runner_2026 import build_docker_deno_cmd, run_card_code  # noqa: E402
 from validator import screen_source_code, validate_code_file, validate_submission_dir  # noqa: E402
@@ -37,8 +43,10 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             out_png = Path(td) / "card.png"
             render_ascii_card_png(bundle.ascii_grid, bundle.meta, "example-santa", "kaohsiung-dev", out_png)
             with Image.open(out_png) as img:
-                # example-santa outputs 78 cols x 28 rows -> (78*12 + 64, 72 + 28*20 + 56) = (1000, 688)
-                self.assertEqual(img.size, (1000, 688))
+                # example-santa outputs 78 cols x 28 rows -> width = 78*12 + 64 = 1000;
+                # height grows dynamically to fit two-tier wrapped footer without truncation.
+                self.assertEqual(img.width, 1000)
+                self.assertGreaterEqual(img.height, 72 + 28 * 20 + 56)
 
     def test_typescript_card_ts_also_executes_cleanly(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -123,12 +131,15 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             large_png = Path(td) / "large.png"
             render_ascii_card_png(large_grid, CardMeta(title="Large Card"), "alice", "bob", large_png)
             with Image.open(large_png) as img:
-                self.assertEqual(img.size, (120 * 12 + 64, 72 + 45 * 20 + 56))
+                # > 1200px wide triggers proportional chrome scaling (Plan D)
+                self.assertGreater(img.width, 120 * 12 + 64)
+                self.assertGreater(img.height, 72 + 45 * 20 + 56)
 
             small_png = Path(td) / "small.png"
             render_ascii_card_png(small_grid, CardMeta(title="Tiny Card"), "alice", "bob", small_png)
             with Image.open(small_png) as img:
-                self.assertEqual(img.size, (640, 288))
+                self.assertEqual(img.width, 640)
+                self.assertGreaterEqual(img.height, 288)
 
     def test_ascii_spec_rejects_tabs_and_non_ascii(self) -> None:
         _, errs = parse_ascii_grid("Hello\tWorld 聖誕樹\n")
@@ -192,7 +203,9 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
             out_png = td_path / "rendered.png"
             render_ascii_card_png(bundle.ascii_grid, bundle.meta, "alice", "bob", out_png)
             with Image.open(out_png) as rendered:
-                self.assertEqual(rendered.size, (100 * 12 + 64, 72 + 40 * 20 + 56))
+                # 100 cols -> base_w = 1264 (> 1200), so Plan D chrome scaling expands margins slightly
+                self.assertGreaterEqual(rendered.width, 100 * 12 + 64)
+                self.assertGreaterEqual(rendered.height, 72 + 40 * 20 + 56)
 
     def test_event_config_deadline_is_2026_12_24_2359_taipei(self) -> None:
         cfg = (REPO_ROOT / "config" / "event.yml").read_text(encoding="utf-8")
@@ -276,7 +289,10 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
                 self.assertIn(c["codeFile"], c["sourceCodeUrl"])
 
             self.assertEqual(by_sender["alice"]["status"], "Success")
-            self.assertEqual((by_sender["alice"]["imageWidth"], by_sender["alice"]["imageHeight"]), (1264, 848))
+            self.assertGreaterEqual(by_sender["alice"]["imageWidth"], 1264)
+            self.assertGreaterEqual(by_sender["alice"]["imageHeight"], 848)
+            self.assertTrue(by_sender["alice"]["thumbImagePath"].endswith("card-thumb.webp"))
+            self.assertLessEqual(by_sender["alice"]["thumbWidth"], 720)
             self.assertIn(f"@{by_sender['alice']['receiver']}", by_sender["alice"]["toMessage"])
             self.assertEqual(by_sender["bob"]["status"], "Success")
             self.assertEqual(by_sender["bob"]["codeFile"], "card.ts")
@@ -391,6 +407,141 @@ class TestSantaCode2026JsTsSandbox(unittest.TestCase):
         plan_text = moved_plan.read_text(encoding="utf-8")
         self.assertNotIn("/Users/", plan_text)
         self.assertIn("~/.gemini/config/plugins/demolab/skills/nano-banana-parallax/scripts", plan_text)
+
+    def test_wrap_text_and_two_tier_footer_avoid_truncation(self) -> None:
+        from PIL import ImageDraw, ImageFont
+
+        draw = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+        font = ImageFont.load_default()
+        long_msg = (
+            "Merry Christmas @willy08wu07! 祝你 2027 build 一次過、PR 秒 merge、"
+            "Your capsule contains a blessing from Mant0u sensei."
+        )
+        lines = _wrap_text(draw, long_msg, font, 160)
+        self.assertGreater(len(lines), 1)
+        joined = "".join(lines)
+        self.assertNotIn("…", joined)
+        for line in lines:
+            self.assertLessEqual(draw.textlength(line, font=font), 160)
+
+        # Narrow card with long greeting must grow taller than same grid with short greeting
+        grid, errs = parse_ascii_grid("  *\n /|\\ \n/__|__\\")
+        self.assertEqual(errs, [])
+        with tempfile.TemporaryDirectory() as td:
+            short_png = Path(td) / "short.png"
+            long_png = Path(td) / "long.png"
+            render_ascii_card_png(grid, CardMeta(title="T", to_message="Hi!"), "a", "b", short_png)
+            render_ascii_card_png(grid, CardMeta(title="T", to_message=long_msg * 1), "a", "b", long_png)
+            with Image.open(short_png) as s_im, Image.open(long_png) as l_im:
+                self.assertEqual(s_im.width, 640)
+                self.assertEqual(l_im.width, 640)
+                self.assertGreater(l_im.height, s_im.height)
+
+    def test_ui_scale_and_responsive_webp_variants(self) -> None:
+        self.assertEqual(_compute_ui_scale(640), 1.0)
+        self.assertEqual(_compute_ui_scale(1200), 1.0)
+        self.assertGreater(_compute_ui_scale(4096), 2.5)
+        self.assertEqual(_compute_ui_scale(9999), 3.0)
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            # Large image -> distinct thumb (720w) and preview (1440w)
+            big_png = td_path / "big.png"
+            Image.new("RGB", (2000, 1000), (12, 24, 36)).save(big_png)
+            out_big = td_path / "out_big"
+            big_v = export_responsive_card_variants(big_png, out_big)
+            self.assertEqual((big_v["thumbWidth"], big_v["thumbHeight"]), (720, 360))
+            self.assertEqual((big_v["previewWidth"], big_v["previewHeight"]), (1440, 720))
+            self.assertEqual(big_v["thumbFile"], "card-thumb.webp")
+            self.assertEqual(big_v["previewFile"], "card-preview.webp")
+            self.assertTrue((out_big / "card-thumb.webp").exists())
+            self.assertTrue((out_big / "card-preview.webp").exists())
+
+            # Small image (<= 720w) -> reuses card-thumb.webp as preview
+            sm_png = td_path / "sm.png"
+            Image.new("RGB", (640, 320), (12, 24, 36)).save(sm_png)
+            out_sm = td_path / "out_sm"
+            sm_v = export_responsive_card_variants(sm_png, out_sm)
+            self.assertEqual((sm_v["thumbWidth"], sm_v["thumbHeight"]), (640, 320))
+            self.assertEqual((sm_v["previewWidth"], sm_v["previewHeight"]), (640, 320))
+            self.assertEqual(sm_v["previewFile"], "card-thumb.webp")
+            self.assertFalse((out_sm / "card-preview.webp").exists())
+
+    def test_rerender_existing_exchange_preserves_pairings_and_metadata(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            gifts = root / "received_gifts"
+            docs_cards = root / "docs_cards"
+            manifest_path = root / "cards.json"
+
+            # Prepare saved stdout and gift markdown
+            r_dir = gifts / "bob"
+            r_dir.mkdir(parents=True)
+            saved_stdout = (
+                "---\n"
+                'title: "Preserved Card"\n'
+                'to_message: "Merry Christmas @bob!"\n'
+                'theme: "midnight"\n'
+                "---\n"
+                "  *\n /|\\\n"
+            )
+            (r_dir / "from_alice_output.txt").write_text(saved_stdout, encoding="utf-8")
+            (r_dir / "gift_from_alice.md").write_text("### 🖼️ ASCII 聖誕賀卡（640×288 PNG）\n", encoding="utf-8")
+
+            original_manifest = {
+                "year": 2026,
+                "eventDate": "2026-12-25",
+                "language": "JavaScript / TypeScript (Deno)",
+                "status": "exchanged",
+                "exchangedAt": "2026-12-25T11:34:31Z",
+                "participantCount": 1,
+                "cards": [
+                    {
+                        "receiver": "bob",
+                        "sender": "alice",
+                        "title": "Preserved Card",
+                        "codeFile": "card.js",
+                        "theme": "midnight",
+                        "toMessage": "Merry Christmas @bob!",
+                        "status": "Success",
+                        "asciiImagePath": "cards/bob/card.png",
+                        "asciiTextPath": "cards/bob/card.txt",
+                        "imageWidth": 640,
+                        "imageHeight": 288,
+                        "repoUrl": "https://example.com/repo/bob",
+                        "sourceCodeUrl": "https://example.com/src/alice",
+                    }
+                ],
+            }
+            manifest_path.write_text(json.dumps(original_manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+            rc = rerender_existing_exchange(gifts, docs_cards, manifest_path)
+            self.assertEqual(rc, 0)
+
+            updated = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(updated["exchangedAt"], original_manifest["exchangedAt"])
+            c_old = original_manifest["cards"][0]
+            c_new = updated["cards"][0]
+            for key in (
+                "receiver",
+                "sender",
+                "title",
+                "codeFile",
+                "theme",
+                "toMessage",
+                "status",
+                "asciiImagePath",
+                "asciiTextPath",
+                "repoUrl",
+                "sourceCodeUrl",
+            ):
+                self.assertEqual(c_new[key], c_old[key])
+            self.assertTrue((docs_cards / "bob" / "card.png").exists())
+            self.assertTrue((docs_cards / "bob" / "card-thumb.webp").exists())
+            self.assertEqual(
+                (r_dir / "from_alice_output.txt").read_text(encoding="utf-8"),
+                saved_stdout,
+            )
 
 
 if __name__ == "__main__":
