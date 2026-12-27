@@ -917,6 +917,11 @@
     transform: translateY(-2px);
   }
 
+  .card-tile picture {
+    display: block;
+    width: 100%;
+  }
+
   .card-tile img {
     width: 100%;
     height: auto;
@@ -2286,7 +2291,7 @@
     }
   }
 
-  @media (max-width: 768px) and (max-aspect-ratio: 3 / 4) {
+  @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
     body.has-parallax-stage .parallax-stage {
       transform: none;
       contain: none;

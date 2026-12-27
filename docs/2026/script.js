@@ -865,13 +865,17 @@ function renderExchangedGallery(cards) {
     item.id = `card-${card.receiver}`;
 
     const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
+    const thumbSrc = card.thumbImagePath ? `./${card.thumbImagePath}` : imgSrc;
     const codeFile = card.codeFile || 'card.js';
     const title = card.title || 'SantaCode 2026 Card';
     const sizeAttrs =
       card.imageWidth && card.imageHeight ? ` width="${Number(card.imageWidth)}" height="${Number(card.imageHeight)}"` : '';
 
     item.innerHTML = `
-      <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}"${sizeAttrs} loading="lazy" />
+      <picture>
+        <source type="image/webp" srcset="${escapeHtml(thumbSrc)}" />
+        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}"${sizeAttrs} loading="lazy" decoding="async" />
+      </picture>
       <span class="card-tile-body">
         <span class="card-tile-title">${escapeHtml(title)}</span>
         <span class="card-tile-meta">To @${escapeHtml(card.receiver)} · From @${escapeHtml(card.sender)} · ${escapeHtml(codeFile)}</span>
@@ -1038,12 +1042,24 @@ function openCardModal(card, triggerEl) {
   modal.removeAttribute('data-closing');
 
   const imgSrc = `./${card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
+  const previewSrc = `./${card.previewImagePath || card.thumbImagePath || card.asciiImagePath || `cards/${card.receiver}/card.png`}`;
   const codeFile = card.codeFile || 'card.js';
   const sizeLabel =
     card.imageWidth && card.imageHeight ? `${card.imageWidth}×${card.imageHeight} PNG` : 'PNG';
   titleEl.textContent = card.title || 'SantaCode 2026 Card';
   metaEl.textContent = `To @${card.receiver} · From @${card.sender} · ${codeFile} · ${sizeLabel}`;
-  imgEl.src = imgSrc;
+  imgEl.decoding = 'async';
+  if (card.previewWidth && card.previewHeight) {
+    imgEl.width = Number(card.previewWidth);
+    imgEl.height = Number(card.previewHeight);
+  } else if (card.imageWidth && card.imageHeight) {
+    imgEl.width = Number(card.imageWidth);
+    imgEl.height = Number(card.imageHeight);
+  } else {
+    imgEl.removeAttribute('width');
+    imgEl.removeAttribute('height');
+  }
+  imgEl.src = previewSrc;
   imgEl.alt = card.title || 'SantaCode 2026 Card';
   msgEl.textContent = card.toMessage || '';
   imgLink.href = imgSrc;
@@ -1080,7 +1096,7 @@ function openCardModal(card, triggerEl) {
 
 async function load2026Data() {
   try {
-    const res = await fetch('./cards.json', { cache: 'no-store' });
+    const res = await fetch('./cards.json');
     if (res.ok) {
       const manifest = await res.json();
       if (manifest.status === 'exchanged' && Array.isArray(manifest.cards) && manifest.cards.length > 0) {
@@ -1312,15 +1328,20 @@ function initParallaxStage() {
   const mqlPortraitMobile = window.matchMedia
     ? window.matchMedia('(max-width: 768px) and (max-aspect-ratio: 3/4)')
     : null;
+  const mqlCompactOrTouch = window.matchMedia
+    ? window.matchMedia('(max-width: 1024px), (hover: none) and (pointer: coarse)')
+    : null;
   const mqlCoarsePointer = window.matchMedia
     ? window.matchMedia('(hover: none) and (pointer: coarse)')
     : null;
   const isPortraitMobile = () => (mqlPortraitMobile ? mqlPortraitMobile.matches : false);
+  const isCompactOrTouch = () => (mqlCompactOrTouch ? mqlCompactOrTouch.matches : false);
   const isCoarsePointer = () => (mqlCoarsePointer ? mqlCoarsePointer.matches : false);
+  const isSingleLayerMode = () => isPortraitMobile() || isCompactOrTouch();
 
-  const getActiveSceneImgs = (s, portraitMobile) => {
+  const getActiveSceneImgs = (s, singleLayer) => {
     if (!s) return [];
-    const list = portraitMobile ? [s.sceneImg] : [s.sceneImg, s.midImg, s.nearImg];
+    const list = singleLayer ? [s.sceneImg] : [s.sceneImg, s.midImg, s.nearImg];
     return list.filter(Boolean);
   };
 
@@ -1548,9 +1569,8 @@ function initParallaxStage() {
 
   function applyParallax(pRaw, ptrX, ptrY) {
     const p = clamp01(pRaw);
-    const portraitMobile = isPortraitMobile();
-    const coarse = isCoarsePointer();
-    const useFadeMode = portraitMobile || coarse;
+    const singleLayer = isSingleLayerMode();
+    const useFadeMode = singleLayer || isCoarsePointer();
     const [t1, t2, t3] = transitions;
     const mid1 = (t1.start + t1.end) / 2;
     const mid2 = (t2.start + t2.end) / 2;
@@ -1569,15 +1589,15 @@ function initParallaxStage() {
         if (s.sceneImg && s.sceneImg.style.opacity !== '') s.sceneImg.style.opacity = '';
         if (!visible) {
           applySceneStyle(s, 'hidden', String(s.id), 'none', '1');
-          setLayerTransform(s, 'scene', s.sceneImg, 0, 0, portraitMobile ? 1.06 : 1.03, false, !portraitMobile);
-          if (!portraitMobile) {
+          setLayerTransform(s, 'scene', s.sceneImg, 0, 0, singleLayer ? 1.06 : 1.03, false, !singleLayer);
+          if (!singleLayer) {
             setLayerTransform(s, 'mid', s.midImg, 0, 0, 1.03, false, true);
             setLayerTransform(s, 'near', s.nearImg, 0, 0, 1.03, false, true);
           }
           continue;
         }
         applySceneStyle(s, 'visible', String(s.id), 'none', '1');
-        applySceneMotion(s, p, 0, 0, portraitMobile);
+        applySceneMotion(s, p, 0, 0, singleLayer);
       }
       return;
     }
@@ -1588,7 +1608,7 @@ function initParallaxStage() {
       const a4 = smoothstep((p - t3.start) / Math.max(0.001, t3.end - t3.start));
       const formatOp = (op) => (op <= 0.0005 ? '0' : op >= 0.9995 ? '1' : op.toFixed(3));
 
-      if (portraitMobile) {
+      if (singleLayer) {
         const revOpMap = { 1: 1 - a2, 2: 1 - a3, 3: 1 - a4, 4: 1 };
         const opStrMap = {
           1: formatOp(revOpMap[1]),
@@ -1835,15 +1855,18 @@ function initParallaxStage() {
   let warmDecodeRunId = 0;
   async function warmDecodeScenes() {
     const runId = ++warmDecodeRunId;
-    const portraitMobile = isPortraitMobile();
+    const singleLayer = isSingleLayerMode();
     const decodeImg = async (img) => {
+      if (img && img.loading === 'lazy') {
+        img.loading = 'eager';
+      }
       await waitImgReady(img, 8000);
       if (typeof img.decode === 'function') {
         await img.decode().catch(() => {});
       }
     };
 
-    if (portraitMobile) {
+    if (singleLayer) {
       const imgs = scenes.slice(1).flatMap((s) => getActiveSceneImgs(s, true));
       await Promise.all(imgs.map(decodeImg));
       if (runId !== warmDecodeRunId) return;
@@ -1909,6 +1932,15 @@ function initParallaxStage() {
 
     if (mqlPortraitMobile && typeof mqlPortraitMobile.addEventListener === 'function') {
       mqlPortraitMobile.addEventListener('change', () => {
+        lastDocHeight = document.documentElement.scrollHeight;
+        computeTransitions();
+        warmDecodeScenes();
+        scheduleRender();
+      });
+    }
+
+    if (mqlCompactOrTouch && typeof mqlCompactOrTouch.addEventListener === 'function') {
+      mqlCompactOrTouch.addEventListener('change', () => {
         lastDocHeight = document.documentElement.scrollHeight;
         computeTransitions();
         warmDecodeScenes();
@@ -2073,7 +2105,7 @@ function initParallaxStage() {
 
   if (!isScreenshot) {
     const s1 = scenes[0];
-    const beat0Imgs = getActiveSceneImgs(s1, isPortraitMobile());
+    const beat0Imgs = getActiveSceneImgs(s1, isSingleLayerMode());
     const beat0Ready = Promise.all(
       beat0Imgs.map(async (img) => {
         await waitImgReady(img, 2500);
@@ -2189,10 +2221,13 @@ function initParallaxStage() {
   syncScreenshotPosition();
 
   const visibleLayerImgs = [];
-  const portraitNow = isPortraitMobile();
+  const singleLayerNow = isSingleLayerMode();
   for (const s of scenes) {
     if (s.el.style.visibility !== 'hidden' && parseFloat(s.el.style.opacity || '1') > 0) {
-      getActiveSceneImgs(s, portraitNow).forEach((img) => visibleLayerImgs.push(img));
+      getActiveSceneImgs(s, singleLayerNow).forEach((img) => {
+        if (img.loading === 'lazy') img.loading = 'eager';
+        visibleLayerImgs.push(img);
+      });
     }
   }
 
