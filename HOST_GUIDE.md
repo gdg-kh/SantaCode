@@ -1,7 +1,7 @@
 # 🧑‍🏫 SantaCode 2026 主持人實戰手冊（Host Guide）
 
 > 本手冊專為 **GDG Kaohsiung** 活動主持人與維運團隊設計。
-> 涵蓋：**賽前設定（零 API Key、零 GCP 維運）、12/24 23:59 自動截稿、12/25 19:00 五階段現場流程（交換程式碼 → 上台分享 → 發放 \$5 美元 GCP 抵免額 → Vertex AI Studio × Nano Banana 3 純瀏覽器工作坊 → 活動結束）、故障備案**，以及 **2027+ 年度網站擴充 SOP**。
+> 涵蓋：**賽前設定（零 API Key、零 GCP 維運）、12/24 23:59 自動截稿、12/25 19:00 五階段現場流程（交換程式碼 → 上台分享 → 發放 \$5 美元 GCP 抵免額 → Vertex AI Studio × Nano Banana 3 純瀏覽器工作坊 → 活動結束）、故障備案**，以及 **2027+ 年度網站擴充 SOP**（2026 踩坑整理與防雷清單見 [2026/HANDOVER_2027.md](./2026/HANDOVER_2027.md)）。
 
 ---
 
@@ -96,7 +96,7 @@
 | **驗證綠燈但自動合併失敗（`403 Resource not accessible by integration`）** | 若參與者的 Fork 分支落後於 `master` 的 `.github/workflows/*` 更新，GitHub 安全機制會阻擋內建 `GITHUB_TOKEN` 自動合併。`auto-merge.yml` 會自動在 PR 留言引導：請參與者點擊 **Sync fork → Update branch** 重觸發合併，或由主持人直接手動點 **Squash and merge**；如需自動合併過舊 Fork，亦可於 Repo Secrets 選配具 `workflow` 權限的 `AUTO_MERGE_TOKEN`。 |
 | **某支程式開獎時意外報錯** | 交換腳本不會中斷，會自動套用官方備援彩色聖誕樹並標記 `🛡️ (Backup)`，確保其他所有人正常開獎。 |
 | **GitHub Pages 還沒刷新畫廊** | 先確認開獎 workflow 內的 **`Deploy 2026 Gallery to GitHub Pages`** job 已綠燈完成（且 **Settings → Pages → Source** 已設定為 `GitHub Actions`）；若需手動補部署，可至 Actions → **Deploy GitHub Pages** 點擊 **Run workflow**，等待期間亦可先點開獎 Issue 裡的「💻 原始碼」與「📂 圖檔」連結查看 PNG。 |
-| **需要重跑交換** | 直接重按一次 `Gift Exchange 2026`（會安全覆寫 `2026/received_gifts/` 與 `docs/2026/cards/`，絕不動到 2025 歷史資料），再關閉舊的開獎 Issue 即可。 |
+| **需要重跑交換** | (1) **若不可改變已公告配對**（僅須修補外框或補產 WebP 縮圖），執行 `python3 2026/engine/exchange_2026.py --rerender` 確定性重繪；<br>(2) **僅在確定要重新抽籤洗牌時**，才重按 `Gift Exchange 2026`（會覆寫 `2026/received_gifts/` 與 `docs/2026/cards/`，不動 2025 歷史資料）並關閉舊開獎 Issue。 |
 
 ---
 
@@ -144,18 +144,25 @@
 
 ---
 
-## 6️⃣ 附錄 B：2027 年及未來年度網站擴充 SOP（3 步驟）
+## 6️⃣ 附錄 B：2027 年及未來年度網站擴充 SOP（4 步驟）
+
+> ⚠️ **啟動 2027 改版前必讀**：主持人與協助建置的人工智慧代理必須先完整閱讀 **[2026/HANDOVER_2027.md](./2026/HANDOVER_2027.md)**，避免重演 2026 遇過的手機載圖緩慢、行動視差閃爍、頁尾祝福語截斷、超寬圖外框字過小、跨 Fork 自動合併 `403` 與文件上限漂移等問題。
 
 網站已改為**永久年度資料夾 + 共享導覽架構**（`docs/shared/events.js` ＋ `docs/shared/nav.js`），2027 年續辦時完全不用動到 2025 或 2026 的頁面：
 
 1. **複製年度頁面**：
    ```bash
    cp -r docs/2026 docs/2027
+   rm -rf docs/2027/cards/*
    ```
-   修改 `docs/2027/index.html` 的標題/日期與 `docs/2027/script.js` 的 `YEAR = '2027'`，清空 `docs/2027/cards.json`。
+   修改 `docs/2027/index.html` 的標題/日期與 `docs/2027/script.js` 的 `YEAR = '2027'`（並搜尋替換殘留 `2026` 字串），將 `docs/2027/cards.json` 重設為合法 JSON：`{"year": 2027, "status": "open", "cards": []}`（不可清成 `0 bytes` 空檔）。
+   *(並沿用 `2026/challenge/ascii_renderer.py` 的雙層自動換行頁尾、超寬圖外框等比放大與 WebP 縮圖產出，以及 `2026/tools/build_mobile_assets.py` 的行動背景預合成腳本；開獎後若需修補圖片，一律使用 `--rerender` 避免重洗配對。)*
 2. **在 `docs/shared/events.js` 登記 2027**：
    - 把 `latest` 改成 `'2027'`，把 `'2026'` 的 `status` 改成 `'archived'`，在 `events` 陣列最上方新增 `'2027'`。
    - **所有舊頁面（`/2025/`、`/2026/`）的頂部導覽列會自動同步顯示 2027**（超過 3 屆自動收折為「歷屆 ▾」下拉選單）。
 3. **更新根入口跳轉**：
    - 修改 `docs/index.html` 的 `meta refresh`、`canonical`、OG 標籤與 `window.location.replace('./2027/')`。
-4. **建立 `2027/submissions/` 與更新 `config/event.yml`**，重複今年順暢流程即可！
+4. **建立 `2027/submissions/`、封存 2026 workflow 並更新 `config/event.yml`**：
+   - 將 `.github/workflows/verify-submission-2026.yml` 改為 `on: workflow_dispatch:` 封存（避免擋掉 2027 PR），比照 2025 的 `exchange.yml` 將 `.github/workflows/exchange-2026.yml` 改為 `Archived - Protected` 與確認詞 `RE-RUN 2026 ARCHIVE`；
+   - 建立 `verify-submission-2027.yml` 與 `exchange-2027.yml` 並更新 `auto-merge.yml`（維持 `workflow_run` 架構與 `2027/submissions/` 路徑）；
+   - 更新 `config/event.yml`，將 2026 設定歸檔至 `archive.2026`，頂層切換為 2027 截止與開獎時間！
