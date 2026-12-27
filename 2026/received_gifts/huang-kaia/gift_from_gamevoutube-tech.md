@@ -8,7 +8,7 @@
 
 > Merry Christmas & Happy New Year!
 
-### 🖼️ ASCII 聖誕賀卡（640×388 PNG）
+### 🖼️ ASCII 聖誕賀卡（640×426 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

@@ -8,7 +8,7 @@
 
 > 嗨 @mant0u0！送上 ARCTIC SAPPHIRE 極光下的高雄愛河灣天空浮島 #7D96，祝 2027 零 Bug！
 
-### 🖼️ ASCII 聖誕賀卡（1888×1168 PNG）
+### 🖼️ ASCII 聖誕賀卡（1906×1299 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

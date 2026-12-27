@@ -8,7 +8,7 @@
 
 > 嗨 @hpcslag，祝你 2027 不會被資安事故打到！
 
-### 🖼️ ASCII 聖誕賀卡（640×288 PNG）
+### 🖼️ ASCII 聖誕賀卡（640×326 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

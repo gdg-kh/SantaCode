@@ -8,7 +8,7 @@
 
 > Dear @zonble, may your ideas grow and your builds stay green. Merry Christmas! From @hpcslag
 
-### 🖼️ ASCII 聖誕賀卡（904×768 PNG）
+### 🖼️ ASCII 聖誕賀卡（904×806 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

@@ -8,7 +8,7 @@
 
 > 聖誕快樂！祝 @${to} 2027 年零 Bug、服務永不當機！🎄
 
-### 🖼️ ASCII 聖誕賀卡（832×568 PNG）
+### 🖼️ ASCII 聖誕賀卡（832×606 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

@@ -8,7 +8,7 @@
 
 > 嗨 @YuanLiou！去年 2025 的四隻小兔兔今年全彩回歸啦，祝你聖誕快樂、2027 零 Bug！
 
-### 🖼️ ASCII 聖誕賀卡（988×628 PNG）
+### 🖼️ ASCII 聖誕賀卡（988×666 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

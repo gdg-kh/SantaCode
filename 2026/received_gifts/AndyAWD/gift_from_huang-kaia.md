@@ -8,7 +8,7 @@
 
 > 嗨 @AndyAWD，這棵樹的裝飾是用你的 GitHub ID 當種子長出來的，全世界只有這一棵。祝你 2027 build 一次過、PR 秒 merge、半夜不用被 on-call 叫醒！
 
-### 🖼️ ASCII 聖誕賀卡（808×928 PNG）
+### 🖼️ ASCII 聖誕賀卡（808×987 PNG）
 
 ![ASCII Christmas Card](./card.png)
 
