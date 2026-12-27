@@ -8,7 +8,7 @@
 
 > Merry Christmas @willy08wu07! Your capsule contains a blessing from Mant0u sensei.
 
-### 🖼️ ASCII 聖誕賀卡（640×568 PNG）
+### 🖼️ ASCII 聖誕賀卡（640×627 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

@@ -8,7 +8,7 @@
 
 > @liren0907 聖誕快樂！願你的 2027 每個角度都發光
 
-### 🖼️ ASCII 聖誕賀卡（1408×1528 PNG）
+### 🖼️ ASCII 聖誕賀卡（1414×1592 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

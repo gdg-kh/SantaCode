@@ -8,7 +8,7 @@
 
 > Merry Christmas @gamevoutube-tech! May your battery always be full.
 
-### 🖼️ ASCII 聖誕賀卡（832×728 PNG）
+### 🖼️ ASCII 聖誕賀卡（832×766 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

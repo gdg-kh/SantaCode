@@ -16,10 +16,16 @@
       "status": "Success",
       "asciiImagePath": "cards/DanielQu9/card.png",
       "asciiTextPath": "cards/DanielQu9/card.txt",
-      "imageWidth": 4096,
-      "imageHeight": 2368,
+      "imageWidth": 4160,
+      "imageHeight": 2735,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/DanielQu9",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/ADSFAaron/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/ADSFAaron/card.js",
+      "thumbImagePath": "cards/DanielQu9/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 473,
+      "previewImagePath": "cards/DanielQu9/card-preview.webp",
+      "previewWidth": 1440,
+      "previewHeight": 947
     },
     {
       "receiver": "mosquitojoe85",
@@ -31,10 +37,16 @@
       "status": "Success",
       "asciiImagePath": "cards/mosquitojoe85/card.png",
       "asciiTextPath": "cards/mosquitojoe85/card.txt",
-      "imageWidth": 1264,
-      "imageHeight": 888,
+      "imageWidth": 1266,
+      "imageHeight": 936,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/mosquitojoe85",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/AndyAWD/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/AndyAWD/card.js",
+      "thumbImagePath": "cards/mosquitojoe85/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 532,
+      "previewImagePath": "cards/mosquitojoe85/card-preview.webp",
+      "previewWidth": 1266,
+      "previewHeight": 936
     },
     {
       "receiver": "ADSFAaron",
@@ -47,9 +59,15 @@
       "asciiImagePath": "cards/ADSFAaron/card.png",
       "asciiTextPath": "cards/ADSFAaron/card.txt",
       "imageWidth": 832,
-      "imageHeight": 568,
+      "imageHeight": 606,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/ADSFAaron",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/DanielQu9/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/DanielQu9/card.js",
+      "thumbImagePath": "cards/ADSFAaron/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 524,
+      "previewImagePath": "cards/ADSFAaron/card-preview.webp",
+      "previewWidth": 832,
+      "previewHeight": 606
     },
     {
       "receiver": "huang-kaia",
@@ -62,9 +80,15 @@
       "asciiImagePath": "cards/huang-kaia/card.png",
       "asciiTextPath": "cards/huang-kaia/card.txt",
       "imageWidth": 640,
-      "imageHeight": 388,
+      "imageHeight": 426,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/huang-kaia",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/gamevoutube-tech/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/gamevoutube-tech/card.js",
+      "thumbImagePath": "cards/huang-kaia/card-thumb.webp",
+      "thumbWidth": 640,
+      "thumbHeight": 426,
+      "previewImagePath": "cards/huang-kaia/card-thumb.webp",
+      "previewWidth": 640,
+      "previewHeight": 426
     },
     {
       "receiver": "zonble",
@@ -77,9 +101,15 @@
       "asciiImagePath": "cards/zonble/card.png",
       "asciiTextPath": "cards/zonble/card.txt",
       "imageWidth": 904,
-      "imageHeight": 768,
+      "imageHeight": 806,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/zonble",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/hpcslag/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/hpcslag/card.js",
+      "thumbImagePath": "cards/zonble/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 642,
+      "previewImagePath": "cards/zonble/card-preview.webp",
+      "previewWidth": 904,
+      "previewHeight": 806
     },
     {
       "receiver": "AndyAWD",
@@ -92,9 +122,15 @@
       "asciiImagePath": "cards/AndyAWD/card.png",
       "asciiTextPath": "cards/AndyAWD/card.txt",
       "imageWidth": 808,
-      "imageHeight": 928,
+      "imageHeight": 987,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/AndyAWD",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/huang-kaia/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/huang-kaia/card.js",
+      "thumbImagePath": "cards/AndyAWD/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 880,
+      "previewImagePath": "cards/AndyAWD/card-preview.webp",
+      "previewWidth": 808,
+      "previewHeight": 987
     },
     {
       "receiver": "mant0u0",
@@ -106,10 +142,16 @@
       "status": "Success",
       "asciiImagePath": "cards/mant0u0/card.png",
       "asciiTextPath": "cards/mant0u0/card.txt",
-      "imageWidth": 1888,
-      "imageHeight": 1168,
+      "imageWidth": 1906,
+      "imageHeight": 1299,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/mant0u0",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/liren0907/card.ts"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/liren0907/card.ts",
+      "thumbImagePath": "cards/mant0u0/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 491,
+      "previewImagePath": "cards/mant0u0/card-preview.webp",
+      "previewWidth": 1440,
+      "previewHeight": 981
     },
     {
       "receiver": "liren0907",
@@ -121,10 +163,16 @@
       "status": "Success",
       "asciiImagePath": "cards/liren0907/card.png",
       "asciiTextPath": "cards/liren0907/card.txt",
-      "imageWidth": 1408,
-      "imageHeight": 1528,
+      "imageWidth": 1414,
+      "imageHeight": 1592,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/liren0907",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/mant0u0/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/mant0u0/card.js",
+      "thumbImagePath": "cards/liren0907/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 811,
+      "previewImagePath": "cards/liren0907/card-preview.webp",
+      "previewWidth": 1414,
+      "previewHeight": 1592
     },
     {
       "receiver": "YuanLiou",
@@ -137,9 +185,15 @@
       "asciiImagePath": "cards/YuanLiou/card.png",
       "asciiTextPath": "cards/YuanLiou/card.txt",
       "imageWidth": 988,
-      "imageHeight": 628,
+      "imageHeight": 666,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/YuanLiou",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/mosquitojoe85/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/mosquitojoe85/card.js",
+      "thumbImagePath": "cards/YuanLiou/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 485,
+      "previewImagePath": "cards/YuanLiou/card-preview.webp",
+      "previewWidth": 988,
+      "previewHeight": 666
     },
     {
       "receiver": "gamevoutube-tech",
@@ -152,9 +206,15 @@
       "asciiImagePath": "cards/gamevoutube-tech/card.png",
       "asciiTextPath": "cards/gamevoutube-tech/card.txt",
       "imageWidth": 832,
-      "imageHeight": 728,
+      "imageHeight": 766,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/gamevoutube-tech",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/rhaung/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/rhaung/card.js",
+      "thumbImagePath": "cards/gamevoutube-tech/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 663,
+      "previewImagePath": "cards/gamevoutube-tech/card-preview.webp",
+      "previewWidth": 832,
+      "previewHeight": 766
     },
     {
       "receiver": "hpcslag",
@@ -167,9 +227,15 @@
       "asciiImagePath": "cards/hpcslag/card.png",
       "asciiTextPath": "cards/hpcslag/card.txt",
       "imageWidth": 640,
-      "imageHeight": 288,
+      "imageHeight": 326,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/hpcslag",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/willy08wu07/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/willy08wu07/card.js",
+      "thumbImagePath": "cards/hpcslag/card-thumb.webp",
+      "thumbWidth": 640,
+      "thumbHeight": 326,
+      "previewImagePath": "cards/hpcslag/card-thumb.webp",
+      "previewWidth": 640,
+      "previewHeight": 326
     },
     {
       "receiver": "willy08wu07",
@@ -182,9 +248,15 @@
       "asciiImagePath": "cards/willy08wu07/card.png",
       "asciiTextPath": "cards/willy08wu07/card.txt",
       "imageWidth": 640,
-      "imageHeight": 568,
+      "imageHeight": 627,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/willy08wu07",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/YuanLiou/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/YuanLiou/card.js",
+      "thumbImagePath": "cards/willy08wu07/card-thumb.webp",
+      "thumbWidth": 640,
+      "thumbHeight": 627,
+      "previewImagePath": "cards/willy08wu07/card-thumb.webp",
+      "previewWidth": 640,
+      "previewHeight": 627
     },
     {
       "receiver": "rhaung",
@@ -197,9 +269,15 @@
       "asciiImagePath": "cards/rhaung/card.png",
       "asciiTextPath": "cards/rhaung/card.txt",
       "imageWidth": 820,
-      "imageHeight": 848,
+      "imageHeight": 886,
       "repoUrl": "https://github.com/gdg-kh/SantaCode/tree/master/2026/received_gifts/rhaung",
-      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/zonble/card.js"
+      "sourceCodeUrl": "https://github.com/gdg-kh/SantaCode/blob/master/2026/submissions/zonble/card.js",
+      "thumbImagePath": "cards/rhaung/card-thumb.webp",
+      "thumbWidth": 720,
+      "thumbHeight": 778,
+      "previewImagePath": "cards/rhaung/card-preview.webp",
+      "previewWidth": 820,
+      "previewHeight": 886
     }
   ]
 }

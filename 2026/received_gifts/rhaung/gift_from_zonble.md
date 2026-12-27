@@ -8,7 +8,7 @@
 
 > Merry Christmas @rhaung! Your snow is yours alone.
 
-### 🖼️ ASCII 聖誕賀卡（820×848 PNG）
+### 🖼️ ASCII 聖誕賀卡（820×886 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

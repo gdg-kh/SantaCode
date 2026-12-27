@@ -8,7 +8,7 @@
 
 > 嗨 @mosquitojoe85！送上專屬星象 #B9B7 與高雄港夜色，祝 2027 開發順心、零 Bug！
 
-### 🖼️ ASCII 聖誕賀卡（1264×888 PNG）
+### 🖼️ ASCII 聖誕賀卡（1266×936 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

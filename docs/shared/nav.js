@@ -62,14 +62,17 @@
     mount.innerHTML = `
       <div class="top-nav-inner">
         <a class="nav-brand" href="${latestPath}" aria-label="GDG Kaohsiung — SantaCode">
-          <img
-            class="nav-brand-logo"
-            src="${rootPrefix}shared/gdg-kaohsiung-logo.png"
-            alt="Google Developer Group Kaohsiung"
-            width="960"
-            height="125"
-            decoding="async"
-          />
+          <picture>
+            <source type="image/webp" srcset="${rootPrefix}shared/gdg-kaohsiung-logo.webp" />
+            <img
+              class="nav-brand-logo"
+              src="${rootPrefix}shared/gdg-kaohsiung-logo.png"
+              alt="Google Developer Group Kaohsiung"
+              width="960"
+              height="125"
+              decoding="async"
+            />
+          </picture>
         </a>
         <div class="year-switcher" role="navigation" aria-label="Event Years">
           ${tabsHtml}

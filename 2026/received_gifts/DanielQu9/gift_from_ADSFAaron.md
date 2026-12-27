@@ -8,7 +8,7 @@
 
 > Merry Christmas from Kaohsiung, @DanielQu9!
 
-### 🖼️ ASCII 聖誕賀卡（4096×2368 PNG）
+### 🖼️ ASCII 聖誕賀卡（4160×2735 PNG）
 
 ![ASCII Christmas Card](./card.png)
 

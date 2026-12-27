@@ -25,6 +25,7 @@ import json
 import logging
 import os
 import random
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -36,8 +37,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 CARD_CHALLENGE_DIR = BASE_DIR / "2026" / "challenge"
 sys.path.insert(0, str(CARD_CHALLENGE_DIR))
 
-from ascii_renderer import build_official_backup_ascii, render_ascii_card_png  # noqa: E402
-from ascii_spec import CardMeta, parse_ascii_grid  # noqa: E402
+from ascii_renderer import (  # noqa: E402
+    build_official_backup_ascii,
+    export_responsive_card_variants,
+    render_ascii_card_png,
+)
+from ascii_spec import CardMeta, parse_ascii_grid, parse_frontmatter  # noqa: E402
 from validator import ALLOWED_CODE_FILENAMES, validate_submission_dir  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -173,6 +178,7 @@ def run_exchange(
         with Image.open(ascii_png_repo) as rendered_img:
             img_width, img_height = rendered_img.size
         shutil.copy2(ascii_png_repo, docs_card_dir / "card.png")
+        variants = export_responsive_card_variants(ascii_png_repo, docs_card_dir)
 
         # Write ANSI-stripped plain ASCII canvas for direct text-to-image prompting
         plain_ascii_text = "\n".join("".join(cell.ch for cell in row) for row in grid)
@@ -230,6 +236,12 @@ def run_exchange(
                 "toMessage": meta.to_message,
                 "status": status,
                 "asciiImagePath": f"cards/{receiver_id}/card.png",
+                "thumbImagePath": f"cards/{receiver_id}/{variants['thumbFile']}",
+                "thumbWidth": variants["thumbWidth"],
+                "thumbHeight": variants["thumbHeight"],
+                "previewImagePath": f"cards/{receiver_id}/{variants['previewFile']}",
+                "previewWidth": variants["previewWidth"],
+                "previewHeight": variants["previewHeight"],
                 "asciiTextPath": f"cards/{receiver_id}/card.txt",
                 "imageWidth": img_width,
                 "imageHeight": img_height,
@@ -286,6 +298,105 @@ def run_exchange(
     return 0
 
 
+def rerender_existing_exchange(
+    gifts_root: Path,
+    docs_cards_root: Path,
+    docs_manifest_path: Path,
+) -> int:
+    """
+    Deterministically re-renders card PNGs and responsive WebP variants from the saved
+    `from_<sender>_output.txt` files while strictly preserving the existing pairings,
+    ordering, metadata, exchangedAt timestamp, and URLs in `docs/2026/cards.json`.
+    Never runs derangement_shuffle() and never touches `final_issue_body.md`, `card.txt`,
+    or copied sender source/output files.
+    """
+    if not docs_manifest_path.exists():
+        logger.error("Manifest not found: %s", docs_manifest_path)
+        return 1
+
+    manifest = json.loads(docs_manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("status") != "exchanged" or not isinstance(manifest.get("cards"), list):
+        logger.error("Manifest %s does not represent a completed exchange.", docs_manifest_path)
+        return 1
+
+    cards = manifest["cards"]
+    logger.info("🔄 Deterministically re-rendering %d existing SantaCode 2026 card(s)...", len(cards))
+
+    for card in cards:
+        receiver_id = card["receiver"]
+        sender_id = card["sender"]
+        receiver_gift_dir = gifts_root / receiver_id
+        docs_card_dir = docs_cards_root / receiver_id
+        output_txt = receiver_gift_dir / f"from_{sender_id}_output.txt"
+
+        if not output_txt.exists():
+            logger.error("Missing saved stdout file: %s", output_txt)
+            return 1
+
+        raw_stdout = output_txt.read_text(encoding="utf-8")
+        meta, body, fm_errors = parse_frontmatter(raw_stdout)
+        grid, grid_errors = parse_ascii_grid(body)
+        if grid_errors or not grid:
+            logger.error("Failed to parse saved ASCII output for @%s <- @%s: %s", receiver_id, sender_id, grid_errors)
+            return 1
+
+        if fm_errors or not raw_stdout.replace("\r\n", "\n").lstrip("\ufeff").startswith("---\n"):
+            meta = CardMeta(
+                title=card.get("title") or meta.title,
+                to_message=card.get("toMessage") or meta.to_message,
+                theme=card.get("theme") or meta.theme,
+            )
+
+        ascii_png_repo = receiver_gift_dir / "card.png"
+        render_ascii_card_png(
+            grid=grid,
+            meta=meta,
+            sender_id=sender_id,
+            receiver_id=receiver_id,
+            output_path=ascii_png_repo,
+        )
+        with Image.open(ascii_png_repo) as rendered_img:
+            img_width, img_height = rendered_img.size
+
+        docs_card_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ascii_png_repo, docs_card_dir / "card.png")
+        variants = export_responsive_card_variants(ascii_png_repo, docs_card_dir)
+
+        # Update only dimension & responsive WebP fields; keep all pairing/metadata fields verbatim
+        card["imageWidth"] = img_width
+        card["imageHeight"] = img_height
+        card["thumbImagePath"] = f"cards/{receiver_id}/{variants['thumbFile']}"
+        card["thumbWidth"] = variants["thumbWidth"]
+        card["thumbHeight"] = variants["thumbHeight"]
+        card["previewImagePath"] = f"cards/{receiver_id}/{variants['previewFile']}"
+        card["previewWidth"] = variants["previewWidth"]
+        card["previewHeight"] = variants["previewHeight"]
+
+        # Update only the dimension label in gift_from_<sender>.md
+        gift_md = receiver_gift_dir / f"gift_from_{sender_id}.md"
+        if gift_md.exists():
+            md_text = gift_md.read_text(encoding="utf-8")
+            updated_md = re.sub(r"（\d+×\d+ PNG）", f"（{img_width}×{img_height} PNG）", md_text)
+            if updated_md != md_text:
+                gift_md.write_text(updated_md, encoding="utf-8")
+
+        logger.info(
+            "   ✅ @%s <- @%s -> PNG %dx%d, thumb %dx%d, preview %dx%d",
+            receiver_id,
+            sender_id,
+            img_width,
+            img_height,
+            variants["thumbWidth"],
+            variants["thumbHeight"],
+            variants["previewWidth"],
+            variants["previewHeight"],
+        )
+
+    docs_manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    logger.info("✅ Re-render complete! Pairings, timestamps, and source/output files preserved verbatim.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="SantaCode 2026 JS/TS Sandboxed ASCII Card Exchange")
     parser.add_argument(
@@ -296,6 +407,11 @@ def main() -> int:
     )
     parser.add_argument("--dry-run", action="store_true", help="Output into 2026/_dry_run without touching live paths")
     parser.add_argument("--include-example", action="store_true", help="Include example-santa for testing")
+    parser.add_argument(
+        "--rerender",
+        action="store_true",
+        help="Re-render existing cards & responsive WebPs from saved stdout without reshuffling pairings",
+    )
     args = parser.parse_args()
 
     submissions_dir = BASE_DIR / "2026" / "submissions"
@@ -310,6 +426,13 @@ def main() -> int:
         docs_cards_root = BASE_DIR / "docs" / "2026" / "cards"
         docs_manifest_path = BASE_DIR / "docs" / "2026" / "cards.json"
         issue_body_path = BASE_DIR / "2026" / "final_issue_body.md"
+
+    if args.rerender:
+        return rerender_existing_exchange(
+            gifts_root=gifts_root,
+            docs_cards_root=docs_cards_root,
+            docs_manifest_path=docs_manifest_path,
+        )
 
     return run_exchange(
         submissions_dir=submissions_dir,
